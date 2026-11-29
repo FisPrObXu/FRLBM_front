@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ctpro-workbench-mesh-manifest-1.1",
+  "title": "export/mesh_manifest.json",
+  "type": "object",
+  "required": ["schema_version", "bundle_id", "created_at", "shape_zyx",
+               "spacing_m_xyz", "files", "export_validation", "openlb_import_status"],
+  "properties": {
+    "schema_version": {"const": "1.1"},
+    "bundle_id": {"type": "string"},
+    "created_at": {"type": "string"},
+    "shape_zyx": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": {"type": "integer", "minimum": 1}
+    },
+    "spacing_m_xyz": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": {"type": "number", "exclusiveMinimum": 0}
+    },
+    "spacing_evidence": {"enum": ["measured", "inferred", "assumed", "unknown"]},
+    "arrays": {
+      "type": "object",
+      "additionalProperties": {"type": "array", "items": {"type": "string"}}
+    },
+    "array_contract": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["sha256", "bytes"],
+        "properties": {
+          "dtype": {"type": ["string", "null"]},
+          "unit": {"type": ["string", "null"]},
+          "components": {"type": ["integer", "string", "null"]},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "bytes": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "physical_coordinates": {
+      "type": "object",
+      "properties": {
+        "origin_m_xyz": {"type": "array", "items": {"type": "number"}},
+        "origin_evidence": {"type": "string"},
+        "spacing_m_xyz": {"type": "array", "items": {"type": "number"}},
+        "spacing_evidence": {"enum": ["measured", "inferred", "assumed", "unknown"]},
+        "axis_order": {"const": "ZYX"}
+      }
+    },
+    "pore_status": {"enum": ["no_pore_assigned", "candidate_unvalidated",
+                             "partially_validated", "validated"]},
+    "overlap_voxels": {"type": "integer", "minimum": 0},
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "bytes", "sha256"],
+        "properties": {
+          "path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.)"},
+          "bytes": {"type": "integer", "minimum": 0},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "probes": {"type": "array", "items": {"type": "object"}},
+    "export_validation": {"type": "string"},
+    "openlb_import_status": {"const": "not_tested_on_A"},
+    "path_convention": {"type": "string"}
+  }
+}

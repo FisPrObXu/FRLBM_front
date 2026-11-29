@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.1",
+  "resolution_rule": "priority_then_region_id",
+  "overlap_voxels": 0,
+  "assignment_snapshot": {
+    "shape_zyx": [
+      128,
+      128,
+      128
+    ],
+    "spacing_m_xyz": [
+      1.15081e-05,
+      1.15081e-05,
+      1.15081e-05
+    ],
+    "fingerprint": "6659c270ee5b5cb68af7709387290c69",
+    "largest_component_id": 4,
+    "initial_porosity_rule": "RESOLVED_VOID=1.0, IMPERMEABLE_SOLID=0.0, other domains=NaN. The rule applies before and after assignment.",
+    "arrays_readonly": true
+  },
+  "maps": {
+    "porosity_map.raw": {
+      "dtype": "float32",
+      "shape_zyx": [
+        128,
+        128,
+        128
+      ],
+      "unit": "fraction",
+      "nan_meaning": "not_assigned"
+    },
+    "permeability_map.raw": {
+      "dtype": "float32",
+      "shape_zyx": [
+        128,
+        128,
+        128,
+        3
+      ],
+      "component_order": [
+        "kxx",
+        "kyy",
+        "kzz"
+      ],
+      "unit": "m2",
+      "nan_meaning": "not_assigned"
+    },
+    "evidence_code.raw": {
+      "dtype": "uint8",
+      "codes": {
+        "0": "unknown_or_geometry_solved",
+        "1": "assumed",
+        "2": "inferred",
+        "3": "measured"
+      }
+    },
+    "pore_evidence_code.raw": {
+      "dtype": "uint8",
+      "codes": {
+        "0": "not_pore",
+        "1": "algorithm_candidate_unvalidated",
+        "2": "user_confirmed",
+        "3": "sem_eds_supported"
+      }
+    }
+  },
+  "pore_status": "candidate_unvalidated",
+  "summary": {
+    "porous_voxels": 0,
+    "void_voxels": 280747,
+    "solid_voxels": 0,
+    "uncertain_voxels": 1816405,
+    "assumed_k_voxels": 0,
+    "pore_candidate_unvalidated_voxels": 280747,
+    "pore_confirmed_voxels": 0,
+    "pore_status": "candidate_unvalidated"
+  },
+  "diagnostics": [
+    {
+      "region_id": "region_7b34a613",
+      "flow_model": "RESOLVED_VOID",
+      "priority": 0,
+      "assignment_source": "explicit_cli_flag",
+      "validation_status": "unvalidated_no_sem",
+      "voxels": 280747,
+      "overlap_voxels": 0,
+      "k_source": "geometry_solved_not_assigned",
+      "pore_evidence": "algorithm_candidate_unvalidated"
+    },
+    {
+      "region_id": "region_404c637e",
+      "flow_model": "UNCERTAIN",
+      "priority": 0,
+      "assignment_source": "explicit_cli_flag",
+      "validation_status": "unvalidated_no_sem",
+      "voxels": 1435670,
+      "overlap_voxels": 0,
+      "scenario": "unassigned_default"
+    },
+    {
+      "region_id": "region_96291464",
+      "flow_model": "UNCERTAIN",
+      "priority": 0,
+      "assignment_source": "explicit_cli_flag",
+      "validation_status": "unvalidated_no_sem",
+      "voxels": 380735,
+      "overlap_voxels": 0,
+      "scenario": "unassigned_default"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.1",
+  "bundle_id": "export",
+  "created_at": "2026-11-07T15:15:39.829794+00:00",
+  "shape_zyx": [
+    128,
+    128,
+    128
+  ],
+  "spacing_m_xyz": [
+    1.15081e-05,
+    1.15081e-05,
+    1.15081e-05
+  ],
+  "spacing_evidence": "inferred",
+  "arrays": {
+    "geometry.vti": [
+      "ctpro_pore",
+      "rock_phase_label",
+      "flow_model_label",
+      "porosity",
+      "kxx",
+      "kyy",
+      "kzz",
+      "pore_evidence"
+    ],
+    "openlb/geometry.vti": [
+      "ctpro_pore"
+    ]
+  },
+  "array_contract": {
+    "pore_u8.raw": {
+      "dtype": "uint8",
+      "unit": "1 (binary indicator)",
+      "components": 1,
+      "sha256": "279a6fc83b6b679328011cda3e1473eac8e72eb96087080dc32770f06a2cef68",
+      "bytes": 2097152
+    },
+    "rock_phase_labels.raw": {
+      "dtype": "uint8",
+      "unit": "label_id",
+      "components": 1,
+      "sha256": "744d85f889bc9e11849a0cc331e4069c1b7096a456a45afb9add8a2f1eb8f7de",
+      "bytes": 2097152
+    },
+    "flow_model_labels.raw": {
+      "dtype": "uint8",
+      "unit": "label_id",
+      "components": 1,
+      "sha256": "1b3ad840049176d717cd28a0d15a1fe799fd902503f4fe88734fb90c7af2236e",
+      "bytes": 2097152
+    },
+    "porosity_map.raw": {
+      "dtype": "float32",
+      "unit": "fraction",
+      "components": 1,
+      "sha256": "2d20fbe720ad3a6344b8b7fcea447f422c4136e44b24ac73da432e543a8b0807",
+      "bytes": 8388608
+    },
+    "permeability_map.raw": {
+      "dtype": "float32",
+      "unit": "m2",
+      "components": 3,
+      "sha256": "a41810f7866febb9b6a274e4290edbbdfc4727583c9dc0f2bb2b1e7affa4739b",
+      "bytes": 25165824
+    },
+    "evidence_code.raw": {
+      "dtype": "uint8",
+      "unit": "code",
+      "components": 1,
+      "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+      "bytes": 2097152
+    },
+    "pore_evidence_code.raw": {
+      "dtype": "uint8",
+      "unit": "code",
+      "components": 1,
+      "sha256": "279a6fc83b6b679328011cda3e1473eac8e72eb96087080dc32770f06a2cef68",
+      "bytes": 2097152
+    },
+    "geometry.vti": {
+      "dtype": "VTK ImageData, single Piece, PointData, ASCII",
+      "unit": null,
+      "components": null,
+      "sha256": "210878f95b410851c7155a31cc2328c268caca98bdc666daed18acaa7f358ea1",
+      "bytes": 51868359
+    },
+    "openlb/geometry.vti": {
+      "dtype": "VTK ImageData, single Piece, PointData, ASCII",
+      "unit": null,
+      "components": null,
+      "sha256": "67c217068f88b557ab2c9f63da4cdc7c271225604c015adb243f00db32b00910",
+      "bytes": 4194713
+    }
+  },
+  "physical_coordinates": {
+    "origin_m_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "origin_evidence": "unknown_absolute_in_source_volume",
+    "spacing_m_xyz": [
+      1.15081e-05,
+      1.15081e-05,
+      1.15081e-05
+    ],
+    "spacing_evidence": "inferred",
+    "axis_order": "ZYX"
+  },
+  "pore_status": "candidate_unvalidated",
+  "overlap_voxels": 0,
+  "files": [
+    {
+      "path": "pore_u8.raw",
+      "bytes": 2097152,
+      "sha256": "279a6fc83b6b679328011cda3e1473eac8e72eb96087080dc32770f06a2cef68"
+    },
+    {
+      "path": "rock_phase_labels.raw",
+      "bytes": 2097152,
+      "sha256": "744d85f889bc9e11849a0cc331e4069c1b7096a456a45afb9add8a2f1eb8f7de"
+    },
+    {
+      "path": "flow_model_labels.raw",
+      "bytes": 2097152,
+      "sha256": "1b3ad840049176d717cd28a0d15a1fe799fd902503f4fe88734fb90c7af2236e"
+    },
+    {
+      "path": "porosity_map.raw",
+      "bytes": 8388608,
+      "sha256": "2d20fbe720ad3a6344b8b7fcea447f422c4136e44b24ac73da432e543a8b0807"
+    },
+    {
+      "path": "permeability_map.raw",
+      "bytes": 25165824,
+      "sha256": "a41810f7866febb9b6a274e4290edbbdfc4727583c9dc0f2bb2b1e7affa4739b"
+    },
+    {
+      "path": "evidence_code.raw",
+      "bytes": 2097152,
+      "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee"
+    },
+    {
+      "path": "pore_evidence_code.raw",
+      "bytes": 2097152,
+      "sha256": "279a6fc83b6b679328011cda3e1473eac8e72eb96087080dc32770f06a2cef68"
+    },
+    {
+      "path": "geometry.vti",
+      "bytes": 51868359,
+      "sha256": "210878f95b410851c7155a31cc2328c268caca98bdc666daed18acaa7f358ea1"
+    },
+    {
+      "path": "openlb/geometry.vti",
+      "bytes": 4194713,
+      "sha256": "67c217068f88b557ab2c9f63da4cdc7c271225604c015adb243f00db32b00910"
+    },
+    {
+      "path": "preview/flow_labels_xy_064.png",
+      "bytes": 666,
+      "sha256": "feaeaf50371d4a58ad55e24531703e9168aa70a3d3728f7ad608d32ec53e51d5"
+    },
+    {
+      "path": "preview/rock_phases_xy_064.png",
+      "bytes": 1553,
+      "sha256": "b6dff6d5f959b610999a27aea1ea6d81dea6fddfc83fadb28f45beb144e91c79"
+    },
+    {
+      "path": "preview/flow_labels_xz_064.png",
+      "bytes": 691,
+      "sha256": "08e75bf36f845fcf76fa35d979e79ede43ab82dd62854e5b39d23e677c0952a9"
+    },
+    {
+      "path": "preview/rock_phases_xz_064.png",
+      "bytes": 1338,
+      "sha256": "3321b89759170771669b3778399a9b91c588a973221da674399e430551d698e6"
+    },
+    {
+      "path": "preview/flow_labels_yz_064.png",
+      "bytes": 575,
+      "sha256": "bd87982546d9a72fb2aff2f762934fe3661d357333611c7f2a53c412040429e4"
+    },
+    {
+      "path": "preview/rock_phases_yz_064.png",
+      "bytes": 1677,
+      "sha256": "ce75971b841aa39ab751fab9c6a6e45d9ce7a375d7afec53b51d73d3174205d8"
+    },
+    {
+      "path": "roi.json",
+      "bytes": 569,
+      "sha256": "6ad0f4c0df5f1a12cc18d5c0b39032ccbbb2f3e2f8effcea1812825938626f60"
+    },
+    {
+      "path": "segmentation.json",
+      "bytes": 163910,
+      "sha256": "019e4de480f3e81ae46c51b1104f96aeb98a4de141d4127774b2107f837b07d2"
+    },
+    {
+      "path": "flow_assignment.json",
+      "bytes": 2701,
+      "sha256": "3d6b8738558a3f3d8e413c73a9130f3ad4808b5d3b1d56e110f5af31d44cd22f"
+    },
+    {
+      "path": "uncertainty.json",
+      "bytes": 482,
+      "sha256": "2d4c67da07197f8862f67a1f384cf37bf84f60513b3e79975330ec836a1cf4e9"
+    },
+    {
+      "path": "connectivity_report.json",
+      "bytes": 3356,
+      "sha256": "fd5e8c45c1d141bcedd9dbe75606077a0d1d556f2019f613cce203763e27a0c0"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 8897,
+      "sha256": "0d1a39003b8c47582c17f9ea93b5d501bbca022d070052c0cd57bd45b979db46"
+    }
+  ],
+  "probes": [],
+  "export_validation": "pending_verification",
+  "openlb_import_status": "not_tested_on_A",
+  "path_convention": "relative to bundle root; no absolute paths"
+}

@@ -1,0 +1,25 @@
+# Development
+
+Run commands from the repository root with the environment set up in the [quick start](quick-start.md).
+
+```powershell
+.\.venv\Scripts\python.exe -m ctpro_workbench.cli --help
+.\.venv\Scripts\python.exe -m pytest
+```
+
+The tests cover raw and linked volumes, region geometry, annotation, hydraulic mapping, bridge behavior, and package verification. The suite uses an offscreen Qt platform by default. Live Dragonfly validation requires a separate Dragonfly installation and the relevant data.
+
+| Area | Location |
+| --- | --- |
+| Desktop window, dialogs, and viewers | [`ctpro_workbench/gui/`](../ctpro_workbench/gui) |
+| Volume, ROI, hydraulic, and export logic | [`ctpro_workbench/core/`](../ctpro_workbench/core) |
+| Interactive segmentation | [`ctpro_workbench/ase/`](../ctpro_workbench/ase) |
+| Dragonfly plugin and host | [`ctpro_workbench/dragonfly/`](../ctpro_workbench/dragonfly) |
+| Validation scripts | [`scripts/`](../scripts) |
+| Regression tests | [`tests/`](../tests) |
+
+Use `ase-train`, `ase-predict`, `ase-query`, and `ase-status` to train, predict, select uncertain locations, and inspect the current model. Use `export-structure` for the normal structure export and `export-structure-stream` for the resumable path. Each subcommand has its own `--help`.
+
+Optional CUDA features use CuPy. Set `FRLBM_GPU_PREFERRED_NAME` to the exact name of a supported device if it differs from the reference RTX 4070 Ti. Use the application's backend diagnostics to confirm the selected device or CPU fallback. Windows graphics preferences can control which adapter Qt/VTK uses independently of CUDA.
+
+Run regression tests after editing schemas, array serialization, or bridge messages. Preserve the on-disk fields and protocol values that existing projects and clients use.
