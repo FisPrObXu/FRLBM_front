@@ -1,10 +1,11 @@
-# FRLBM Workbench 1.5.0
+# FRLBM_front v1.0.0
 
-This release uses the **FRLBM** display name and the **FRLBM Native Bridge** plugin. The importable package remains `ctpro_workbench`.
+The first tagged **FRLBM_front** release includes the Windows micro-CT workbench, the Dragonfly bridge, a synthetic practice project generator, and the archived 27C18R pilot exports. Its illustrated documentation follows the workflow from installation through verified structure export.
 
-- [Install the source checkout](docs/quick-start.md) or start an existing portable build with `Start_CTPro.cmd`.
-- [Set up the Dragonfly bridge](docs/dragonfly.md) to use supported native ROI and segmentation tools.
-- [Read the recorded validation](docs/validation.md) for the native 60R workflow and its remaining limits.
-- [Check source data requirements](DATA_NOTES.md) before trying to reproduce the real-data results.
+## Download and run
 
-See the [changelog](CHANGELOG.md) for earlier releases.
+Download **FRLBM_front-v1.0.0.zip** and its SHA-256 sidecar from the [GitHub release](https://github.com/FisPrObXu/FRLBM_front/releases/tag/v1.0.0). Extract the ZIP and use the [quick start](docs/quick-start.md) to install the Python 3.10 dependencies and open the synthetic demo. The ZIP is a source distribution with a Windows launcher.
+
+## Workbench compatibility
+
+The bundled workbench is FRLBM **1.5.0** and imports as `ctpro_workbench`. The repository release number identifies this distribution. See [Data notes](DATA_NOTES.md) for real scan requirements and [Validation](docs/validation.md) for the recorded Dragonfly and structure-package results.

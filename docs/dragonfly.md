@@ -1,28 +1,57 @@
 # Dragonfly integration
 
-FRLBM Native Bridge connects the workbench to a running copy of Dragonfly. Dragonfly 2025.1 was used in the supplied validation. Available features depend on the installed Dragonfly version and license.
+FRLBM Native Bridge connects the workbench to a running copy of Dragonfly. The recorded validation used Dragonfly 2025.1. Available features depend on the installed version and license.
 
 ## Install and connect
 
-1. Start Dragonfly once to create its Windows user profile, then close it.
-2. Run `Install_FRLBM_Plugin.cmd` from the repository root. The installer copies the plugin into each matching `%LOCALAPPDATA%\Comet\Dragonfly*\pythonUserExtensions\Plugins\FRLBMBridge` directory and records the bridge location.
-3. In Dragonfly, open **Utilities → FRLBM Native Bridge**. The **FRLBM** tab should report **Bridge started**.
-4. Select a Channel or ROI in Dragonfly. Open the workbench's Dragonfly tab, check native capabilities, and confirm the session and selected object. Bridge requests and responses use files in [the exchange directory](../exports/dragonfly_bridge/README.txt).
+### 1. Prepare the user profile
 
-If you move the checkout, rerun the plugin installer to update its recorded location. For a manual connection, `python -m ctpro_workbench.cli dragonfly-bridge-info` prints the loading command and session status.
+Start Dragonfly once under the Windows user that will run the plugin. Close it before installing.
 
-## Choose how to access a channel
+![Prepare the Dragonfly profile](assets/steps/df-profile.svg)
 
-| Mode | Use it for | Behavior |
-| --- | --- | --- |
-| `STREAMED_IMPORT` | A local copy of a channel or selected region | Reads chunks, writes RAW incrementally, and records import progress and provenance. |
-| `LINKED_CHANNEL` | Viewing a large source without copying the entire channel | Stores a descriptor and requests chunks from the live session as needed. |
-| `CUSTOM_ROI` | A 3D selection shaped differently in successive slices | Preserves the 3D mask and its source bounding box. |
+### 2. Install FRLBM Native Bridge
 
-Confirm the channel GUID, XYZ spacing, dtype, shape, time point for a 4D source, and ROI bounds. The 1–64 Mvoxel setting is a chunk target. Total size depends on resources and source access. For a linked project, restart the bridge and reselect the same source if the session expires.
+Run `Install_FRLBM_Plugin.cmd` from the extracted package or repository. It copies the plugin into matching `%LOCALAPPDATA%\Comet\Dragonfly*\pythonUserExtensions\Plugins\FRLBMBridge` folders and records the source location. Rerun the installer if you move the checkout.
 
-## Native segmentation and read-back
+![Install the bridge files](assets/steps/df-install.svg)
 
-FRLBM queries Dragonfly for threshold, Local Otsu, ROI union/intersection/difference/complement, 3D connected components, ROI-to-MultiROI, and MultiROI label export. A native ROI is read back as 3D runs and can be added to the workbench as a spatial class. For a MultiROI, export its labels, select the label to import, then check the bounding box and voxel count before creating the class. The source Channel is read-only in this workflow.
+### 3. Start the bridge
 
-Capability statuses include `available`, `interactive_required`, and `api_available_not_wired`. Interactive tools such as Histographic Segmentation, Machine Learning Trainer, Segmentation Wizard, and Segment with AI run in Dragonfly. Save their output there and import the resulting ROI or label. See [Validation](validation.md) for the operations actually exercised on the 60R project.
+Restart Dragonfly. Open **Utilities → FRLBM Native Bridge** and check the **FRLBM** tab for **Bridge started**.
+
+![Start the native bridge](assets/steps/df-open.svg)
+
+### 4. Confirm the live connection
+
+Select the source Channel or ROI in Dragonfly. Switch to **Dragonfly Native** in the workbench, choose **Check Native Capabilities**, and confirm the session and selected object. Requests and responses use the [local exchange directory](../exports/dragonfly_bridge/README.txt). For command-line diagnostics, run `python -m ctpro_workbench.cli dragonfly-bridge-info`.
+
+![Confirm the selected Channel or ROI](assets/steps/df-connect.svg)
+
+## Import a channel
+
+### 1. Choose how to access the source
+
+Use `STREAMED_IMPORT` to create a local RAW copy with progress and provenance, or `LINKED_CHANNEL` to fetch chunks from the live session on demand. A `CUSTOM_ROI` preserves a true 3D mask and its original bounding box. For a linked project, restart the bridge and reselect the same Channel if the session expires.
+
+![Choose how to read a Channel](assets/steps/df-modes.svg)
+
+### 2. Verify identities, geometry, and scope
+
+Use **Import from Dragonfly**. Confirm the Channel GUID, XYZ spacing, dtype, ZYX shape, and ROI bounds. A 4D source requires the intended time point. Choose a transfer chunk size of 1–64 Mvoxels or AUTO. Total volume size depends on source access and local resources.
+
+![Review and run the import](assets/steps/df-import.svg)
+
+## Run a native action and read back the result
+
+### 1. Run a supported operation
+
+Use `available` capabilities for supported operations such as native threshold, Local Otsu, ROI Boolean operations, connected components, ROI-to-MultiROI, and label export. Tools marked `interactive_required` open in Dragonfly for operator input. `api_available_not_wired` identifies an API with no connected workbench action. Histographic Segmentation, Machine Learning Trainer, Segmentation Wizard, and Segment with AI keep their own interactive steps.
+
+![Run a supported native action](assets/steps/df-run.svg)
+
+### 2. Read the result into the project
+
+Read a native ROI as 3D runs or choose one exported MultiROI label. Check its bounding box and voxel count before using **Create Spatial Class from Current Result**. Review overlaps and final labels. The source Channel is used in read-only mode. See the [60R validation](validation.md) for the operations verified on measured data.
+
+![Make a spatial class from the result](assets/steps/df-readback.svg)

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="164" viewBox="0 0 1080 164" role="img" aria-labelledby="title description">
+  <title id="title">Review and run the import</title>
+  <desc id="description">Set the scope. Channel, time point, and ROI bounds. Confirm geometry. Dtype, ZYX shape, and XYZ spacing. Save the project. Check the imported volume or link. Chunk size controls transfer. The selected data preserve source resolution.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #162c3a }
+    .heading { font-size: 19px; font-weight: 650 }
+    .name { font-size: 16px; font-weight: 650 }
+    .detail, .note { font-size: 14px; fill: #355262 }
+  </style>
+  <rect x="0.5" y="0.5" width="1079" height="163" rx="16" fill="#f3f8fb" stroke="#ccdde6"/>
+  <text x="18" y="31" class="heading">Review and run the import</text>
+  <g transform="translate(18,48)">
+    <rect width="332" height="78" rx="12" fill="#ffffff" stroke="#cadbe3"/>
+    <rect x="12" y="16" width="40" height="40" rx="9" fill="#e7f3f8"/>
+    <g transform="translate(20,24)" fill="none" stroke="#245b73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="3"/></g>
+    <text x="63" y="26" class="name">Set the scope</text>
+    <text x="63" y="46" class="detail">Channel, time point, and ROI</text>
+    <text x="63" y="62" class="detail">bounds</text>
+  </g>
+  <path d="M353 87h17m-5-4 5 4-5 4" stroke="#48788d" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(374,48)">
+    <rect width="332" height="78" rx="12" fill="#ffffff" stroke="#cadbe3"/>
+    <rect x="12" y="16" width="40" height="40" rx="9" fill="#e7f3f8"/>
+    <g transform="translate(20,24)" fill="none" stroke="#245b73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5"/></g>
+    <text x="63" y="26" class="name">Confirm geometry</text>
+    <text x="63" y="46" class="detail">Dtype, ZYX shape, and XYZ</text>
+    <text x="63" y="62" class="detail">spacing</text>
+  </g>
+  <path d="M709 87h17m-5-4 5 4-5 4" stroke="#48788d" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(730,48)">
+    <rect width="332" height="78" rx="12" fill="#ffffff" stroke="#cadbe3"/>
+    <rect x="12" y="16" width="40" height="40" rx="9" fill="#e7f3f8"/>
+    <g transform="translate(20,24)" fill="none" stroke="#245b73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 3h9v10H3z M3 10h18"/></g>
+    <text x="63" y="26" class="name">Save the project</text>
+    <text x="63" y="46" class="detail">Check the imported volume or link</text>
+  </g>
+  <text x="18" y="149" class="note">Chunk size controls transfer. The selected data preserve source resolution.</text>
+</svg>

@@ -25,6 +25,20 @@ When present, `hydraulic_domain_labels.uint8.raw` contains those codes and `hydr
 
 ## Verify before consuming
 
-1. Check file sizes, hashes, geometry, and voxel counts against the manifest and verification report.
-2. Use the array format and provenance recorded by this package version. Legacy OpenLB exchange artifacts use a different contract.
-3. Record any downstream material mapping, property calibration, and boundary conditions separately. A verified structure export establishes file and geometry consistency.
+### 1. Check the recorded hashes
+
+Compare file sizes, hashes, and voxel counts with the manifest and verification report. If a ZIP sidecar was supplied, verify that digest before extracting the archive.
+
+![Check that package files arrived intact](assets/steps/review-sha.svg)
+
+### 2. Match the array conventions
+
+Use the shape, dtype, byte order, index offsets, and provenance recorded by the package. Legacy OpenLB exchange artifacts use their own contract.
+
+![Confirm coordinate and array conventions](assets/steps/review-geometry.svg)
+
+### 3. Record the downstream model inputs
+
+Document material mapping, property calibration, and boundary conditions in the downstream model. A verified structure export establishes file and geometry consistency.
+
+![Document downstream inputs](assets/steps/review-downstream.svg)

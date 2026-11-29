@@ -1,10 +1,12 @@
-# FRLBM Workbench
+# FRLBM_front
 
 FRLBM is a Windows desktop workbench for preparing micro-CT volumes and delivering voxel-scale structure data to downstream models. It supports orthogonal slice inspection, 3D regions of interest, attenuation-based segmentation, and export of geometry, phase labels, and provenance.
 
 You can use FRLBM on local volumes or connect it to **Dragonfly** through the FRLBM Native Bridge. The Python module is still named `ctpro_workbench` for compatibility with earlier CTPro projects and scripts.
 
 ## Get started
+
+[Download FRLBM_front v1.0.0](https://github.com/FisPrObXu/FRLBM_front/releases/tag/v1.0.0) and follow the [illustrated setup](docs/quick-start.md). The release ZIP contains the source, examples, and documentation and uses a local Python 3.10 environment.
 
 From the repository directory, create a Python 3.10 environment and install the dependencies.
 
@@ -15,7 +17,9 @@ py -3.10 -m venv .venv
 .\.venv\Scripts\python.exe -m ctpro_workbench --project generated/demo
 ```
 
-The demo uses a small synthetic volume and can run without Dragonfly. See the [quick start](docs/quick-start.md) to open a real scan or install the bridge.
+The demo uses a small synthetic volume and runs independently of Dragonfly.
+
+![Generate a small synthetic volume, its project manifest, and the saved ROI](docs/assets/steps/make-demo.svg)
 
 ## Documentation
 
@@ -33,4 +37,4 @@ The demo uses a small synthetic volume and can run without Dragonfly. See the [q
 
 The workbench records attenuation and structure at the voxel scale. Mineral identification requires independent evidence such as SEM–EDS. A pore candidate or a mapped hydraulic domain also requires review before it can support a physical interpretation. Solver materials, constitutive parameters, and boundary conditions belong to the downstream model.
 
-See the [release notes](CHANGELOG.md) and [data notes](DATA_NOTES.md) for the version history and input-data requirements.
+See the [release notes](RELEASE_NOTES.md) and [data notes](DATA_NOTES.md) for the version history and input-data requirements.
