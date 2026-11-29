@@ -1,6 +1,12 @@
 # Changelog
 
-## 1.5.0
+## FRLBM_front 1.0.0
+
+- First tagged distribution of the FRLBM_front repository.
+- Added step-by-step illustrations for installation, project setup, Dragonfly, segmentation, export, and verification.
+- Packaged the workbench, bridge, synthetic demo generator, and archived pilot exports in a named source ZIP.
+
+## Workbench 1.5.0
 
 - Renamed the workbench and Dragonfly plugin to FRLBM and FRLBM Native Bridge. The Python module name remains `ctpro_workbench`.
 - Added native capability detection, ROI and MultiROI read-back, and spatial phase overlays. Native interactive workflows retain their own operator steps.
