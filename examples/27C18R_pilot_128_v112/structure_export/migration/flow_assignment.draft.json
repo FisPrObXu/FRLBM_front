@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.1",
+  "status": "migration_draft_not_required_for_A",
+  "note": "Legacy flow assignments are kept as a migration draft. Downstream modeling supplies physical properties, boundary conditions, and solver material mappings.",
+  "draft": {
+    "schema_version": "1.1",
+    "solver_isotropic_only": true,
+    "regions": [
+      {
+        "region_id": "region_1dd59a4d",
+        "name": "attenuation_class_1_void_candidate resolved void",
+        "selector": {
+          "rock_phase_ids": [
+            1
+          ]
+        },
+        "flow_model": "RESOLVED_VOID",
+        "effective_porosity": 1.0,
+        "permeability": null,
+        "confidence": "low",
+        "scenario": null,
+        "notes": "An independently unverified resolved-pore candidate. Estimate local permeability with a geometric flow calculation.",
+        "created_at": "",
+        "priority": 0,
+        "assignment_source": "explicit_cli_flag",
+        "validation_status": "unvalidated_no_sem"
+      },
+      {
+        "region_id": "region_dddc7a56",
+        "name": "attenuation_class_2 unassigned",
+        "selector": {
+          "rock_phase_ids": [
+            2
+          ]
+        },
+        "flow_model": "UNCERTAIN",
+        "effective_porosity": null,
+        "permeability": null,
+        "confidence": "low",
+        "scenario": "unassigned_default",
+        "notes": "The initial domain remains UNCERTAIN until a flow model is specified.",
+        "created_at": "",
+        "priority": 0,
+        "assignment_source": "explicit_cli_flag",
+        "validation_status": "unvalidated_no_sem"
+      },
+      {
+        "region_id": "region_01030791",
+        "name": "attenuation_class_3 unassigned",
+        "selector": {
+          "rock_phase_ids": [
+            3
+          ]
+        },
+        "flow_model": "UNCERTAIN",
+        "effective_porosity": null,
+        "permeability": null,
+        "confidence": "low",
+        "scenario": "unassigned_default",
+        "notes": "The initial domain remains UNCERTAIN until a flow model is specified.",
+        "created_at": "",
+        "priority": 0,
+        "assignment_source": "explicit_cli_flag",
+        "validation_status": "unvalidated_no_sem"
+      }
+    ],
+    "flow_models": [
+      "RESOLVED_VOID",
+      "HIGH_K_POROUS",
+      "LOW_K_POROUS",
+      "IMPERMEABLE_SOLID",
+      "UNCERTAIN"
+    ],
+    "resolution_rule": "priority_then_region_id",
+    "resolution_note": "Overlapping regions are resolved by (priority, region_id). All selectors read an immutable MetricSnapshot.",
+    "assignment_sources": [
+      "algorithm_default",
+      "manual",
+      "imported",
+      "explicit_cli_flag"
+    ],
+    "pore_evidence_codes": {
+      "0": "not_pore",
+      "1": "algorithm_candidate_unvalidated",
+      "2": "user_confirmed",
+      "3": "sem_eds_supported"
+    },
+    "note": "Resolved void has no manually assigned voxel permeability. Mark uncalibrated permeability as assumed. Resolved void requires operator confirmation."
+  },
+  "flow_labels_reference": {
+    "10": "RESOLVED_VOID",
+    "20": "HIGH_K_POROUS",
+    "30": "LOW_K_POROUS",
+    "40": "IMPERMEABLE_SOLID",
+    "50": "UNCERTAIN"
+  }
+}

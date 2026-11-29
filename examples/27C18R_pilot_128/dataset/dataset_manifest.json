@@ -1,0 +1,52 @@
+{
+  "dataset_id": "27C18R",
+  "path": "dataset/[CT][2026-09-17 14-30-32][27C18R]_Panel-0.45s-110.0kV150.0uAraw_Recon/FdkRecon-ushort-1200x1800x2000.raw",
+  "format": "raw",
+  "dtype": "uint16",
+  "endianness": "<",
+  "header_bytes": 0,
+  "shape_zyx": [
+    2000,
+    1800,
+    1200
+  ],
+  "order": "C",
+  "spacing_m_xyz": [
+    1.15081e-05,
+    1.15081e-05,
+    1.15081e-05
+  ],
+  "spacing_evidence": "inferred",
+  "origin_m_xyz": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "origin_evidence": "unknown",
+  "direction": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "direction_evidence": "unknown",
+  "value_range": [
+    0.0,
+    65535.0
+  ],
+  "unit": "intensity",
+  "notes": "CLI input. Origin and direction are uncalibrated.",
+  "sha256": null,
+  "source_bytes": null
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "frlbm.native_multiroi_ui/1",
+  "created_at": "2026-11-27T00:00:44.932468+08:00",
+  "source_project": "ctpro_workbench/projects/60R_native_20261126_234828",
+  "validation_project": "ctpro_workbench/artifacts/frlbm_native/multiroi_ui_project_20261126_235705",
+  "multi_roi_guid": "91E0B550530940A2B1B98327DAEDD7F7CxvLabeledMultiROI",
+  "label_count": 512,
+  "selected_label": 435,
+  "selected_label_voxels": 54101,
+  "rois_before": 1,
+  "rois_after": 2,
+  "new_roi_id": "roi_597801e3",
+  "new_roi_shape_kind": "custom",
+  "new_roi_voxel_count": 54101,
+  "new_roi_runs": 6148,
+  "ok": true
+}

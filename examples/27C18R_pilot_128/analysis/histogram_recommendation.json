@@ -1,0 +1,97 @@
+{
+  "histogram_total": 2097152,
+  "gray_range": [
+    0.0,
+    65535.0
+  ],
+  "classes": 3,
+  "gmm_components": 3,
+  "multi_otsu": {
+    "method": "multi_otsu",
+    "classes": 3,
+    "thresholds": [
+      20479.6875,
+      34303.4765625
+    ],
+    "between_class_variance": 937.1546835912817,
+    "search_bins": 256
+  },
+  "gmm": {
+    "method": "gmm_1d",
+    "components": 3,
+    "means": [
+      24045.783475809032,
+      29679.157976742063,
+      32548.88385353643
+    ],
+    "sigmas": [
+      13478.233401359212,
+      2403.837841394522,
+      2833.9790034844455
+    ],
+    "weights": [
+      0.31900189154946984,
+      0.30160700748231134,
+      0.37939110096821876
+    ],
+    "thresholds": [
+      25283.15512054063,
+      30840.90357044584
+    ],
+    "log_likelihood": -10.208257117534174,
+    "iterations": 300
+  },
+  "peaks": [
+    {
+      "gray": 8567.869262695312,
+      "height": 600.095931548686,
+      "prominence": 466.8181432296959,
+      "relative_height": 0.18479386734587638
+    },
+    {
+      "gray": 30823.529663085938,
+      "height": 3243.571534142624,
+      "prominence": 74.52241577468067,
+      "relative_height": 0.9988271812814046
+    },
+    {
+      "gray": 31079.525756835938,
+      "height": 3247.380122336495,
+      "prominence": 3242.348367593353,
+      "relative_height": 1.0
+    }
+  ],
+  "peaks_count": 3,
+  "gmm_sigma_mean": 6238.6834154127255,
+  "suggested_thresholds": [
+    20479.6875,
+    34303.4765625
+  ],
+  "suggested_ranges": [
+    [
+      0.0,
+      20479.6875
+    ],
+    [
+      20479.6875,
+      34303.4765625
+    ],
+    [
+      34303.4765625,
+      65536.0
+    ]
+  ],
+  "uncertain_bands": [
+    {
+      "threshold": 20479.6875,
+      "gray_min": 14241.004084587275,
+      "gray_max": 26718.370915412725
+    },
+    {
+      "threshold": 34303.4765625,
+      "gray_min": 28064.793147087275,
+      "gray_max": 40542.15997791273
+    }
+  ],
+  "interpretation_note": "Treat thresholds as intensity segmentation candidates. Use attenuation-class names until independent evidence identifies minerals."
+}

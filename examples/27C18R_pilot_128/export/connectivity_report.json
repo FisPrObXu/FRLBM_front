@@ -1,0 +1,206 @@
+{
+  "shape_zyx": [
+    128,
+    128,
+    128
+  ],
+  "fluid_voxels": 280747,
+  "spacing_m_xyz": [
+    1.15081e-05,
+    1.15081e-05,
+    1.15081e-05
+  ],
+  "face_fluid_counts": {
+    "z": {
+      "low": 4678,
+      "high": 0
+    },
+    "y": {
+      "low": 153,
+      "high": 3
+    },
+    "x": {
+      "low": 1022,
+      "high": 2076
+    }
+  },
+  "neighborhoods": {
+    "6": {
+      "connectivity": 6,
+      "fluid_voxels": 280747,
+      "components": 169,
+      "largest_component_voxels": 276387,
+      "largest_component_share": 0.98447,
+      "top_component_sizes": [
+        [
+          4,
+          276387
+        ],
+        [
+          25,
+          901
+        ],
+        [
+          32,
+          503
+        ],
+        [
+          28,
+          379
+        ],
+        [
+          46,
+          216
+        ],
+        [
+          158,
+          204
+        ],
+        [
+          106,
+          169
+        ],
+        [
+          67,
+          157
+        ],
+        [
+          77,
+          150
+        ],
+        [
+          1,
+          148
+        ]
+      ],
+      "spanning": {
+        "z": false,
+        "y": false,
+        "x": true
+      }
+    },
+    "18": {
+      "connectivity": 18,
+      "fluid_voxels": 280747,
+      "components": 133,
+      "largest_component_voxels": 276394,
+      "largest_component_share": 0.98449494,
+      "top_component_sizes": [
+        [
+          4,
+          276394
+        ],
+        [
+          21,
+          901
+        ],
+        [
+          27,
+          504
+        ],
+        [
+          23,
+          379
+        ],
+        [
+          36,
+          217
+        ],
+        [
+          124,
+          205
+        ],
+        [
+          55,
+          195
+        ],
+        [
+          81,
+          170
+        ],
+        [
+          50,
+          157
+        ],
+        [
+          1,
+          148
+        ]
+      ],
+      "spanning": {
+        "z": false,
+        "y": false,
+        "x": true
+      }
+    },
+    "26": {
+      "connectivity": 26,
+      "fluid_voxels": 280747,
+      "components": 129,
+      "largest_component_voxels": 276394,
+      "largest_component_share": 0.98449494,
+      "top_component_sizes": [
+        [
+          4,
+          276394
+        ],
+        [
+          21,
+          901
+        ],
+        [
+          27,
+          504
+        ],
+        [
+          23,
+          379
+        ],
+        [
+          35,
+          220
+        ],
+        [
+          120,
+          205
+        ],
+        [
+          53,
+          195
+        ],
+        [
+          78,
+          170
+        ],
+        [
+          48,
+          157
+        ],
+        [
+          1,
+          148
+        ]
+      ],
+      "spanning": {
+        "z": false,
+        "y": false,
+        "x": true
+      }
+    }
+  },
+  "diagonal_only_axes": [],
+  "diagonal_only_flag": false,
+  "no_span": false,
+  "note": "NO_SPAN means no face-spanning path was found under the current segmentation and boundary convention. A corner contact under 26-connectivity alone does not establish a flow path.",
+  "local_thickness": {
+    "count": 280747,
+    "min_m": 2.301620042999275e-05,
+    "p05_m": 2.301620042999275e-05,
+    "p25_m": 5.14657876919955e-05,
+    "median_m": 9.489822696195915e-05,
+    "p75_m": 0.00016436853911727667,
+    "p95_m": 0.00028376278351061046,
+    "max_m": 0.0004305936745367944,
+    "mean_m": 0.00011595796968322247
+  }
+}

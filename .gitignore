@@ -1,0 +1,12 @@
+/.venv/
+/runtime/
+/generated/
+/projects/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/exports/dragonfly_bridge/*
+!/exports/dragonfly_bridge/README.txt
+/exports/handoff/
+/examples/*/dataset/**/*.raw
+/artifacts/gui_*.png

@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.2-draft",
+  "layers": {
+    "roi_gray": {
+      "evidence": "measured",
+      "note": "Original ROI intensities copied from the source volume in read-only mode."
+    },
+    "envelope": {
+      "evidence": "inferred",
+      "note": "Envelope derived from the ROI mask."
+    },
+    "roi_mask": {
+      "evidence": "user_defined",
+      "note": "ROI drawn and saved by the operator."
+    },
+    "rock_phase_labels": {
+      "evidence": "algorithm_candidate_unvalidated",
+      "note": "Intensity-based phases await SEM/EDS validation."
+    },
+    "pore_candidate": {
+      "evidence": "algorithm_candidate_unvalidated",
+      "note": "The lowest intensity class is a pore candidate awaiting confirmation."
+    }
+  },
+  "spacing_evidence": "inferred",
+  "origin_evidence": "unknown",
+  "direction_evidence": "unknown",
+  "mineral_identity_confirmed": false,
+  "permeability_confirmed": false,
+  "note": "The downstream model supplies porosity, permeability, boundary conditions, and solver material mappings."
+}

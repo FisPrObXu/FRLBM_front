@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.1",
+  "uncertain_phase_ids": [
+    2,
+    3
+  ],
+  "note": "Solve uncertain scenarios separately and retain individual permeability results."
+}

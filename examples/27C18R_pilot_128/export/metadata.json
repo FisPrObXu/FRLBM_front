@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.1",
+  "created_at": "2026-11-07T15:15:39.635817+00:00",
+  "created_by": "ctpro_workbench",
+  "array_layout": {
+    "axis_order": "ZYX",
+    "order": "C",
+    "linear_index": "x fastest, then y, then z",
+    "dtype": {
+      "pore_u8.raw": "uint8",
+      "rock_phase_labels.raw": "uint8",
+      "flow_model_labels.raw": "uint8",
+      "pore_evidence_code.raw": "uint8",
+      "porosity_map.raw": "float32-le",
+      "permeability_map.raw": "float32-le"
+    }
+  },
+  "array_contract": {
+    "pore_u8.raw": {
+      "path": "pore_u8.raw",
+      "shape_zyx": [
+        128,
+        128,
+        128
+      ],
+      "shape_including_components": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "uint8",
+      "endianness": "not_applicable",
+      "axis_order": "ZYX",
+      "order": "C",
+      "linear_index": "x fastest, then y, then z",
+      "components": 1,
+      "unit": "1 (binary indicator)",
+      "bytes": 2097152,
+      "sha256": "279a6fc83b6b679328011cda3e1473eac8e72eb96087080dc32770f06a2cef68",
+      "labels": {
+        "0": "solid_or_not_flowable",
+        "1": "resolved_pore_candidate"
+      }
+    },
+    "rock_phase_labels.raw": {
+      "path": "rock_phase_labels.raw",
+      "shape_zyx": [
+        128,
+        128,
+        128
+      ],
+      "shape_including_components": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "uint8",
+      "endianness": "not_applicable",
+      "axis_order": "ZYX",
+      "order": "C",
+      "linear_index": "x fastest, then y, then z",
+      "components": 1,
+      "unit": "label_id",
+      "bytes": 2097152,
+      "sha256": "744d85f889bc9e11849a0cc331e4069c1b7096a456a45afb9add8a2f1eb8f7de",
+      "labels": {
+        "0": "outside_roi"
+      }
+    },
+    "flow_model_labels.raw": {
+      "path": "flow_model_labels.raw",
+      "shape_zyx": [
+        128,
+        128,
+        128
+      ],
+      "shape_including_components": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "uint8",
+      "endianness": "not_applicable",
+      "axis_order": "ZYX",
+      "order": "C",
+      "linear_index": "x fastest, then y, then z",
+      "components": 1,
+      "unit": "label_id",
+      "bytes": 2097152,
+      "sha256": "1b3ad840049176d717cd28a0d15a1fe799fd902503f4fe88734fb90c7af2236e",
+      "labels": {
+        "10": "RESOLVED_VOID",
+        "20": "HIGH_K_POROUS",
+        "30": "LOW_K_POROUS",
+        "40": "IMPERMEABLE_SOLID",
+        "50": "UNCERTAIN"
+      }
+    },
+    "porosity_map.raw": {
+      "path": "porosity_map.raw",
+      "shape_zyx": [
+        128,
+        128,
+        128
+      ],
+      "shape_including_components": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "endianness": "little",
+      "axis_order": "ZYX",
+      "order": "C",
+      "linear_index": "x fastest, then y, then z",
+      "components": 1,
+      "unit": "fraction",
+      "bytes": 8388608,
+      "sha256": "2d20fbe720ad3a6344b8b7fcea447f422c4136e44b24ac73da432e543a8b0807"
+    },
+    "permeability_map.raw": {
+      "path": "permeability_map.raw",
+      "shape_zyx": [
+        128,
+        128,
+        128
+      ],
+      "shape_including_components": [
+        128,
+        128,
+        128,
+        3
+      ],
+      "dtype": "float32",
+      "endianness": "little",
+      "axis_order": "ZYX",
+      "order": "C",
+      "linear_index": "x fastest, then y, then z",
+      "components": 3,
+      "unit": "m2",
+      "bytes": 25165824,
+      "sha256": "a41810f7866febb9b6a274e4290edbbdfc4727583c9dc0f2bb2b1e7affa4739b"
+    },
+    "evidence_code.raw": {
+      "path": "evidence_code.raw",
+      "shape_zyx": [
+        128,
+        128,
+        128
+      ],
+      "shape_including_components": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "uint8",
+      "endianness": "not_applicable",
+      "axis_order": "ZYX",
+      "order": "C",
+      "linear_index": "x fastest, then y, then z",
+      "components": 1,
+      "unit": "code",
+      "bytes": 2097152,
+      "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+      "labels": {
+        "0": "unknown_or_geometry_solved",
+        "1": "assumed",
+        "2": "inferred",
+        "3": "measured"
+      }
+    },
+    "pore_evidence_code.raw": {
+      "path": "pore_evidence_code.raw",
+      "shape_zyx": [
+        128,
+        128,
+        128
+      ],
+      "shape_including_components": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "uint8",
+      "endianness": "not_applicable",
+      "axis_order": "ZYX",
+      "order": "C",
+      "linear_index": "x fastest, then y, then z",
+      "components": 1,
+      "unit": "code",
+      "bytes": 2097152,
+      "sha256": "279a6fc83b6b679328011cda3e1473eac8e72eb96087080dc32770f06a2cef68",
+      "labels": {
+        "0": "not_pore",
+        "1": "algorithm_candidate_unvalidated",
+        "2": "user_confirmed",
+        "3": "sem_eds_supported"
+      }
+    },
+    "geometry.vti": {
+      "path": "geometry.vti",
+      "format": "VTK ImageData, single Piece, PointData, ASCII",
+      "arrays": {
+        "ctpro_pore": "Float32",
+        "rock_phase_label": "UInt8",
+        "flow_model_label": "UInt8",
+        "porosity": "Float32",
+        "kxx": "Float32",
+        "kyy": "Float32",
+        "kzz": "Float32",
+        "pore_evidence": "UInt8"
+      },
+      "shape_zyx": [
+        128,
+        128,
+        128
+      ],
+      "origin_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "spacing_m_xyz": [
+        1.15081e-05,
+        1.15081e-05,
+        1.15081e-05
+      ],
+      "bytes": 51868359,
+      "sha256": "210878f95b410851c7155a31cc2328c268caca98bdc666daed18acaa7f358ea1"
+    },
+    "openlb/geometry.vti": {
+      "path": "openlb/geometry.vti",
+      "format": "VTK ImageData, single Piece, PointData, ASCII",
+      "arrays": {
+        "ctpro_pore": "Float32"
+      },
+      "note": "Single scalar for OpenLB import. Porous-medium properties are in the RAW arrays and metadata.",
+      "bytes": 4194713,
+      "sha256": "67c217068f88b557ab2c9f63da4cdc7c271225604c015adb243f00db32b00910"
+    }
+  },
+  "physical_coordinates": {
+    "origin_m_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "origin_convention": "export-local first voxel center (ROI bbox origin)",
+    "origin_evidence": "unknown_absolute_in_source_volume",
+    "spacing_m_xyz": [
+      1.15081e-05,
+      1.15081e-05,
+      1.15081e-05
+    ],
+    "spacing_evidence": "inferred",
+    "direction": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "direction_evidence": "unknown_assumed_identity",
+    "axis_order": "ZYX",
+    "node_span_m_xyz": [
+      0.0014615287000000002,
+      0.0014615287000000002,
+      0.0014615287000000002
+    ],
+    "voxel_support_size_m_xyz": [
+      0.0014730368,
+      0.0014730368,
+      0.0014730368
+    ],
+    "unit_status": "inferred"
+  },
+  "shape_zyx": [
+    128,
+    128,
+    128
+  ],
+  "spacing_m_xyz": [
+    1.15081e-05,
+    1.15081e-05,
+    1.15081e-05
+  ],
+  "spacing_evidence": "inferred",
+  "origin_m_xyz": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "node_span_m_xyz": [
+    0.0014615287000000002,
+    0.0014615287000000002,
+    0.0014615287000000002
+  ],
+  "voxel_support_size_m_xyz": [
+    0.0014730368,
+    0.0014730368,
+    0.0014730368
+  ],
+  "resampled": false,
+  "dataset_manifest": "..\\dataset\\dataset_manifest.json",
+  "dataset_sha256": null,
+  "pore_status": "candidate_unvalidated",
+  "pore_evidence_codes": {
+    "0": "not_pore",
+    "1": "algorithm_candidate_unvalidated",
+    "2": "user_confirmed",
+    "3": "sem_eds_supported"
+  },
+  "overlap_voxels": 0,
+  "counts": {
+    "total_voxels": 2097152,
+    "roi_voxels": 2097152,
+    "pore_voxels": 280747,
+    "pore_candidate_unvalidated_voxels": 280747,
+    "pore_confirmed_voxels": 0,
+    "flow_label_counts": {
+      "10": 280747,
+      "50": 1816405
+    },
+    "rock_label_counts": {
+      "1": 280747,
+      "2": 1435670,
+      "3": 380735
+    }
+  },
+  "status": {
+    "EXPORT_VALID": "pending_verification",
+    "IMPORT_VALID": "not_tested",
+    "GEOMETRY_VALID": "not_tested",
+    "CONVERGED": "not_tested",
+    "PORE_VALIDATED": "candidate_only"
+  },
+  "previews": {
+    "xy": [
+      "flow_labels_xy_064.png",
+      "rock_phases_xy_064.png"
+    ],
+    "xz": [
+      "flow_labels_xz_064.png",
+      "rock_phases_xz_064.png"
+    ],
+    "yz": [
+      "flow_labels_yz_064.png",
+      "rock_phases_yz_064.png"
+    ]
+  },
+  "scientific_notes": [
+    "CT intensity alone cannot identify minerals. Label classes as attenuation classes or mineral candidates.",
+    "Algorithmic labels, manual assignments, and independent verification are recorded separately as algorithm, manual, and validation.",
+    "The permeability of resolved void depends on a geometric flow calculation.",
+    "Permeability without experimental or SEM calibration is marked assumed.",
+    "NO_SPAN applies to the selected segmentation and connectivity rule."
+  ]
+}

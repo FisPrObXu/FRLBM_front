@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.2-draft",
+  "rois": [
+    {
+      "roi_id": "roi_c950d0ba",
+      "name": "pilot_128",
+      "shape_kind": "rectangle",
+      "params": {
+        "x0": 428,
+        "y0": 1015,
+        "x1": 556,
+        "y1": 1143
+      },
+      "z_start": 936,
+      "z_end": 1064,
+      "color": "#5dade2",
+      "visible": true,
+      "notes": "128 cubed pilot region at native resolution, from the same source as export 20261107_181008.",
+      "created_at": "2026-11-08T07:02:40.021071+00:00"
+    }
+  ],
+  "bbox_zyx_half_open": [
+    [
+      936,
+      1064
+    ],
+    [
+      1015,
+      1143
+    ],
+    [
+      428,
+      556
+    ]
+  ],
+  "z_convention": "half_open [z_start, z_end)",
+  "resampled": false,
+  "roi_mask_is_envelope_in_bbox": true
+}

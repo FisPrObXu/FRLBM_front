@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ctpro-workbench-flow-assignment-1.1",
+  "title": "rock_model/flow_assignment.json",
+  "type": "object",
+  "required": ["schema_version", "solver_isotropic_only", "regions"],
+  "properties": {
+    "schema_version": {"const": "1.1"},
+    "solver_isotropic_only": {"type": "boolean"},
+    "resolution_rule": {"const": "priority_then_region_id"},
+    "overlap_voxels": {"type": "integer", "minimum": 0},
+    "pore_status": {"enum": ["no_pore_assigned", "candidate_unvalidated",
+                             "partially_validated", "validated"]},
+    "assignment_snapshot": {"type": ["object", "null"]},
+    "note": {"type": "string"},
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["region_id", "selector", "flow_model", "confidence"],
+        "properties": {
+          "region_id": {"type": "string"},
+          "name": {"type": "string"},
+          "selector": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "include_all": {"type": "boolean"},
+              "roi_ids": {"type": "array", "items": {"type": "string"}},
+              "rock_phase_ids": {"type": "array", "items": {"type": "integer"}},
+              "gray_range": {
+                "type": "array", "minItems": 2, "maxItems": 2,
+                "items": {"type": "number"}
+              },
+              "spatial_mask": {"type": "string"},
+              "porosity_range": {
+                "type": "object",
+                "properties": {"min": {"type": "number"}, "max": {"type": "number"}}
+              },
+              "connectivity": {
+                "type": "object",
+                "properties": {"largest_only": {"type": "boolean"},
+                               "min_component_voxels": {"type": "integer"}}
+              },
+              "throat_range": {
+                "type": "object",
+                "properties": {"min_m": {"type": "number"}, "max_m": {"type": "number"}}
+              }
+            }
+          },
+          "flow_model": {"enum": ["RESOLVED_VOID", "HIGH_K_POROUS", "LOW_K_POROUS",
+                                  "IMPERMEABLE_SOLID", "UNCERTAIN"]},
+          "effective_porosity": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "permeability": {
+            "type": ["object", "null"],
+            "required": ["tensor_m2", "evidence"],
+            "properties": {
+              "tensor_m2": {
+                "type": "array", "minItems": 3, "maxItems": 3,
+                "items": {"type": "array", "minItems": 3, "maxItems": 3,
+                          "items": {"type": "number"}}
+              },
+              "evidence": {"enum": ["measured", "inferred", "assumed", "unknown"]},
+              "range_min_m2": {"type": ["number", "null"]},
+              "range_max_m2": {"type": ["number", "null"]}
+            }
+          },
+          "confidence": {"enum": ["high", "medium", "low"]},
+          "scenario": {"type": ["string", "null"]},
+          "notes": {"type": "string"},
+          "priority": {"type": "integer"},
+          "assignment_source": {"enum": ["algorithm_default", "manual", "imported",
+                                         "explicit_cli_flag"]},
+          "validation_status": {"enum": ["unvalidated_no_sem", "sem_eds_supported",
+                                         "user_confirmed", "rejected"]}
+        }
+      }
+    }
+  }
+}

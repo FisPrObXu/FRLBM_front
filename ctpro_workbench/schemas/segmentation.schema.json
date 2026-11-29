@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ctpro-workbench-segmentation-1.1",
+  "title": "rock_model/segmentation.json",
+  "type": "object",
+  "required": ["schema_version", "model", "label_dtype", "background_id"],
+  "properties": {
+    "schema_version": {"const": "1.1"},
+    "label_dtype": {"const": "uint8"},
+    "background_id": {"const": 0},
+    "background_meaning": {"type": "string"},
+    "model": {
+      "type": "object",
+      "required": ["phases", "boundary_algorithm", "phase_to_flow"],
+      "properties": {
+        "phases": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["phase_id", "candidate_name", "gray_min", "gray_max",
+                         "algorithm", "confidence", "validation_status"],
+            "properties": {
+              "phase_id": {"type": "integer", "minimum": 1, "maximum": 255},
+              "candidate_name": {"type": "string", "minLength": 1},
+              "gray_min": {"type": "number"},
+              "gray_max": {"type": "number"},
+              "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+              "algorithm": {"enum": ["manual", "multi_otsu", "gmm", "watershed",
+                                     "random_forest", "imported"]},
+              "confidence": {"enum": ["high", "medium", "low"]},
+              "validation_status": {"enum": ["unvalidated_no_sem", "sem_eds_supported",
+                                             "user_confirmed", "rejected"]},
+              "evidence_refs": {"type": "array", "items": {"type": "string"}},
+              "volume_fraction": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          }
+        },
+        "boundary_algorithm": {"type": "string"},
+        "phase_to_flow": {
+          "type": "object",
+          "additionalProperties": {"enum": [10, 20, 30, 40, 50]}
+        },
+        "display_name_rule": {"type": "string"}
+      }
+    }
+  }
+}

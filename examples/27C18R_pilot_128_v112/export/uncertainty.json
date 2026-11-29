@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.1",
+  "flow_model_labels": {
+    "10": "RESOLVED_VOID",
+    "20": "HIGH_K_POROUS",
+    "30": "LOW_K_POROUS",
+    "40": "IMPERMEABLE_SOLID",
+    "50": "UNCERTAIN"
+  },
+  "uncertain_voxels": 1816405,
+  "pore_status": "candidate_unvalidated",
+  "pore_candidate_unvalidated_voxels": 280747,
+  "pore_confirmed_voxels": 0,
+  "note": "Treat uncertain voxels in separate scenarios. Pore candidates require manual or independent SEM/EDS validation before confirmation."
+}

@@ -1,0 +1,24 @@
+{
+  "package": "examples/27C18R_pilot_128_v112/structure_export",
+  "checks": {
+    "gray_raw_matches_source": true,
+    "envelope_raw_matches_source": true,
+    "roi_mask_raw_matches_source": true,
+    "rock_raw_matches_source": true,
+    "pore_candidate_raw_matches_source": true,
+    "vti_gray_matches_raw": true,
+    "vti_rock_matches_raw": true,
+    "vti_pore_matches_raw": true,
+    "pore_candidate_binary": true,
+    "pore_candidate_within_roi": true,
+    "no_flow_parameters": true,
+    "migration_draft_present": true,
+    "migration_draft_optional": true
+  },
+  "errors": [],
+  "all_ok": true,
+  "counts_verified": {
+    "pore_candidate_voxels": 280747,
+    "roi_voxels": 2097152
+  }
+}
