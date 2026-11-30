@@ -1,7 +1,7 @@
 """Structure data package: the primary A-side deliverable.
 
 Contains raw ROI grayscale, envelope, ROI mask, structural zoning, pore candidates,
-spatial coordinates, segmentation parameters, evidence state and hashes.
+spatial coordinates, segmentation parameters and evidence.
 It never requires porosity, permeability or flow boundary conditions.
 The legacy flow assignment is shipped as a migration draft only.
 """
@@ -415,12 +415,7 @@ def export_structure_package(out_dir: str, project, *,
               newline="\n") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    checksum_lines = ["%s  %s" % (rec["sha256"], rec["path"]) for rec in manifest_files]
-    with open(os.path.join(out_dir, "checksums.sha256"), "x", encoding="ascii",
-              newline="\n") as f:
-        f.write("\n".join(checksum_lines) + "\n")
     files.append("manifest.json")
-    files.append("checksums.sha256")
 
     verification = verify_structure_package(out_dir, gray, envelope, roi_mask, rock,
                                             pore_candidate, hydraulic_labels,

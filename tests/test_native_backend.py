@@ -1,7 +1,7 @@
 """Tests for FRLBM native capability plumbing and spatial native classes.
 
 These tests do not claim a live Dragonfly connection.  The live capability
-probe and real 60R acceptance are recorded separately in artifacts.
+probe and native operations are tested separately.
 """
 import json
 import os

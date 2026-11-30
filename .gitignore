@@ -8,5 +8,4 @@ __pycache__/
 /exports/dragonfly_bridge/*
 !/exports/dragonfly_bridge/README.txt
 /exports/handoff/
-/examples/*/dataset/**/*.raw
 /artifacts/gui_*.png

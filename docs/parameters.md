@@ -32,6 +32,6 @@
 | Hydraulic clear scope | Selection, one domain within an ROI, or all assignments within an ROI | Selection scope is available only while a selection exists. |
 | Export ROI scope | Single, union, or separate packages | Visibility in the viewport does not change the selected export scope. |
 | Geometry VTI | Off | When enabled, adds one binary VTI alongside the arrays. |
-| Delivery | ZIP and SHA-256 sidecar | The unpacked directory is optional. The content signature and ZIP hash serve different purposes. |
+| Delivery | ZIP | You can also retain an unpacked directory. |
 
 Native operations and optional features depend on the active Dragonfly connection. See the [integration guide](dragonfly.md) for capability status meanings.

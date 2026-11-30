@@ -1,9 +1,6 @@
 """Small controlled delivery acceptance for the v1.3.1 unified export.
 
-Uses a synthetic 16x12x10 project (not the production project) so the complete
-ZIP build, reuse and post-clear package readback finish quickly.  The production
-project copy is handled by ``v131_convergence_acceptance.py`` for destructive
-hydraulic checks; this script verifies the real ZIP/service path.
+Uses a small synthetic project to check ZIP export, reuse, and read-back after clearing a hydraulic assignment.
 """
 from __future__ import annotations
 
@@ -12,6 +9,7 @@ import os
 import sys
 import zipfile
 from datetime import datetime, timezone
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -24,7 +22,6 @@ from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from ctpro_workbench.core import delivery as delivery_core  # noqa: E402
 from ctpro_workbench.core.dataset import DatasetManifest  # noqa: E402
-from ctpro_workbench.core.export import sha256_file  # noqa: E402
 from ctpro_workbench.core.labels import RockModel, RockPhase  # noqa: E402
 from ctpro_workbench.core.project import create_project  # noqa: E402
 from ctpro_workbench.core.roi import ROI  # noqa: E402
@@ -76,9 +73,9 @@ def main() -> int:
         roi_id = project.rois.rois[0].roi_id
         pre = window._build_or_reuse_delivery(
             [roi_id], keep_directory=False, mode="single")
-        pre_hash = sha256_file(pre["zip_path"])
+        old_zip = Path(pre["zip_path"]).read_bytes()
         result["checks"]["pre_export"] = {
-            "zip": pre["zip_path"], "zip_sha256": pre["zip_sha256"],
+            "zip": pre["zip_path"],
             "signature": pre["signature"], "reused": bool(pre.get("reused"))}
 
         # Clear the first half of the domain-4 block; keep old ZIP untouched.
@@ -103,9 +100,7 @@ def main() -> int:
             "reused_on_repeat": bool(repeat.get("reused")),
             "repeat_same_zip": repeat["zip_path"] == post["zip_path"],
             "visibility_reused": bool(visibility.get("reused")),
-            "old_zip_hash_unchanged": sha256_file(pre["zip_path"]) == pre_hash,
-            "old_zip_sha256": pre_hash,
-            "new_zip_sha256": sha256_file(post["zip_path"]),
+            "old_zip_unchanged": Path(pre["zip_path"]).read_bytes() == old_zip,
             "index_count": len(latest_index),
         }
 
@@ -141,7 +136,7 @@ def main() -> int:
             and result["checks"]["post_export"]["reused_on_repeat"]
             and result["checks"]["post_export"]["repeat_same_zip"]
             and result["checks"]["post_export"]["visibility_reused"]
-            and result["checks"]["post_export"]["old_zip_hash_unchanged"]
+            and result["checks"]["post_export"]["old_zip_unchanged"]
             and result["checks"]["failed_export"]["index_unchanged"]
             and result["checks"]["failed_export"]["latest_valid"]
             and result["checks"]["package_labels"]["cleared_first_half_zero"]

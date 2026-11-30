@@ -118,7 +118,7 @@ def main() -> int:
         "structure_export": window.last_structure_export.get("out_dir"),
         "structure_verification_ok": window.last_structure_export.get("verification", {}).get("all_ok"),
         "handoff": {k: handoff.get(k) for k in
-                    ("zip_path", "zip_bytes", "zip_sha256", "sidecar_path",
+                    ("zip_path", "zip_bytes",
                      "run_dir", "field_manifest_md", "transfer_performed")},
         "screenshots": sorted(os.listdir(SHOTS)),
     }

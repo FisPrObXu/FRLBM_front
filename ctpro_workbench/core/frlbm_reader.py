@@ -1,7 +1,7 @@
 """Read-only FRLBM consumer for A-side structure packages.
 
 The A-side package is a contract, not a solver input.  This reader verifies the
-declared array shapes/dtypes/checksums and exposes read-only memory maps for the
+declared array shapes, data types and file integrity and exposes read-only memory maps for the
 FRLBM handoff.  It never rewrites the package or infers mineral identity from
 labels.
 """

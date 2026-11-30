@@ -1,4 +1,4 @@
-"""Solver-neutral export: multi-array VTI, uint8 RAW, maps, manifest, checksums, previews.
+"""Solver-neutral export: multi-array VTI, uint8 RAW, maps, manifest, previews.
 
 Two VTI flavours are produced by the legacy ``export_project`` path:
   * ``geometry.vti``          - multi-array (pore, labels, porosity, K) for inspection;
@@ -563,11 +563,7 @@ def export_package(out_dir: str, *, shape_zyx: Sequence[int],
               encoding="utf-8", newline="\n") as f:
         json.dump(mesh_manifest, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    checksum_lines = ["%s  %s" % (rec["sha256"], rec["path"]) for rec in manifest_files]
-    with open(os.path.join(out_dir, "checksums.sha256"), "x",
-              encoding="ascii", newline="\n") as f:
-        f.write("\n".join(checksum_lines) + "\n")
-    return {"out_dir": out_dir, "files": len(manifest_files) + 2,
+    return {"out_dir": out_dir, "files": len(manifest_files) + 1,
             "pore_voxels": int(pore_u8.sum()), "connectivity": report,
             "manifest": os.path.join(out_dir, "mesh_manifest.json")}
 
@@ -640,7 +636,6 @@ def verify_package(out_dir: str) -> Dict:
     k = np.fromfile(os.path.join(out_dir, "permeability_map.raw"),
                     dtype="<f4").reshape(shape + (3,))
     checks["permeability_components"] = bool(k.shape[-1] == 3)
-    checks["checksums_present"] = os.path.isfile(os.path.join(out_dir, "checksums.sha256"))
     for key, ok in checks.items():
         if ok is False:
             errors.append("Verify failed: %s" % key)

@@ -18,7 +18,7 @@ TARGETS = [
     ("quick-start.md", "quick-start.pdf", "FRLBM Workbench Quick Start", "Version 1.5.0"),
     ("parameters.md", "parameters.pdf", "FRLBM Workbench Parameters", "Version 1.5.0"),
     ("checklist.md", "checklist.pdf", "FRLBM Workbench Manual Verification", "Version 1.5.0"),
-    ("validation.md", "validation.pdf", "FRLBM 60R Validation", "Version 1.5.0"),
+    ("validation.md", "validation.pdf", "Review an Included Example", "Version 1.5.0"),
 ]
 
 

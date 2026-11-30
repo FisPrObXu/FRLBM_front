@@ -1,4 +1,4 @@
-"""Full-resolution ROI analysis and A->B package on the imported 60R project."""
+"""Full-resolution ROI analysis and A->B package on an imported project."""
 from __future__ import annotations
 
 import json
@@ -29,7 +29,7 @@ def main() -> int:
     z0 = max(0, (nz - side) // 2)
     y0 = max(0, (ny - side) // 2)
     x0 = max(0, (nx - side) // 2)
-    roi = ROI(roi_id="roi_60R_center", name="ROI_60R_center_%d" % side,
+    roi = ROI(roi_id="roi_center", name="ROI_center_%d" % side,
               shape_kind="rectangle",
               params={"x0": x0, "y0": y0, "x1": min(nx, x0 + side),
                       "y1": min(ny, y0 + side)},

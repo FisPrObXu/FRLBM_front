@@ -1,20 +1,19 @@
 """Write a legacy identity supplement for an already frozen structure package.
 
-The frozen package is never modified. The supplement links the package fingerprint
+The frozen package is never modified. The supplement links the package metadata
 to the original project / dataset / ROI identity so B can associate existing results
 without recomputation.
 
 Usage::
 
     .venv\\Scripts\\python.exe scripts\\write_identity_supplement.py ^
-        --project examples\\27C18R_pilot_128_v112 ^
-        --package examples\\27C18R_pilot_128_v112\\structure_export ^
+        --project examples\\example2 ^
+        --package examples\\example2\\structure_export ^
         --out-dir exports\\handoff\\<run_dir>
 """
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import sys
@@ -32,29 +31,19 @@ def _read(path):
         return json.load(f)
 
 
-def _sha256(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            h.update(block)
-    return h.hexdigest()
-
-
 def build_supplement(project_dir: str, package_dir: str) -> dict:
     project_dir = os.path.abspath(project_dir)
     package_dir = os.path.abspath(package_dir)
     project = _read(os.path.join(project_dir, "project.json"))
     manifest = DatasetManifest.load(os.path.join(project_dir, "dataset",
                                                  "dataset_manifest.json"))
+    source_path = os.path.join(project_dir, manifest.path)
     roi_files = project.get("rois", {}).get("files", [])
     rois = [_read(os.path.join(project_dir, rel)) for rel in roi_files
             if os.path.isfile(os.path.join(project_dir, rel))]
     pkg_manifest = _read(os.path.join(package_dir, "manifest.json"))
     pkg_metadata = _read(os.path.join(package_dir, "metadata.json"))
     pkg_roi = _read(os.path.join(package_dir, "roi.json"))
-    checksums = os.path.join(package_dir, "checksums.sha256")
-    if not os.path.isfile(checksums):
-        raise SystemExit("The package is missing checksums. sha256: %s" % package_dir)
     existing_identity = pkg_metadata.get("identity")
     dataset_id = manifest.dataset_id
     sample_id, sample_source = infer_sample_id(
@@ -69,7 +58,6 @@ def build_supplement(project_dir: str, package_dir: str) -> dict:
             "bundle_id": pkg_manifest.get("bundle_id"),
             "schema_version": pkg_manifest.get("schema_version"),
             "created_at": pkg_manifest.get("created_at"),
-            "checksums_sha256": _sha256(checksums),
             "verification_present": os.path.isfile(os.path.join(package_dir,
                                                                 "verification.json")),
             "identity_embedded_in_package": existing_identity,
@@ -106,11 +94,9 @@ def build_supplement(project_dir: str, package_dir: str) -> dict:
             "spacing_evidence": manifest.spacing_evidence,
             "origin_evidence": manifest.origin_evidence,
             "direction_evidence": manifest.direction_evidence,
-            "sha256": manifest.sha256,
-            "bytes": os.path.getsize(manifest.path) if os.path.isfile(manifest.path) else None,
+            "bytes": os.path.getsize(source_path) if os.path.isfile(source_path) else None,
         },
-        "association_note": ("B-end can first verify old packages with this record checksums_sha256, then use source_index "
-                             "Positions the same window in the original volume; no partitioning or recalculation is required."),
+        "association_note": "Use the original source index to locate the same window in the original volume.",
         "not_modified": ["structure_export/manifest.json", "structure_export/metadata.json",
                          "structure_export/arrays/*", "structure_export/geometry.vti"],
     }
@@ -130,7 +116,6 @@ def render_markdown(doc: dict) -> str:
         "",
         "- Package path: `%s ’" % pkg["path"],
         "- bundle_id / schema：`%s` / `%s`" % (pkg["bundle_id"], pkg["schema_version"]),
-        "- ` checksums . sha256 `The ’ SHA256 ：` %s `" % pkg["checksums_sha256"],
         "- Package already contains identity: `%s ’" % bool(pkg["identity_embedded_in_package"]),
         "",
         "Identity",
@@ -184,7 +169,6 @@ def main(argv=None) -> int:
     with open(md_path, "x", encoding="utf-8", newline="\n") as f:
         f.write(render_markdown(doc))
     print(json.dumps({"supplement_json": json_path, "supplement_md": md_path,
-                      "package_checksums_sha256": doc["package"]["checksums_sha256"],
                       "identity": doc["identity"]}, ensure_ascii=False, indent=2))
     return 0
 

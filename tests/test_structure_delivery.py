@@ -89,7 +89,7 @@ def test_structure_package_without_flow_parameters(tmp_path, demo_project, synth
                 "arrays/roi_mask.uint8.raw", "arrays/rock_phase_labels.uint8.raw",
                 "arrays/pore_candidate.uint8.raw", "geometry.vti", "metadata.json",
                 "segmentation.json", "evidence.json", "roi.json",
-                "connectivity_report.json", "manifest.json", "checksums.sha256",
+                "connectivity_report.json", "manifest.json",
                 "migration/flow_assignment.draft.json"):
         assert (out / rel).is_file(), rel
     assert 'format="binary"' in (out / "geometry.vti").read_text(encoding="ascii")
@@ -166,8 +166,6 @@ def test_structure_package_hashes_and_counts(tmp_path, demo_project, synthetic_v
     manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["flow_assignment_status"] == "migration_draft_only"
     assert manifest["pore_status"] == "candidate_unvalidated"
-    lines = (out / "checksums.sha256").read_text(encoding="ascii").strip().splitlines()
-    assert len(lines) == len(manifest["files"])
     from ctpro_workbench.core.export import sha256_file
     for rec in manifest["files"]:
         assert sha256_file(str(out / rec["path"])) == rec["sha256"]

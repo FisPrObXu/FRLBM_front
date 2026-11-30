@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import write_identity_supplement as ident  # noqa: E402
 
-EXAMPLE = os.path.join(ROOT, "examples", "27C18R_pilot_128_v112")
+EXAMPLE = os.path.join(ROOT, "examples", "example2")
 
 
 @pytest.fixture(scope="module")
@@ -79,7 +79,6 @@ def test_gui_export_reuses_unchanged_delivery(app, tmp_path, demo_project,
     assert first["reused"] is False
     assert second["reused"] is True
     assert second["zip_path"] == first["zip_path"]
-    assert second["zip_sha256"] == first["zip_sha256"]
     records = delivery_core.load_index(str(tmp_path / "handoff"))
     assert len(records) == 1
     assert delivery_core.validate_record(records[0])
@@ -102,9 +101,7 @@ def test_gui_export_and_package(app, tmp_path, demo_project, synthetic_volume, m
     app.processEvents()
     handoff = window.last_handoff
     assert os.path.isfile(handoff["zip_path"])
-    assert os.path.isfile(handoff["sidecar_path"])
     assert handoff["transfer_performed"] is False
-    assert handoff["zip_bytes"] > 0 and len(handoff["zip_sha256"]) == 64
     summary = json.load(open(os.path.join(handoff["run_dir"], "handoff_summary.json"),
                              encoding="utf-8"))
     assert summary["transfer_performed"] is False
@@ -117,16 +114,15 @@ def test_gui_export_and_package(app, tmp_path, demo_project, synthetic_volume, m
                     reason="Example item does not exist")
 def test_legacy_supplement_links_frozen_package(tmp_path):
     doc = ident.build_supplement(EXAMPLE, os.path.join(EXAMPLE, "structure_export"))
-    assert doc["identity"]["sample_id"] == "27C18R"
-    assert doc["identity"]["sample_id_source"] == "inferred_from_raw_folder_name"
-    assert doc["identity"]["dataset_id"] == "dataset"
-    assert doc["identity"]["dataset_id_is_generic_default"] is True
+    assert doc["identity"]["sample_id"] == "example2"
+    assert doc["identity"]["sample_id_source"] == "dataset_id_fallback"
+    assert doc["identity"]["dataset_id"] == "example2"
+    assert doc["identity"]["dataset_id_is_generic_default"] is False
     assert doc["identity"]["project_id"].startswith("proj_")
     assert len(doc["identity"]["roi_ids"]) == 1
     assert doc["identity"]["source_index"]["bbox_zyx_half_open"] == [[936, 1064],
                                                                      [1015, 1143],
                                                                      [428, 556]]
-    assert len(doc["package"]["checksums_sha256"]) == 64
     assert doc["package"]["identity_embedded_in_package"] is None
     assert "same window in the original volume" in doc["association_note"]
     sys.argv = ["x", "--project", EXAMPLE, "--package",
@@ -134,5 +130,4 @@ def test_legacy_supplement_links_frozen_package(tmp_path):
                 "--out-dir", str(tmp_path)]
     assert ident.main(sys.argv[1:]) == 0
     out = json.load(open(tmp_path / "IDENTITY_SUPPLEMENT.json", encoding="utf-8"))
-    assert out["package"]["checksums_sha256"] == doc["package"]["checksums_sha256"]
     assert (tmp_path / "IDENTITY_SUPPLEMENT.md").is_file()

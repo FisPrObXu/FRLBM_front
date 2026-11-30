@@ -4,7 +4,7 @@ A structure package transfers a voxel grid, its classifications, and their evide
 
 ## Geometry and arrays
 
-The manifest and verification files identify the package members and record checksums. Use the associated `geometry_contract.json` when available. Arrays are written in C order with **ZYX** indexing and half-open ROI bounds. Parse dtype, byte order, shape, and source index offsets from the package. Physical spacing and origin are given in **XYZ** order in meters. The export-local origin is the center of the first voxel in the ROI bounding box. For each axis with *n* voxels and spacing *s*, the span between the end voxel centers is *(n − 1)s* and the full voxel support is *ns*.
+The manifest and verification files list the exported files and their validation results. Use the associated `geometry_contract.json` when available. Arrays are written in C order with **ZYX** indexing and half-open ROI bounds. Parse dtype, byte order, shape, and source index offsets from the package. Physical spacing and origin are given in **XYZ** order in meters. The export-local origin is the center of the first voxel in the ROI bounding box. For each axis with *n* voxels and spacing *s*, the span between the end voxel centers is *(n − 1)s* and the full voxel support is *ns*.
 
 Files vary by exporter and package version. Use its manifest to locate grayscale, envelope, ROI mask, structure phase labels, pore-candidate labels, and evidence. Metadata records include ROI geometry, segmentation, connectivity and uncertainty. Keep voxels outside the ROI separate from structures inside its bounding box. The [repository schemas](../ctpro_workbench/schemas) document project and legacy export fields. The [source reader](../ctpro_workbench/core/frlbm_reader.py) implements read-only package verification.
 
@@ -25,11 +25,11 @@ When present, `hydraulic_domain_labels.uint8.raw` contains those codes and `hydr
 
 ## Verify before consuming
 
-### 1. Check the recorded hashes
+### 1. Review the exported files
 
-Compare file sizes, hashes, and voxel counts with the manifest and verification report. If a ZIP sidecar was supplied, verify that digest before extracting the archive.
+Open the package and compare file sizes and voxel counts with the manifest and verification report.
 
-![Check that package files arrived intact](assets/steps/review-sha.svg)
+![Check that package files arrived intact](assets/steps/review-package.svg)
 
 ### 2. Match the array conventions
 

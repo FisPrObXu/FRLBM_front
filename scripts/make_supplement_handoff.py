@@ -5,18 +5,17 @@ no daily project. Produces exactly one run directory under exports/handoff:
 
     M0_supplement_v1/
       M0_supplement.zip
-      M0_supplement.zip.sha256
-      SUPPLEMENT_INDEX.json          (member list, hashes, association fingerprint)
+      SUPPLEMENT_INDEX.json          (member list and source identity)
 
 ZIP layout:
     M0_supplement/README.md
     M0_supplement/manifest.json
     M0_supplement/identity/IDENTITY_SUPPLEMENT.json|md
-    M0_supplement/fixtures/roi_import_v1/...   (dataset + two fixtures + checksums)
+    M0_supplement/fixtures/roi_import_v1/...   (dataset and two fixtures)
 """
 from __future__ import annotations
 
-import hashlib
+import argparse
 import json
 import os
 import shutil
@@ -27,18 +26,9 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEMO1 = os.path.abspath(os.path.join(ROOT, os.pardir))
 HANDOFF_ROOT = os.path.join(DEMO1, "exports", "handoff")
-IDENTITY_DIR = os.path.join(HANDOFF_ROOT, "27C18R_pilot_128_v112_20261108_172324")
 FIXTURE_ROOT = os.path.join(DEMO1, "exports", "fixtures", "roi_import_v1")
 OUT_DIR = os.path.join(HANDOFF_ROOT, "M0_supplement_v1")
 ZIP_NAME = "M0_supplement.zip"
-
-
-def sha256_file(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            h.update(block)
-    return h.hexdigest()
 
 
 def _read(path):
@@ -54,14 +44,14 @@ def _write(path, payload):
 
 def member_entry(rel, source, purpose):
     return {"relative_path": rel, "purpose": purpose,
-            "bytes": os.path.getsize(source), "sha256": sha256_file(source)}
+            "bytes": os.path.getsize(source)}
 
 
-def build() -> dict:
+def build(identity_dir: str) -> dict:
     if os.path.isdir(OUT_DIR):
         raise SystemExit("Supplementary package directory already exists and no duplicate generation: %s" % OUT_DIR)
-    identity_json = os.path.join(IDENTITY_DIR, "IDENTITY_SUPPLEMENT.json")
-    identity_md = os.path.join(IDENTITY_DIR, "IDENTITY_SUPPLEMENT.md")
+    identity_json = os.path.join(identity_dir, "IDENTITY_SUPPLEMENT.json")
+    identity_md = os.path.join(identity_dir, "IDENTITY_SUPPLEMENT.md")
     for required in (identity_json, identity_md,
                      os.path.join(FIXTURE_ROOT, "fixtures_summary.json")):
         if not os.path.isfile(required):
@@ -85,25 +75,22 @@ def build() -> dict:
 
     fixture_target = os.path.join(staging, "fixtures", "roi_import_v1")
     shutil.copytree(FIXTURE_ROOT, fixture_target,
-                    ignore=shutil.ignore_patterns("__pycache__"))
+                    ignore=shutil.ignore_patterns("__pycache__", "*.sha256"))
     for dirpath, _, filenames in os.walk(fixture_target):
         for name in sorted(filenames):
             full = os.path.join(dirpath, name)
             rel = "M0_supplement/" + os.path.relpath(full, staging).replace(os.sep, "/")
-            purpose = ("Plugins/composed data (import_test, non-scientific partition)"
-                       if name != "checksums.sha256" else "Checksums for binds")
+            purpose = "Synthetic ROI import fixture"
             members.append(member_entry(rel, full, purpose))
 
     readme = os.path.join(staging, "README.md")
     with open(readme, "x", encoding="utf-8", newline="\n") as f:
         f.write("# M0 Supplemental Handheld (IDC + Non-Rectangular ROI Importer Plugin) \n \n")
         f.write("_Other Organiser %s （ UTC ） \n \n" % datetime.now(timezone.utc).isoformat())
-        f.write("#1. Old package associated fingerprints \n \n")
+        f.write("#1. Original package identity \n \n")
         f.write("- Old package: `%s ’ \n" % old_pkg["path"])
         f.write("- bundle_id / schema：`%s` / `%s`\n"
                 % (old_pkg["bundle_id"], old_pkg["schema_version"]))
-        f.write("- ** Linked fingerprints** (in package) checksums . sha256 `The ’ SHA256 ）：` %s ` \n \n"
-                % old_pkg["checksums_sha256"])
         f.write("## 2. M0 Window with daily Distinction of items \n \n")
         f.write("- M0 original structure package ROI:Z= [936,1064), source index `%s ’ \n"
                 % identity["identity"]["source_index"]["bbox_zyx_half_open"])
@@ -121,10 +108,10 @@ def build() -> dict:
         f.write("- Z is always half-opened `[z_start, z_end] ’; all arrays are ZYX/C, local encircling box coordinates,"
                 "Absolute Index = `bbox_origin_index_zyx + Local Index ’. \n \n")
         f.write("#4. List of members \n \n")
-        f.write("⁇  Relative path  ⁇  Use  ⁇  Byte  ⁇ SHA256 | \n |---|---|---|---| \n")
+        f.write("| Relative path | Use | Bytes |\n|---|---|---|\n")
         for m in members:
-            f.write("| `%s` | %s | %d | `%s` |\n"
-                    % (m["relative_path"], m["purpose"], m["bytes"], m["sha256"]))
+            f.write("| `%s` | %s | %d |\n"
+                    % (m["relative_path"], m["purpose"], m["bytes"]))
         f.write("\n did not perform cross-transmission transfer: `transfer_performed = false ’. \n")
 
     manifest = {
@@ -135,7 +122,6 @@ def build() -> dict:
             "package_path": old_pkg["path"],
             "bundle_id": old_pkg["bundle_id"],
             "package_schema_version": old_pkg["schema_version"],
-            "checksums_sha256": old_pkg["checksums_sha256"],
             "sample_id": identity["identity"]["sample_id"],
             "dataset_id": identity["identity"]["dataset_id"],
             "project_id": identity["identity"]["project_id"],
@@ -159,7 +145,7 @@ def build() -> dict:
     manifest_path = os.path.join(staging, "manifest.json")
     _write(manifest_path, manifest)
     members.append(member_entry("M0_supplement/manifest.json", manifest_path,
-                                "List of supplementary packages (associated fingerprints, members, semantics)"))
+                                "List of supplementary packages (source identity, members, and semantics)"))
     members.append(member_entry("M0_supplement/README.md", readme,
                                 "Supplementary package descriptions (excluding daily Item)"))
 
@@ -170,19 +156,12 @@ def build() -> dict:
                 full = os.path.join(dirpath, name)
                 arc = os.path.relpath(full, os.path.dirname(staging)).replace(os.sep, "/")
                 zf.write(full, arc)
-    digest = sha256_file(zip_path)
-    sidecar = zip_path + ".sha256"
-    with open(sidecar, "x", encoding="ascii", newline="\n") as f:
-        f.write("%s  %s\n" % (digest, ZIP_NAME))
     shutil.rmtree(os.path.join(OUT_DIR, "_staging"))
 
     index = {
         "schema": "ctpro.handoff.m0_supplement.index/1",
         "zip_path": zip_path,
         "zip_bytes": os.path.getsize(zip_path),
-        "zip_sha256": digest,
-        "sidecar_path": sidecar,
-        "association_fingerprint": old_pkg["checksums_sha256"],
         "members": sorted(members, key=lambda m: m["relative_path"]),
         "transfer_performed": False,
     }
@@ -192,11 +171,10 @@ def build() -> dict:
 
 
 def main() -> int:
-    index = build()
-    print(json.dumps({k: index[k] for k in
-                      ("zip_path", "zip_bytes", "zip_sha256", "sidecar_path",
-                       "association_fingerprint", "transfer_performed")},
-                     ensure_ascii=False, indent=2))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--identity-dir", required=True)
+    index = build(parser.parse_args().identity_dir)
+    print(json.dumps({"zip_path": index["zip_path"], "zip_bytes": index["zip_bytes"]}, indent=2))
     return 0
 
 

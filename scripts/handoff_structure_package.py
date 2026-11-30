@@ -1,11 +1,10 @@
-"""Build a copy-ready structure handoff bundle (ZIP + SHA256 sidecar + field manifest).
+"""Build a copy-ready structure handoff bundle (ZIP and field manifest).
 
 Read-only with respect to the existing structure package: no re-segmentation, no
 array rewriting, no threshold changes. It only
   * re-verifies the package against its own manifest and the source RAW slice,
-  * documents every array field (path/semantic/shape/dtype/endianness/unit/bytes/sha256/labels),
+  * documents every array field (path/semantic/shape/dtype/endianness/unit/bytes/labels),
   * packs the package plus the field manifest into a ZIP,
-  * writes a same-named ``.zip.sha256`` sidecar.
 
 Outputs go under the approved root ``research/workflow/exports/handoff``. Creating the
 ZIP is NOT a cross-machine transfer; the report always states ``transfer_performed=false``.
@@ -13,7 +12,7 @@ ZIP is NOT a cross-machine transfer; the report always states ``transfer_perform
 Usage::
 
     .venv\\Scripts\\python.exe scripts\\handoff_structure_package.py ^
-        --package examples\\27C18R_pilot_128_v112\\structure_export
+        --package examples\\example2\\structure_export
 """
 from __future__ import annotations
 
@@ -61,9 +60,8 @@ OPTIONAL_RELATIVE = {
     "connectivity_report.json": "pore candidate connectivity report (6/18/26 neighbourhood)",
     "preview/xy_gray_064.png": "Mid-level greyscale preview (for artificial visualization only, non-data)",
     "preview/xy_zones_064.png": "Mid-level Partition Preview Map (human visual only, non-data)",
-    "checksums.sha256": "Package-by-Paint List of SHA256 Texts",
     "verification.json": "Read checkback results back on export",
-    "manifest.json": "List of packages (document, Hash, status)",
+    "manifest.json": "Exported files and verification status",
     "metadata.json": "Cluster contract, spatial coordinates, count and status",
     "segmentation.json": "Definitions of thresholds, algorithms and categories; porosity candidate rules",
     "evidence.json": "Levels of evidence and reasons for failure to verify",
@@ -76,7 +74,7 @@ REQUIRED_RELATIVE = [
     "arrays/rock_phase_labels.uint8.raw",
     "arrays/pore_candidate.uint8.raw",
     "metadata.json", "segmentation.json", "evidence.json",
-    "roi.json", "manifest.json", "checksums.sha256", "verification.json",
+    "roi.json", "manifest.json", "verification.json",
 ]
 VERIFICATION_SCHEMA = "ctpro.structure.verification/2"
 
@@ -233,7 +231,8 @@ def verify_package(package_dir: str) -> dict:
             dm.path = os.path.abspath(os.path.join(project_root, dm.path))
         if os.path.isfile(dm.path):
             volume = Volume(dm)
-            (z0, z1), (y0, y1), (x0, x1) = roi_doc["bbox_zyx_half_open"]
+            (z0, z1), (y0, y1), (x0, x1) = metadata.get(
+                "dataset_bbox_zyx_half_open", roi_doc["bbox_zyx_half_open"])
             source = volume.read(z0, z1, y0, y1, x0, x1)
             source_ok = bool(np.array_equal(np.asarray(source, dtype=np.uint16), gray))
             source_info = {"dataset_path": dm.path, "dataset_sha256": dm.sha256,
@@ -358,13 +357,13 @@ def _render_markdown(doc: dict, verification: dict) -> str:
     lines.append("")
     lines.append("#1. Numerical fields")
     lines.append("")
-    lines.append("⁇  Relative path  ⁇  Semantic  ⁇  Requirement  ⁇ shape ( ZYX ) | dtype Byte Order Axis/Sequences Unit Number of bytes SHA256 |")
+    lines.append("| Relative path | Meaning | Required | Shape (ZYX) | Data type | Byte order | Axis order | Unit | Bytes |")
     lines.append("|---|---|---|---|---|---|---|---|---|---|")
     for f in doc["array_fields"]:
-        lines.append("| `%s` | %s | %s | %s | %s | %s | %s/%s | %s | %s | `%s` |" % (
+        lines.append("| `%s` | %s | %s | %s | %s | %s | %s/%s | %s | %s |" % (
             f["path"], f["semantic"], "Yes." if f["required"] else "Yes",
             "×".join(str(v) for v in f["shape_zyx"]), f["dtype"], f["endianness"],
-            f["axis_order"], f["order"], f["unit"], f["bytes"], f["sha256"]))
+            f["axis_order"], f["order"], f["unit"], f["bytes"]))
     lines.append("")
     lines.append("Label explanation: ` roi_mask ` 0= ROI External/1 = ROI Inside; ’ envelope `0 = external/1 = inside the envelope;"
                  "`rock_phase_labels `0=ROI ’ and the rest is the decay category id; `pore_candidate ’ "
@@ -419,7 +418,7 @@ def _render_markdown(doc: dict, verification: dict) -> str:
 
 
 def _verify_zip_crc(zip_path: str) -> None:
-    """One CRC pass over the ZIP; integrity is finalized by the ZIP SHA256."""
+    """Read each archive member and verify its ZIP CRC."""
     with zipfile.ZipFile(zip_path, "r") as zf:
         bad = zf.testzip()
         if bad is not None:
@@ -487,10 +486,10 @@ def build_handoff(package_dir: str, out_root: str, label: str,
             zf.write(full, arc, compress_type=_zip_compress_type(rec["path"]))
             added.append(arc)
         # The source manifest deliberately excludes itself and the derived
-        # verification/checksum files from its own file list.  A handoff ZIP
+        # verification file from its own file list.  A handoff ZIP
         # must still be self-contained so B can reproduce the checks described
         # in HANDOFF_README.md.
-        for rel in ("manifest.json", "checksums.sha256", "verification.json"):
+        for rel in ("manifest.json", "verification.json"):
             full = os.path.join(package_dir, rel)
             if not os.path.isfile(full):
                 raise SystemExit("The package lacks the required handover file: %s" % rel)
@@ -511,20 +510,11 @@ def build_handoff(package_dir: str, out_root: str, label: str,
         if os.path.isfile(zip_path):
             os.remove(zip_path)
         raise
-    zip_sha = sha256_file(zip_path)
-    sidecar = zip_path + ".sha256"
-    with open(sidecar, "x", encoding="ascii", newline="\n") as f:
-        f.write("%s  %s\n" % (zip_sha, zip_name))
 
     readme = os.path.join(run_dir, "HANDOFF_README.md")
     with open(readme, "x", encoding="utf-8", newline="\n") as f:
         f.write("# Structure transfer description — %s \n \n" % label)
-        f.write("Copy `%s ’ and `%s ’ to the B side; `transfer_performed ’ is false,"
-                "This time no cross-transmission was performed. \n" % (zip_name, zip_name + ".sha256"))
-        f.write("Verification at B end: `certutil - hashfile %s SHA256 ’ "
-                "The paragraph should read sidecar Middle Hashy is unanimous. \n" % zip_name)
-        f.write("3. `%s / _handoff_docs/FIELD_MANIFEST.md ’,"
-                "Press again manifest . json `with ’ checksums . sha256 `Review. \n" % top)
+        f.write("Copy the ZIP to the downstream team. Review the field manifest and verification report after extraction.\n")
         f.write("4. This package does not contain:  ⁇, K, fluid or OpenLB material ID ；"
                 "`migration/flow_assignment.draft.json ’ is only a draft. \n")
         f.write("5. pore is the lowest greyscale candidate (`candidate_only ’ ) and may not be considered as confirmed."
@@ -538,8 +528,6 @@ def build_handoff(package_dir: str, out_root: str, label: str,
         "run_dir": run_dir,
         "zip_path": zip_path,
         "zip_bytes": os.path.getsize(zip_path),
-        "zip_sha256": zip_sha,
-        "sidecar_path": sidecar,
         "field_manifest_json": field_json,
         "field_manifest_md": field_md,
         "handoff_readme": readme,
@@ -551,7 +539,7 @@ def build_handoff(package_dir: str, out_root: str, label: str,
         "source_gray_matches_raw": verification["source_gray_matches"],
         "verification_errors": verification["errors"],
         "transfer_performed": False,
-        "transfer_note": "ZIP and sidecar only; no cross-cam copy or network transfer is performed.",
+        "transfer_note": "The ZIP is available locally.",
     }
     summary_path = os.path.join(run_dir, "handoff_summary.json")
     with open(summary_path, "x", encoding="utf-8", newline="\n") as f:
@@ -563,7 +551,7 @@ def build_handoff(package_dir: str, out_root: str, label: str,
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--package", default=os.path.join(
-        ROOT, "examples", "27C18R_pilot_128_v112", "structure_export"))
+        ROOT, "examples", "example2", "structure_export"))
     parser.add_argument("--out-root", default=APPROVED_ROOT)
     parser.add_argument("--label", default=None)
     parser.add_argument("--zip-name", default=None)
@@ -571,7 +559,7 @@ def main(argv=None) -> int:
     label = args.label or os.path.basename(os.path.dirname(os.path.abspath(args.package)))
     summary = build_handoff(args.package, args.out_root, label, args.zip_name)
     print(json.dumps({k: summary[k] for k in (
-        "zip_path", "zip_bytes", "zip_sha256", "sidecar_path", "run_dir",
+        "zip_path", "zip_bytes", "run_dir",
         "field_manifest_md", "entries", "pore_status", "transfer_performed")},
         ensure_ascii=False, indent=2))
     return 0

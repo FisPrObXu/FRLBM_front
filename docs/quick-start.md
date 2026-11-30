@@ -1,12 +1,12 @@
 # Quick start
 
-Run the Windows workbench on a small synthetic volume, then repeat the workflow with your own micro-CT scan. The demo works independently of Dragonfly.
+Open an included CT project first, then apply the workflow to your own scan. The included projects work independently of Dragonfly.
 
 ## Install on Windows
 
 ### 1. Download and extract FRLBM_front
 
-Download **FRLBM_front-v1.0.0.zip** from the [v1.0.0 release](https://github.com/FisPrObXu/FRLBM_front/releases/tag/v1.0.0). Extract it to a writable folder and open PowerShell where `README.md` and `requirements.txt` are located.
+Download **FRLBM_front-v1.0.1.zip** from the [v1.0.1 release](https://github.com/FisPrObXu/FRLBM_front/releases/tag/v1.0.1). Extract it to a writable folder and open PowerShell where `README.md` and `requirements.txt` are located.
 
 ![Open the release asset](assets/steps/download.svg)
 
@@ -30,39 +30,35 @@ The CUDA wheels enable optional GPU feature extraction. For a CPU-only installat
 
 ![Install the pinned dependencies](assets/steps/dependencies.svg)
 
-## Open the synthetic example
+## Open an included example
 
-### 4. Create a demo project
+### 4. Locate the project folder
 
-Choose a new directory for the generated files. The command creates a small synthetic RAW, its manifest, a saved cuboid ROI, and an initial phase model.
+Open the `examples` directory inside the extracted package. Each project includes its own volume, manifest, and saved ROI.
 
-```powershell
-.\.venv\Scripts\python.exe -m examples.make_demo generated/demo
-```
-
-![Create a self-contained demo](assets/steps/make-demo.svg)
+![Locate the included example projects](assets/steps/find-example.svg)
 
 ### 5. Launch the workbench
 
 ```powershell
-.\.venv\Scripts\python.exe -m ctpro_workbench --project generated/demo
+.\.venv\Scripts\python.exe -m ctpro_workbench --project examples/example1
 ```
 
-Select the saved **Demo cuboid** and inspect the XY, XZ, and YZ views. Open the histogram to compare intensity bands. The Windows launcher `Start_CTPro.cmd` also works with the local `.venv` or a compatible existing runtime.
+Select **Volume ROI** and inspect the XY, XZ, and YZ views. To use the launcher, run `Start_CTPro.cmd` and select the project from the **File** menu.
 
-![Open the project in FRLBM](assets/steps/open-demo.svg)
+![Open an included project and select the saved ROI](assets/steps/open-demo.svg)
 
-![The synthetic project open in the workbench with orthogonal slice tabs, the saved ROI, and phase controls](assets/demo-workbench.png)
+![Grayscale slice from the CT crop shipped with the examples](../examples/example2/structure_export/preview/xy_gray_064.png)
 
 ### 6. Check the project from the CLI
 
-Use the read-only project summary to check the array size, spacing, saved ROI, and phase labels.
+Review the volume dimensions, spacing, and ROI without editing the project.
 
 ```powershell
-.\.venv\Scripts\python.exe -m ctpro_workbench.cli inspect --project generated/demo
+.\.venv\Scripts\python.exe -m ctpro_workbench.cli inspect --project examples/example1
 ```
 
-![Inspect the demo on the command line](assets/steps/cli-inspect.svg)
+![Inspect the example project on the command line](assets/steps/cli-inspect.svg)
 
 ## Open your own volume
 

@@ -1,0 +1,66 @@
+{
+  "dataset_id": "example1",
+  "path": "dataset/volume.uint16.raw",
+  "format": "raw",
+  "dtype": "uint16",
+  "endianness": "<",
+  "header_bytes": 0,
+  "shape_zyx": [
+    128,
+    128,
+    128
+  ],
+  "order": "C",
+  "spacing_m_xyz": [
+    1.15081e-05,
+    1.15081e-05,
+    1.15081e-05
+  ],
+  "spacing_evidence": "inferred",
+  "origin_m_xyz": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "origin_evidence": "unknown",
+  "direction": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "direction_evidence": "unknown",
+  "value_range": [
+    0.0,
+    65535.0
+  ],
+  "unit": "intensity",
+  "notes": "Included native-resolution crop. Spacing is inferred; origin and direction have unknown evidence.",
+  "sha256": null,
+  "source_bytes": 4194304,
+  "source_shape_zyx": [
+    2000,
+    1800,
+    1200
+  ],
+  "source_bbox_zyx_half_open": [
+    936,
+    1064,
+    1015,
+    1143,
+    428,
+    556
+  ],
+  "source_kind": "cropped_file"
+}

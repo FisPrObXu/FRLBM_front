@@ -1,7 +1,7 @@
 """Drive the real GUI window end-to-end and capture screenshots.
 
 Usage:
-    .venv\\Scripts\\python.exe scripts\\gui_smoke.py --project examples\\27C18R_pilot_128 --out artifacts\\gui_run
+    .venv\\Scripts\\python.exe scripts\\gui_smoke.py --project examples\\example1 --out artifacts\\gui_run
 
 The script opens a real window, draws ROI shapes with synthesised mouse events,
 runs histogram recommendation, renames a phase, saves the project, reopens it in a

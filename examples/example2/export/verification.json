@@ -1,0 +1,24 @@
+{
+  "package": "examples/example2/export",
+  "checks": {
+    "geometry_has_all_arrays": true,
+    "vti_pore_matches_raw": true,
+    "openlb_single_scalar": true,
+    "pore_values_binary": true,
+    "labels_independent_arrays": true,
+    "flow_labels_from_raw": true,
+    "rock_labels_from_raw": true,
+    "pore_evidence_matches_vti": true,
+    "pore_evidence_consistent": true,
+    "pore_not_auto_confirmed": true,
+    "array_contract_hashes": true,
+    "metadata_declares_dtype_axis_unit": true,
+    "porosity_from_raw": true,
+    "permeability_components": true
+  },
+  "errors": [],
+  "all_ok": true,
+  "counts_verified": {
+    "pore_voxels": 280747
+  }
+}

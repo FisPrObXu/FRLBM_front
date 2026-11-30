@@ -857,16 +857,16 @@ class WorkbenchWindow(QMainWindow):
         flow_layout = QVBoxLayout(flow_box)
         self.btn_export_b = QPushButton("Export Structure Package…")
         self.btn_export_b.setToolTip(
-            "Unified delivery portal: Select ROI range and by default generate ZIP+ with the same name SHA256;"
+            "Choose the ROIs to export in a ZIP."
             "The same content is re-exported to reuse the validated package.")
         self.btn_view_recent = QPushButton("View Recent Delivery...")
-        self.btn_view_recent.setToolTip("View the last verifiable delivery of ZIP, Hash and path.")
+        self.btn_view_recent.setToolTip("Show the latest export and its folder.")
         flow_layout.addWidget(self.btn_export_b)
         flow_layout.addWidget(self.btn_view_recent)
         self.btn_export_b.clicked.connect(self.open_export_for_b_dialog)
         self.btn_view_recent.clicked.connect(self.view_recent_delivery)
         hint = QLabel("The package consists of original ROI greyscale, package, ROI mask, structure partition, pore candidate,"
-                      "Hydrological structure domain, spatial coordinates, partition parameters, evidentiary status and Hash;"
+                      "Hydrological structure domain, spatial coordinates, segmentation settings, and evidence."
                       "phi/K or fluid parameters are not required. Local packs are not equal to transfers to B.")
         hint.setWordWrap(True)
         flow_layout.addWidget(hint)
@@ -2515,15 +2515,14 @@ class WorkbenchWindow(QMainWindow):
                 finally:
                     progress.close()
                 manifest = result["manifest"]
-                raw_sha = result["raw_sha256"]
                 meta = {"source_guid": spec["channel"].get("guid"),
                         "source_title": spec["channel"].get("title"),
                         "dtype": manifest.dtype,
                         "source_bbox_zyx_half_open": spec["bbox"],
                         "chunk_plan": result["plan"]}
                 project = create_project(spec["target"], spec["name"], manifest)
-                project.notes = ("STREAMED_IMPORT ;sources GUID = %s ;sources bbox = %s ； raw_sha256 = %s"
-                                 % (spec["channel"].get("guid"), spec["bbox"], raw_sha))
+                project.notes = ("Streamed import from Channel %s with source bounds %s"
+                                 % (spec["channel"].get("guid"), spec["bbox"]))
             roi_info = spec.get("roi")
             if roi_info:
                 source_bbox = manifest.source_bbox_zyx_half_open
@@ -4519,8 +4518,7 @@ class WorkbenchWindow(QMainWindow):
             record = delivery_core.new_record(
                 signature=signature, label=label, roi_ids=roi_ids,
                 options=options, run_dir=handoff["run_dir"],
-                zip_path=handoff["zip_path"], sidecar_path=handoff["sidecar_path"],
-                zip_sha256=handoff["zip_sha256"], zip_bytes=handoff["zip_bytes"],
+                zip_path=handoff["zip_path"], zip_bytes=handoff["zip_bytes"],
                 package_dir=kept_package)
             items = delivery_core.load_index(HANDOFF_OUT_ROOT)
             items.append(record)
@@ -4592,10 +4590,9 @@ class WorkbenchWindow(QMainWindow):
         lines = []
         for rec in results:
             lines.append(
-                "ZIP: %s \n Size: %s Bytes \n SHA256: %s \n Data Version (Signature): %sZ\n"
+                "ZIP: %s \n Size: %s Bytes \n\n"
                 "ROI：%s\n%s"
                 % (rec["zip_path"], format(int(rec["zip_bytes"]), ","),
-                   rec["zip_sha256"], rec.get("signature", "Unrecorded"),
                    ", ".join(rec.get("roi_ids", [])),
                    "Reuse Existing Packages" if rec.get("reused") else "New Delivery"))
         text = "\n\n".join(lines)
