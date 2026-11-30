@@ -1,6 +1,6 @@
 # Dragonfly integration
 
-FRLBM Native Bridge connects the workbench to a running copy of Dragonfly. The recorded validation used Dragonfly 2025.1. Available features depend on the installed version and license.
+FRLBM Native Bridge connects the workbench to a running copy of Dragonfly. Dragonfly 2025.1 is the reference version. Available features depend on the installed version and license.
 
 ## Install and connect
 
@@ -52,6 +52,6 @@ Use `available` capabilities for supported operations such as native threshold, 
 
 ### 2. Read the result into the project
 
-Read a native ROI as 3D runs or choose one exported MultiROI label. Check its bounding box and voxel count before using **Create Spatial Class from Current Result**. Review overlaps and final labels. The source Channel is used in read-only mode. See the [60R validation](validation.md) for the operations verified on measured data.
+Read a native ROI as 3D runs or choose one exported MultiROI label. Check its bounding box and voxel count before using **Create Spatial Class from Current Result**. Review overlaps and final labels. The source Channel is used in read-only mode.
 
 ![Make a spatial class from the result](assets/steps/df-readback.svg)

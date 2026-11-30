@@ -36,7 +36,7 @@ def rss(pid: int) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", required=True)
-    parser.add_argument("--name", default="60R-1W98-101")
+    parser.add_argument("--name", default="imported_volume")
     parser.add_argument("--title", default=TARGET_TITLE)
     parser.add_argument("--chunk-voxels", type=int, default=16_000_000)
     parser.add_argument("--time-index", type=int, default=0)

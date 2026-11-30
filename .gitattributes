@@ -3,8 +3,8 @@
 *.ps1 text eol=crlf
 
 # Keep the measured pilot package bytes consistent with their SHA-256 sidecars.
-examples/27C18R_pilot_128/** -text
-examples/27C18R_pilot_128_v112/** -text
+examples/example1/** -text
+examples/example2/** -text
 *.png binary
 *.raw binary
 *.vti binary

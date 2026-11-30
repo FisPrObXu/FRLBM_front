@@ -20,7 +20,7 @@ from ctpro_workbench.core.project import Project
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--project", default=os.path.join(ROOT, "projects", "60R-1W98-101"))
+    parser.add_argument("--project", required=True)
     parser.add_argument("--roi-name", required=True)
     parser.add_argument("--name", default=None)
     args = parser.parse_args()

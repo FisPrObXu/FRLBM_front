@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="164" viewBox="0 0 1080 164" role="img" aria-labelledby="title description">
   <title id="title">Produce a verified structure package</title>
-  <desc id="description">Choose export scope. Single ROI, union, or separate. Export Structure Package. ZIP, metadata, and voxel arrays. Review verification. Geometry, counts, and hashes. Keep the verification record with the package.</desc>
+  <desc id="description">Choose export scope. Single ROI, union, or separate. Export Structure Package. ZIP, metadata, and voxel arrays. Review verification. Geometry and voxel counts. Keep the verification record with the package.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #162c3a }
     .heading { font-size: 19px; font-weight: 650 }
@@ -30,7 +30,7 @@
     <rect x="12" y="16" width="40" height="40" rx="9" fill="#eaf7f0"/>
     <g transform="translate(20,24)" fill="none" stroke="#12634d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></g>
     <text x="63" y="26" class="name">Review verification</text>
-    <text x="63" y="46" class="detail">Geometry, counts, and hashes</text>
+    <text x="63" y="46" class="detail">Geometry and voxel counts</text>
   </g>
   <text x="18" y="149" class="note">Keep the verification record with the package.</text>
 </svg>

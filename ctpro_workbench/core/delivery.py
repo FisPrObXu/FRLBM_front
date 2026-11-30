@@ -2,8 +2,8 @@
 and a small append-only index used to reuse unchanged deliveries.
 
 The index is not a scientific authority.  A cached record is reused only after
-the ZIP hash and sidecar (and the directory verification, when retained) still
-match; otherwise a new delivery is built without touching the old one.
+the ZIP and any retained directory pass validation. Otherwise a new delivery
+is built.
 """
 from __future__ import annotations
 
@@ -114,7 +114,7 @@ def _stable_segmentation_projection(model) -> Dict:
 
 
 def content_signature(project, rois: ROISet, *, options: Optional[Dict] = None,
-                      format_version: str = "ctpro.structure_delivery/1") -> Dict:
+                      format_version: str = "ctpro.structure_delivery/2") -> Dict:
     """Hash the scientific inputs and export options, not display state."""
     hyd_codes = project.hydraulic_codes_file
     hyd_mapping = project.hydraulic_mapping_file
@@ -188,24 +188,16 @@ def validate_record(record: Dict) -> bool:
     zip_path = record.get("zip_path")
     if not zip_path or not os.path.isfile(zip_path):
         return False
-    expected = str(record.get("zip_sha256") or "")
-    if not expected or _sha256_file(zip_path) != expected:
-        return False
-    sidecar = str(record.get("sidecar_path") or (zip_path + ".sha256"))
-    if not os.path.isfile(sidecar):
+    if record.get("schema") != "ctpro.structure_delivery/2":
         return False
     try:
-        with open(sidecar, "r", encoding="ascii") as handle:
-            if expected not in handle.read():
-                return False
-    except Exception:  # noqa: BLE001
-        return False
-    try:
+        if os.path.getsize(zip_path) != record.get("zip_bytes"):
+            return False
         with zipfile.ZipFile(zip_path, "r") as zf:
             if zf.testzip() is not None:
                 return False
             names = zf.namelist()
-            required = ("manifest.json", "checksums.sha256", "verification.json")
+            required = ("manifest.json", "verification.json")
             for name in required:
                 if not any(entry.endswith("/" + name) or entry == name
                            for entry in names):
@@ -258,19 +250,16 @@ def find_reusable(root: str, signature: str,
 
 
 def new_record(*, signature: str, label: str, roi_ids: Sequence[str],
-               options: Dict, run_dir: str, zip_path: str, sidecar_path: str,
-               zip_sha256: str, zip_bytes: int,
+               options: Dict, run_dir: str, zip_path: str, zip_bytes: int,
                package_dir: Optional[str]) -> Dict:
     return {
-        "schema": "ctpro.structure_delivery/1",
+        "schema": "ctpro.structure_delivery/2",
         "signature": signature,
         "label": label,
         "roi_ids": list(roi_ids),
         "options": dict(options),
         "run_dir": run_dir,
         "zip_path": zip_path,
-        "sidecar_path": sidecar_path,
-        "zip_sha256": zip_sha256,
         "zip_bytes": int(zip_bytes),
         "package_dir": package_dir,
         "status": "complete",

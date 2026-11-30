@@ -33,7 +33,7 @@ from ctpro_workbench.core.project import Project, create_project  # noqa: E402
 from ctpro_workbench.gui import main_window as mw  # noqa: E402
 from ctpro_workbench.gui.dialogs import NewProjectDialog  # noqa: E402
 
-EXAMPLE = os.path.join(ROOT, "examples", "27C18R_pilot_128_v112")
+EXAMPLE = os.path.join(ROOT, "examples", "example2")
 OUT_DIR = os.path.join(ROOT, "artifacts", "gui_run_v112")
 SHOTS = os.path.join(OUT_DIR, "workflow")
 

@@ -38,7 +38,7 @@ $pkg = Join-Path $stage "ctpro_workbench"
 New-Item -ItemType Directory -Path $pkg -Force | Out-Null
 
 Write-Host "Build stage: $stage"
-Write-Host "1/8 Copy source and documentation"
+Write-Host "1/6 Copy source and documentation"
 foreach ($name in @("ctpro_workbench", "scripts", "tests", "docs", "examples")) {
     Copy-Tree (Join-Path $SourceRoot $name) (Join-Path $pkg $name) @("__pycache__", ".pytest_cache")
 }
@@ -50,32 +50,7 @@ foreach ($name in @("README.md", "CHANGELOG.md", "requirements.txt",
 Get-ChildItem -LiteralPath $SourceRoot -File -Filter "*.cmd" -ErrorAction SilentlyContinue |
     ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $pkg $_.Name) -Force }
 
-Write-Host "2/8 Copy selected 60R evidence"
-$art = Join-Path $pkg "artifacts\frlbm_native"
-New-Item -ItemType Directory -Path $art -Force | Out-Null
-$evidence = @(
-    "phase6_package_verification.json",
-    "native_tool_preparation.json",
-    "final_full_tests_final.log",
-    "full60r_native_tab.png",
-    "frlbm_v150_native_tab.png",
-    "frlbm_v150_native_tab_final.png",
-    "frlbm_v150_multiroi_import.png",
-    "frlbm_v150_multiroi_phase.png",
-    "multiroi_ui_validation_20261126_235705.json",
-    "multiroi_ui_validation_20261127_004132.json"
-)
-foreach ($name in $evidence) {
-    Copy-IfExists (Join-Path $SourceRoot "artifacts\frlbm_native\$name") (Join-Path $art $name)
-}
-$darkSource = Join-Path $SourceRoot "artifacts\frlbm_native\dark60r_20261127_130328"
-$darkDest = Join-Path $art "dark60r_20261127_130328"
-if (Test-Path -LiteralPath $darkSource) {
-    New-Item -ItemType Directory -Path $darkDest -Force | Out-Null
-    Copy-Tree $darkSource $darkDest
-}
-
-Write-Host "3/8 Copy tools, release notes and plugin-ready files"
+Write-Host "2/6 Copy tools, release notes and plugin-ready files"
 Copy-Tree (Join-Path $SourceRoot "tools") (Join-Path $pkg "tools") @("__pycache__")
 $pluginReady = Join-Path $pkg "tools\FRLBMBridge"
 New-Item -ItemType Directory -Path $pluginReady -Force | Out-Null
@@ -126,7 +101,7 @@ if (-not $SkipRuntime) {
     Copy-IfExists (Join-Path $PythonBase "Library\bin\ffi-8.dll") (Join-Path $rt "libffi-8.dll")
 }
 
-Write-Host "5/8 Write build manifest"
+Write-Host "4/6 Write build manifest"
 $runtimeVersion = "not-included"
 if (-not $SkipRuntime) {
     $runtimeVersion = (& (Join-Path $pkg "runtime\python.exe") --version 2>&1 | Out-String).Trim()
@@ -149,7 +124,7 @@ $manifest = [ordered]@{
     launch = "Start_CTPro.cmd"
     plugin_install = "Install_FRLBM_Plugin.cmd"
     bridge_exchange = "ctpro_workbench/exports/dragonfly_bridge"
-    notes = "No 60R RAW or other projects/*.raw is included; see DATA_NOTES.md."
+    notes = "Includes the example1 and example2 project volumes. See DATA_NOTES.md."
 }
 $manifest | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $pkg "RELEASE_MANIFEST.json") -Encoding UTF8
 
@@ -173,23 +148,10 @@ if (-not $SkipSmoke) {
         }
     }
 } else {
-    Write-Host "6/8 Smoke test skipped by request."
+    Write-Host "5/6 Smoke test skipped by request."
 }
 
-Write-Host "7/8 Create SHA256SUMS"
-$sumPath = Join-Path $pkg "SHA256SUMS.txt"
-$sumLines = @()
-foreach ($rel in @("run_workbench.cmd", "ctpro_workbench\__main__.py",
-                    "RELEASE_NOTES.md", "DATA_NOTES.md", "runtime\python.exe")) {
-    $path = Join-Path $pkg $rel
-    if (Test-Path -LiteralPath $path) {
-        $hash = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
-        $sumLines += ("{0}  {1}" -f $hash, $rel.Replace("\", "/"))
-    }
-}
-$sumLines | Set-Content -LiteralPath $sumPath -Encoding ASCII
-
-Write-Host "8/8 Compress package"
+Write-Host "6/6 Compress package"
 $zipPath = Join-Path $OutputDir ("FRLBM_{0}_portable_{1}.zip" -f $Version, $Stamp)
 $base = [IO.Path]::GetFileNameWithoutExtension($zipPath)
 $suffix = 1
@@ -204,14 +166,8 @@ try {
 } finally {
     Pop-Location
 }
-$zipHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
-$hashPath = $zipPath + ".sha256"
-("{0}  {1}" -f $zipHash, [IO.Path]::GetFileName($zipPath)) |
-    Set-Content -LiteralPath $hashPath -Encoding ASCII
 $zipInfo = Get-Item -LiteralPath $zipPath
 Write-Host ""
 Write-Host "ZIP: $zipPath"
 Write-Host "SIZE: $([math]::Round($zipInfo.Length / 1GB, 2)) GiB"
-Write-Host "SHA256: $zipHash"
 Write-Host "STAGE: $stage"
-Write-Host "ZIP_SHA256_FILE: $hashPath"

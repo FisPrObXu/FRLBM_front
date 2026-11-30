@@ -56,17 +56,12 @@ def test_delivery_index_detects_tampered_zip(tmp_path):
     zip_path = tmp_path / "delivery.zip"
     with zipfile.ZipFile(zip_path, "w") as zf:
         zf.writestr("manifest.json", json.dumps({"package_kind": "test"}))
-        zf.writestr("checksums.sha256", "")
         zf.writestr("verification.json", json.dumps({"all_ok": True}))
-    sidecar = str(zip_path) + ".sha256"
-    sha = delivery_core._sha256_file(str(zip_path))
-    with open(sidecar, "w", encoding="ascii") as handle:
-        handle.write("%s  %s\n" % (sha, zip_path.name))
     root = tmp_path / "handoff"
     record = delivery_core.new_record(
         signature="sig", label="test", roi_ids=["roi"], options={},
-        run_dir=str(tmp_path), zip_path=str(zip_path), sidecar_path=sidecar,
-        zip_sha256=sha, zip_bytes=os.path.getsize(zip_path), package_dir=None)
+        run_dir=str(tmp_path), zip_path=str(zip_path),
+        zip_bytes=os.path.getsize(zip_path), package_dir=None)
     delivery_core.save_index(str(root), [record])
     assert delivery_core.find_reusable(str(root), "sig", {})["zip_path"] == str(zip_path)
     with open(zip_path, "ab") as handle:

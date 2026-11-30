@@ -1,0 +1,17 @@
+{
+  "roi_id": "roi_c950d0ba",
+  "name": "Volume ROI",
+  "shape_kind": "rectangle",
+  "params": {
+    "x0": 0,
+    "x1": 128,
+    "y0": 0,
+    "y1": 128
+  },
+  "z_start": 0,
+  "z_end": 128,
+  "color": "#5dade2",
+  "visible": true,
+  "notes": "ROI covering the included crop. The dataset manifest records its original source bounds.",
+  "created_at": "2026-11-08T07:02:40.021071+00:00"
+}

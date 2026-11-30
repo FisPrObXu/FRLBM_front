@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import handoff_structure_package as hs  # noqa: E402
 
-PACKAGE = os.path.join(ROOT, "examples", "27C18R_pilot_128_v112", "structure_export")
+PACKAGE = os.path.join(ROOT, "examples", "example2", "structure_export")
 
 pytestmark = pytest.mark.skipif(
     not os.path.isfile(os.path.join(PACKAGE, "manifest.json")),
@@ -22,12 +22,8 @@ def verified():
 
 
 def test_package_reverifies_without_errors(verified):
-    if verified["source_gray_matches"] is None:
-        assert len(verified["errors"]) == 1
-        assert verified["errors"][0].startswith("Source RAW is unavailable:")
-    else:
-        assert verified["errors"] == []
-        assert verified["source_gray_matches"] is True
+    assert verified["errors"] == []
+    assert verified["source_gray_matches"] is True
     assert verified["checks"]["vti_gray_matches_raw"] is True
     assert verified["checks"]["pore_within_roi"] is True
     assert verified["checks"]["flow_parameters_absent"] is True

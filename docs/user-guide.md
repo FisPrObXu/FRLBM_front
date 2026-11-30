@@ -1,6 +1,6 @@
 # User guide
 
-Start with an open project. The [quick start](quick-start.md) covers installation and a small synthetic example.
+Start with an open project. The [quick start](quick-start.md) covers installation and the included examples.
 
 ## Inspect and define an ROI
 
@@ -44,7 +44,7 @@ Adjust and record the boundaries, method, evidence, and confidence. Standalone i
 
 ### 3. Add a spatial class when needed
 
-Use a 3D mask to distinguish structures that share an intensity range. Check overlaps and final counts. In the documented 60R case, the more specific component took precedence where the two spatial classes overlapped.
+Use a 3D mask to distinguish structures that share an intensity range. Check overlaps and final counts.
 
 ![Review overlapping phase labels](assets/steps/spatial.svg)
 
@@ -86,6 +86,6 @@ Use **Export Structure Package**. Select a single ROI, the union of multiple ROI
 
 ### 2. Verify the package before transfer
 
-Review the verification report, member hashes, and archive hash when supplied. Use the [structure-package specification](structure-package.md) to interpret arrays, coordinates, and hydraulic provenance.
+Open the ZIP and review the verification report, file list, and geometry. Use the [structure-package specification](structure-package.md) to interpret arrays, coordinates, and hydraulic provenance.
 
-![Check that package files arrived intact](assets/steps/review-sha.svg)
+![Check that package files arrived intact](assets/steps/review-package.svg)

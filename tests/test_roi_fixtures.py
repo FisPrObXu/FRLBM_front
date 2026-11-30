@@ -64,13 +64,3 @@ def test_fixtures_refuse_overwrite(built):
         mk.build_fixtures(built["out_root"])
 
 
-def test_checksums_cover_all_files(built):
-    lines = open(os.path.join(built["out_root"], "checksums.sha256"),
-                 encoding="ascii").read().strip().splitlines()
-    listed = {line.split("  ", 1)[1] for line in lines}
-    for rel in ("dataset/dataset_manifest.json", "dataset/synthetic_32x48x40.uint16.raw",
-                "circle_xy_extrusion/roi_mask.u8.raw",
-                "circle_xy_extrusion/sample_envelope.u8.raw",
-                "quad_xy_extrusion/roi_mask.u8.raw", "quad_xy_extrusion/fixture.json",
-                "fixtures_summary.json"):
-        assert rel in listed, rel

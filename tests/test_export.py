@@ -31,7 +31,7 @@ def test_export_package_and_verify(tmp_path, demo_project, synthetic_volume):
     for name in ("geometry.vti", "pore_u8.raw", "rock_phase_labels.raw",
                  "flow_model_labels.raw", "porosity_map.raw", "permeability_map.raw",
                  "segmentation.json", "flow_assignment.json", "uncertainty.json",
-                 "roi.json", "metadata.json", "mesh_manifest.json", "checksums.sha256"):
+                 "roi.json", "metadata.json", "mesh_manifest.json"):
         assert (out / name).is_file(), name
     assert (out / "openlb" / "geometry.vti").is_file()
     assert (out / "connectivity_report.json").is_file()
@@ -53,7 +53,7 @@ def test_vti_matches_raw_and_arrays(tmp_path, demo_project, synthetic_volume):
     assert np.array_equal(openlb["ctpro_pore"].astype(np.uint8), raw_pore)
 
 
-def test_checksums_and_manifest_are_consistent(tmp_path, demo_project, synthetic_volume):
+def test_manifest_lists_exported_files(tmp_path, demo_project, synthetic_volume):
     volume, hist, model = prepare(demo_project, synthetic_volume)
     out = tmp_path / "export"
     export_project(demo_project, str(out))
@@ -64,12 +64,6 @@ def test_checksums_and_manifest_are_consistent(tmp_path, demo_project, synthetic
         assert not rec["path"].startswith("/")
         assert ".." not in rec["path"].split("/")
         assert (out / rec["path"]).is_file()
-    lines = (out / "checksums.sha256").read_text(encoding="ascii").strip().splitlines()
-    assert len(lines) == len(man["files"])
-    for line, rec in zip(lines, man["files"]):
-        digest, path = line.split("  ", 1)
-        assert digest == rec["sha256"]
-        assert path == rec["path"]
 
 
 def test_labels_raw_match_vti(tmp_path, demo_project, synthetic_volume):

@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.2-draft",
+  "created_at": "2026-11-08T07:03:00.827059+00:00",
+  "created_by": "ctpro_workbench",
+  "package_kind": "structure_data_package",
+  "flow_parameters_included": false,
+  "requires_porosity_or_permeability": false,
+  "array_contract": {
+    "arrays/roi_gray.uint16.raw": {
+      "path": "arrays/roi_gray.uint16.raw",
+      "shape_zyx": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "uint16",
+      "endianness": "little",
+      "axis_order": "ZYX",
+      "order": "C",
+      "linear_index": "x fastest, then y, then z",
+      "components": 1,
+      "unit": "CT intensity (raw)",
+      "bytes": 4194304,
+      "sha256": "03ae2157b1a0ecd965c8c3c3e9034e269b22acc2805afad16dcde40767a4737a"
+    },
+    "arrays/envelope.uint8.raw": {
+      "path": "arrays/envelope.uint8.raw",
+      "shape_zyx": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "uint8",
+      "endianness": "not_applicable",
+      "axis_order": "ZYX",
+      "order": "C",
+      "linear_index": "x fastest, then y, then z",
+      "components": 1,
+      "unit": "1 (inside ROI envelope)",
+      "bytes": 2097152,
+      "sha256": "6d75695d93deb1bf5805617cfba166466cf60dc0a99a8014fa58893f358f33b8",
+      "labels": {
+        "0": "outside_envelope",
+        "1": "inside_envelope"
+      }
+    },
+    "arrays/roi_mask.uint8.raw": {
+      "path": "arrays/roi_mask.uint8.raw",
+      "shape_zyx": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "uint8",
+      "endianness": "not_applicable",
+      "axis_order": "ZYX",
+      "order": "C",
+      "linear_index": "x fastest, then y, then z",
+      "components": 1,
+      "unit": "1 (inside ROI)",
+      "bytes": 2097152,
+      "sha256": "6d75695d93deb1bf5805617cfba166466cf60dc0a99a8014fa58893f358f33b8",
+      "labels": {
+        "0": "outside_roi",
+        "1": "inside_roi"
+      }
+    },
+    "arrays/rock_phase_labels.uint8.raw": {
+      "path": "arrays/rock_phase_labels.uint8.raw",
+      "shape_zyx": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "uint8",
+      "endianness": "not_applicable",
+      "axis_order": "ZYX",
+      "order": "C",
+      "linear_index": "x fastest, then y, then z",
+      "components": 1,
+      "unit": "label_id",
+      "bytes": 2097152,
+      "sha256": "744d85f889bc9e11849a0cc331e4069c1b7096a456a45afb9add8a2f1eb8f7de",
+      "labels": {
+        "0": "outside_roi"
+      }
+    },
+    "arrays/pore_candidate.uint8.raw": {
+      "path": "arrays/pore_candidate.uint8.raw",
+      "shape_zyx": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "uint8",
+      "endianness": "not_applicable",
+      "axis_order": "ZYX",
+      "order": "C",
+      "linear_index": "x fastest, then y, then z",
+      "components": 1,
+      "unit": "1 (pore candidate)",
+      "bytes": 2097152,
+      "sha256": "279a6fc83b6b679328011cda3e1473eac8e72eb96087080dc32770f06a2cef68",
+      "labels": {
+        "0": "not_candidate",
+        "1": "algorithm_candidate_unvalidated"
+      }
+    },
+    "geometry.vti": {
+      "path": "geometry.vti",
+      "format": "VTK ImageData, single Piece, PointData, ASCII",
+      "arrays": {
+        "roi_gray": "UInt16",
+        "envelope": "UInt8",
+        "roi_mask": "UInt8",
+        "rock_phase_label": "UInt8",
+        "pore_candidate": "UInt8"
+      },
+      "shape_zyx": [
+        128,
+        128,
+        128
+      ],
+      "origin_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "spacing_m_xyz": [
+        1.15081e-05,
+        1.15081e-05,
+        1.15081e-05
+      ],
+      "bytes": 29218106,
+      "sha256": "2ce424145c8ba9cbdfc40935409637ce85bc2f404d13f452f99bd411c40c5ac4"
+    }
+  },
+  "physical_coordinates": {
+    "origin_m_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "origin_convention": "export-local first voxel center (ROI bbox origin)",
+    "origin_evidence": "unknown",
+    "spacing_m_xyz": [
+      1.15081e-05,
+      1.15081e-05,
+      1.15081e-05
+    ],
+    "spacing_evidence": "inferred",
+    "direction": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "direction_evidence": "unknown",
+    "axis_order": "ZYX",
+    "node_span_m_xyz": [
+      0.0014615287000000002,
+      0.0014615287000000002,
+      0.0014615287000000002
+    ],
+    "voxel_support_size_m_xyz": [
+      0.0014730368,
+      0.0014730368,
+      0.0014730368
+    ],
+    "unit_status": "inferred"
+  },
+  "shape_zyx": [
+    128,
+    128,
+    128
+  ],
+  "counts": {
+    "total_voxels": 2097152,
+    "roi_voxels": 2097152,
+    "pore_candidate_voxels": 280747,
+    "rock_label_counts": {
+      "1": 280747,
+      "2": 1435670,
+      "3": 380735
+    }
+  },
+  "dataset_manifest": "..\\dataset\\dataset_manifest.json",
+  "dataset_sha256": null,
+  "backend": "offline_numpy_readonly",
+  "status": {
+    "EXPORT_VALID": "pending_verification",
+    "IMPORT_VALID": "not_tested",
+    "PORE_VALIDATED": "candidate_only"
+  },
+  "dataset_bbox_zyx_half_open": [
+    [
+      0,
+      128
+    ],
+    [
+      0,
+      128
+    ],
+    [
+      0,
+      128
+    ]
+  ]
+}

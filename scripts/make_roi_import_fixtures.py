@@ -221,24 +221,12 @@ def build_fixtures(out_root: str) -> dict:
     summary = {"out_root": out_root,
                "dataset_manifest": os.path.join(raw_dir, "dataset_manifest.json"),
                "raw_sha256": raw_rec["sha256"],
-               "fixtures": fixtures_out, "readme": readme,
-               "checksums": os.path.join(out_root, "checksums.sha256")}
+               "fixtures": fixtures_out, "readme": readme}
     with open(os.path.join(out_root, "fixtures_summary.json"), "x", encoding="utf-8",
               newline="\n") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
-    checksum_lines = []
-    for dirpath, _, filenames in os.walk(out_root):
-        for name in sorted(filenames):
-            if name == "checksums.sha256":
-                continue
-            full = os.path.join(dirpath, name)
-            rel = os.path.relpath(full, out_root).replace(os.sep, "/")
-            checksum_lines.append("%s  %s" % (_sha256(full), rel))
-    with open(os.path.join(out_root, "checksums.sha256"), "x", encoding="ascii",
-              newline="\n") as f:
-        f.write("\n".join(checksum_lines) + "\n")
     return summary
 
 

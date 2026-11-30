@@ -26,7 +26,7 @@ from ctpro_workbench.core.project import Project, create_project  # noqa: E402
 from ctpro_workbench.gui import main_window as mw  # noqa: E402
 from ctpro_workbench.gui.dialogs import NewProjectDialog  # noqa: E402
 
-EXAMPLE = os.path.join(ROOT, "examples", "27C18R_pilot_128_v112")
+EXAMPLE = os.path.join(ROOT, "examples", "example2")
 OUT = os.path.join(ROOT, "artifacts", "gui_run_v113", "daily")
 SHOTS = os.path.join(OUT, "shots")
 
@@ -123,7 +123,7 @@ def main() -> int:
         "structure_export": window.last_structure_export["out_dir"],
         "structure_verification_ok": window.last_structure_export["verification"]["all_ok"],
         "handoff": {k: handoff[k] for k in
-                    ("zip_path", "zip_bytes", "zip_sha256", "sidecar_path",
+                    ("zip_path", "zip_bytes",
                      "run_dir", "field_manifest_md", "transfer_performed")},
         "screenshots": sorted(os.listdir(SHOTS)),
     }

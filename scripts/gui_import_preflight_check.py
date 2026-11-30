@@ -20,7 +20,7 @@ def main() -> int:
     app = QApplication.instance() or QApplication([])
     dialog = DragonflyImportDialog()
     dialog.parent_edit.setText(os.path.join(ROOT, "projects"))
-    dialog.name_edit.setText("60R-1W98-101_gui_preflight")
+    dialog.name_edit.setText("imported_volume_gui_preflight")
     dialog.mode.setCurrentText("Whole Channel")
     dialog.refresh_channels()
     target_row = None

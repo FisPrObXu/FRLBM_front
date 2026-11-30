@@ -390,7 +390,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_example = sub.add_parser("make-example", help="Generates and export genuine 128 ⁇ 3 pilot example items")
     add_dataset_args(p_example)
     p_example.add_argument("--out", required=True)
-    p_example.add_argument("--name", default="27C18R_pilot_128")
+    p_example.add_argument("--name", default="example")
     p_example.add_argument("--roi-origin", nargs=3, type=int, default=[936, 1015, 428],
                            metavar=("Z", "Y", "X"))
     p_example.add_argument("--roi-size", type=int, default=128)

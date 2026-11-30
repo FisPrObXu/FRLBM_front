@@ -854,7 +854,7 @@ class StructureExportDialog(QDialog):
         form.addRow("Export range", self.mode_combo)
         self.keep_directory = QCheckBox("Keep uncompressed structure directory")
         self.keep_directory.setToolTip(
-            "Default to deliver only ZIP + the same name SHA256; save additional structure directories after ticking for local science scripts.")
+            "Export a ZIP. Select this option to also retain an unpacked directory.")
         form.addRow("", self.keep_directory)
         self.include_geometry = QCheckBox("Attach geometry. vti (slower, default close)")
         self.include_geometry.setToolTip(

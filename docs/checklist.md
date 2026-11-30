@@ -1,6 +1,6 @@
 # Manual verification
 
-Use the synthetic example for GUI and export checks. Use a separately identified scan and a running Dragonfly session for native operations.
+Use an [included example](../examples/README.md) for GUI and export checks. Use a separately identified scan and a running Dragonfly session for native operations.
 
 - [ ] Launch the workbench and open the project. Confirm shape, dtype, spacing, and their provenance indicators.
 
@@ -20,7 +20,7 @@ Use the synthetic example for GUI and export checks. Use a separately identified
 - [ ] Select a connected component, assign a hydraulic domain, and clear a subset. Delete an overlapping ROI in a disposable project and inspect the surviving assignments.
 
   ![Clear assignments and check survivors](assets/steps/clear-domains.svg)
-- [ ] Export a single ROI, a union, or separate packages. Verify the ZIP hash, member hashes, dimensions, and geometry on read-back.
+- [ ] Export a single ROI, a union, or separate packages. Review the exported files, dimensions, and geometry after extraction.
 
   ![Produce a verified structure package](assets/steps/export.svg)
 - [ ] For Dragonfly, verify the bridge handshake and actual Channel GUID. Check capability states before invoking a native action.
@@ -33,4 +33,4 @@ Use the synthetic example for GUI and export checks. Use a separately identified
 
   ![Record what the operator verified](assets/steps/operator-evidence.svg)
 
-The [validation page](validation.md) gives the observed 60R results. A successful software or package check does not establish mineral identity or calibrated hydraulic properties.
+The [example walkthrough](validation.md) shows the supplied structure export. A successful software or package check does not establish mineral identity or calibrated hydraulic properties.

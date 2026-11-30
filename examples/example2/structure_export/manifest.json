@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.2-draft",
+  "bundle_id": "structure_export",
+  "package_kind": "structure_data_package",
+  "created_at": "2026-11-08T07:03:01.012809+00:00",
+  "shape_zyx": [
+    128,
+    128,
+    128
+  ],
+  "spacing_m_xyz": [
+    1.15081e-05,
+    1.15081e-05,
+    1.15081e-05
+  ],
+  "spacing_evidence": "inferred",
+  "arrays": {
+    "arrays/roi_gray.uint16.raw": "uint16",
+    "arrays/envelope.uint8.raw": "uint8",
+    "arrays/roi_mask.uint8.raw": "uint8",
+    "arrays/rock_phase_labels.uint8.raw": "uint8",
+    "arrays/pore_candidate.uint8.raw": "uint8"
+  },
+  "array_contract": {
+    "arrays/roi_gray.uint16.raw": {
+      "dtype": "uint16",
+      "unit": "CT intensity (raw)",
+      "sha256": "03ae2157b1a0ecd965c8c3c3e9034e269b22acc2805afad16dcde40767a4737a",
+      "bytes": 4194304
+    },
+    "arrays/envelope.uint8.raw": {
+      "dtype": "uint8",
+      "unit": "1 (inside ROI envelope)",
+      "sha256": "6d75695d93deb1bf5805617cfba166466cf60dc0a99a8014fa58893f358f33b8",
+      "bytes": 2097152
+    },
+    "arrays/roi_mask.uint8.raw": {
+      "dtype": "uint8",
+      "unit": "1 (inside ROI)",
+      "sha256": "6d75695d93deb1bf5805617cfba166466cf60dc0a99a8014fa58893f358f33b8",
+      "bytes": 2097152
+    },
+    "arrays/rock_phase_labels.uint8.raw": {
+      "dtype": "uint8",
+      "unit": "label_id",
+      "sha256": "744d85f889bc9e11849a0cc331e4069c1b7096a456a45afb9add8a2f1eb8f7de",
+      "bytes": 2097152
+    },
+    "arrays/pore_candidate.uint8.raw": {
+      "dtype": "uint8",
+      "unit": "1 (pore candidate)",
+      "sha256": "279a6fc83b6b679328011cda3e1473eac8e72eb96087080dc32770f06a2cef68",
+      "bytes": 2097152
+    },
+    "geometry.vti": {
+      "dtype": null,
+      "unit": null,
+      "sha256": "2ce424145c8ba9cbdfc40935409637ce85bc2f404d13f452f99bd411c40c5ac4",
+      "bytes": 29218106
+    }
+  },
+  "physical_coordinates": {
+    "origin_m_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "origin_evidence": "unknown",
+    "spacing_m_xyz": [
+      1.15081e-05,
+      1.15081e-05,
+      1.15081e-05
+    ],
+    "spacing_evidence": "inferred",
+    "axis_order": "ZYX"
+  },
+  "files": [
+    {
+      "path": "arrays/roi_gray.uint16.raw",
+      "bytes": 4194304,
+      "sha256": "03ae2157b1a0ecd965c8c3c3e9034e269b22acc2805afad16dcde40767a4737a"
+    },
+    {
+      "path": "arrays/envelope.uint8.raw",
+      "bytes": 2097152,
+      "sha256": "6d75695d93deb1bf5805617cfba166466cf60dc0a99a8014fa58893f358f33b8"
+    },
+    {
+      "path": "arrays/roi_mask.uint8.raw",
+      "bytes": 2097152,
+      "sha256": "6d75695d93deb1bf5805617cfba166466cf60dc0a99a8014fa58893f358f33b8"
+    },
+    {
+      "path": "arrays/rock_phase_labels.uint8.raw",
+      "bytes": 2097152,
+      "sha256": "744d85f889bc9e11849a0cc331e4069c1b7096a456a45afb9add8a2f1eb8f7de"
+    },
+    {
+      "path": "arrays/pore_candidate.uint8.raw",
+      "bytes": 2097152,
+      "sha256": "279a6fc83b6b679328011cda3e1473eac8e72eb96087080dc32770f06a2cef68"
+    },
+    {
+      "path": "geometry.vti",
+      "bytes": 29218106,
+      "sha256": "2ce424145c8ba9cbdfc40935409637ce85bc2f404d13f452f99bd411c40c5ac4"
+    },
+    {
+      "path": "preview/xy_gray_064.png",
+      "bytes": 18989,
+      "sha256": "175e70c134a12c1d1594329c62409e2be8997a797a9625af85ae10ee23ce96ea"
+    },
+    {
+      "path": "preview/xy_zones_064.png",
+      "bytes": 1553,
+      "sha256": "b6dff6d5f959b610999a27aea1ea6d81dea6fddfc83fadb28f45beb144e91c79"
+    },
+    {
+      "path": "roi.json",
+      "bytes": 803,
+      "sha256": "7b2d105537b256a008d794e586194f0b446e6615edb1bc7c53d3bfbdc34c105c"
+    },
+    {
+      "path": "segmentation.json",
+      "bytes": 49851,
+      "sha256": "88b15dbc15e3d8d34b5bb3168580d89295dd144da8cf39932ee6e1a9badcdea3"
+    },
+    {
+      "path": "evidence.json",
+      "bytes": 1064,
+      "sha256": "6fa030156fd5b7407129366eb3c1cb10ab4ebce4eea2fc5dd48c3c69f871ae4a"
+    },
+    {
+      "path": "migration/flow_assignment.draft.json",
+      "bytes": 3263,
+      "sha256": "32841ae785add8950d262dec3c3005f1e5d7c755872924077d9a50bd7d73d2bc"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 5143,
+      "sha256": "beffc940b050f44531a96d0e86c1cad00ad096cdb1b48889a0a3fb47265640ac"
+    },
+    {
+      "path": "connectivity_report.json",
+      "bytes": 3372,
+      "sha256": "f3fc1a20795f0719f034f6290109f0c45cfc721dcb4bc55e48d7f877c33bebde"
+    }
+  ],
+  "flow_parameters_included": false,
+  "flow_assignment_status": "migration_draft_only",
+  "pore_status": "candidate_unvalidated",
+  "export_validation": "pending_verification",
+  "openlb_import_status": "not_tested_on_A",
+  "path_convention": "relative to bundle root; no absolute paths",
+  "interface_note": "This workbench package uses provisional structure handoff fields."
+}
