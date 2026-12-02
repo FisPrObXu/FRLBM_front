@@ -13,8 +13,8 @@ if _ROOT not in sys.path:
 
 from PySide6.QtWidgets import QApplication
 
-from ctpro_workbench.core.project import Project
-from ctpro_workbench.gui import main_window as mw
+from frreact_workbench.core.project import Project
+from frreact_workbench.gui import main_window as mw
 
 
 def measure(window, app, axis: str, count: int = 6) -> dict:

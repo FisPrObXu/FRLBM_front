@@ -8,10 +8,10 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 import pytest
 from PySide6.QtWidgets import QApplication, QFileDialog
 
-from ctpro_workbench.core.dataset import Volume
-from ctpro_workbench.core.flow import default_regions
-from ctpro_workbench.core.pipeline import build_model_from_histogram, roi_histogram
-from ctpro_workbench.core.structure_export import export_structure_package
+from frreact_workbench.core.dataset import Volume
+from frreact_workbench.core.flow import default_regions
+from frreact_workbench.core.pipeline import build_model_from_histogram, roi_histogram
+from frreact_workbench.core.structure_export import export_structure_package
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -59,8 +59,8 @@ def test_new_export_carries_identity(tmp_path, demo_project, synthetic_volume):
 
 def test_gui_export_reuses_unchanged_delivery(app, tmp_path, demo_project,
                                               synthetic_volume, monkeypatch):
-    from ctpro_workbench.gui import main_window as mw
-    from ctpro_workbench.core import delivery as delivery_core
+    from frreact_workbench.gui import main_window as mw
+    from frreact_workbench.core import delivery as delivery_core
 
     for name in ("information", "warning", "critical"):
         monkeypatch.setattr(mw.QMessageBox, name, staticmethod(lambda *a, **k: None))
@@ -86,7 +86,7 @@ def test_gui_export_reuses_unchanged_delivery(app, tmp_path, demo_project,
 
 
 def test_gui_export_and_package(app, tmp_path, demo_project, synthetic_volume, monkeypatch):
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.gui import main_window as mw
 
     for name in ("information", "warning", "critical"):
         monkeypatch.setattr(mw.QMessageBox, name, staticmethod(lambda *a, **k: None))

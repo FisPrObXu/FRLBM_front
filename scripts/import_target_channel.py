@@ -1,4 +1,4 @@
-"""Import the real target Dragonfly Channel into a new CTPro project.
+"""Import the real target Dragonfly Channel into a new FRReact project.
 
 This is the production streamed-import path: one bounded bridge chunk at a time,
 preallocated local RAW, atomic project publication after verification.
@@ -18,10 +18,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from ctpro_workbench.core import backend
-from ctpro_workbench.core.dataset import Volume
-from ctpro_workbench.core.import_stream import import_streamed_channel
-from ctpro_workbench.core.project import create_project
+from frreact_workbench.core import backend
+from frreact_workbench.core.dataset import Volume
+from frreact_workbench.core.import_stream import import_streamed_channel
+from frreact_workbench.core.project import create_project
 
 TARGET_TITLE = "FdkRecon-ushort-500x1800x2300"
 

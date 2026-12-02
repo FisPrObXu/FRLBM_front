@@ -5,7 +5,7 @@ import os
 import numpy as np
 import pytest
 
-from ctpro_workbench import cli
+from frreact_workbench import cli
 
 
 def test_cli_make_example_inspect_export(tmp_path, synthetic_volume, capsys):

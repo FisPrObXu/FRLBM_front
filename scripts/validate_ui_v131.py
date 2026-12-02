@@ -23,8 +23,8 @@ if _ROOT not in sys.path:
 import numpy as np
 from PySide6.QtWidgets import QApplication, QPushButton
 
-from ctpro_workbench.core.project import Project
-from ctpro_workbench.gui import main_window as mw
+from frreact_workbench.core.project import Project
+from frreact_workbench.gui import main_window as mw
 
 
 def main() -> int:

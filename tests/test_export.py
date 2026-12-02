@@ -4,15 +4,15 @@ import os
 import numpy as np
 import pytest
 
-from ctpro_workbench.core import export as exporter
-from ctpro_workbench.core.histogram import Histogram
-from ctpro_workbench.core.pipeline import (build_model_from_histogram, compute_region,
+from frreact_workbench.core import export as exporter
+from frreact_workbench.core.histogram import Histogram
+from frreact_workbench.core.pipeline import (build_model_from_histogram, compute_region,
                                             export_project, roi_histogram)
-from ctpro_workbench.core.flow import default_regions
+from frreact_workbench.core.flow import default_regions
 
 
 def prepare(demo_project, synthetic_volume):
-    from ctpro_workbench.core.dataset import Volume
+    from frreact_workbench.core.dataset import Volume
     volume = Volume(synthetic_volume["manifest"])
     hist = roi_histogram(volume, demo_project.rois, bins=256)
     model, rec = build_model_from_histogram(hist, classes=3)

@@ -20,13 +20,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from ctpro_workbench.ase.annotations import Annotation, AnnotationStore
-from ctpro_workbench.ase.features import FeatureConfig, extract_features
-from ctpro_workbench.ase.gpu import cupy_status
-from ctpro_workbench.ase.pipeline import (ASEConfig, predict_volume,
+from frreact_workbench.ase.annotations import Annotation, AnnotationStore
+from frreact_workbench.ase.features import FeatureConfig, extract_features
+from frreact_workbench.ase.gpu import cupy_status
+from frreact_workbench.ase.pipeline import (ASEConfig, predict_volume,
                                            train_from_annotations)
-from ctpro_workbench.core.dataset import DatasetManifest, Volume
-from ctpro_workbench.core.resources import ChunkPlan, measure_budget
+from frreact_workbench.core.dataset import DatasetManifest, Volume
+from frreact_workbench.core.resources import ChunkPlan, measure_budget
 
 
 def build_synthetic(path: str, shape=(512, 512, 512)) -> DatasetManifest:

@@ -1,4 +1,4 @@
-"""Import a bounded real Dragonfly Channel subset into a CTPro project (CLI)."""
+"""Import a bounded real Dragonfly Channel subset into a FRReact project (CLI)."""
 from __future__ import annotations
 
 import argparse
@@ -12,12 +12,12 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from ctpro_workbench.core import backend  # noqa: E402
-from ctpro_workbench.core.dragonfly_import import (bbox_voxels, build_manifest,
+from frreact_workbench.core import backend  # noqa: E402
+from frreact_workbench.core.dragonfly_import import (bbox_voxels, build_manifest,
                                                    center_bbox, copy_verified_subset,
                                                    full_bbox, validate_bbox)
-from ctpro_workbench.core.project import create_project  # noqa: E402
-from ctpro_workbench.core.roi import ROI  # noqa: E402
+from frreact_workbench.core.project import create_project  # noqa: E402
+from frreact_workbench.core.roi import ROI  # noqa: E402
 
 
 def main() -> int:

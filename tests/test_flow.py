@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
 
-from ctpro_workbench.core.flow import (AssignmentContext, FlowAssignment,
+from frreact_workbench.core.flow import (AssignmentContext, FlowAssignment,
                                        FlowAssignmentError, FlowRegion,
                                        Permeability, default_regions)
-from ctpro_workbench.core.labels import RockModel, RockPhase, build_rock_labels
+from frreact_workbench.core.labels import RockModel, RockPhase, build_rock_labels
 
 
 def model3():
@@ -20,7 +20,7 @@ def ctx_for(gray):
     model = model3()
     roi = np.ones(gray.shape, dtype=bool)
     rock = build_rock_labels(gray, roi, model)
-    from ctpro_workbench.core.labels import build_flow_labels
+    from frreact_workbench.core.labels import build_flow_labels
     flow = build_flow_labels(rock, model)
     return AssignmentContext(gray=gray, roi_mask=roi, rock_labels=rock,
                              flow_labels=flow, spacing_m_xyz=(1e-5, 1e-5, 1e-5),

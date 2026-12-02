@@ -17,10 +17,10 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from ctpro_workbench.core import export as exporter
-from ctpro_workbench.core.flow import default_regions
-from ctpro_workbench.core.pipeline import build_model_from_histogram, compute_region, roi_histogram
-from ctpro_workbench.core.project import Project
+from frreact_workbench.core import export as exporter
+from frreact_workbench.core.flow import default_regions
+from frreact_workbench.core.pipeline import build_model_from_histogram, compute_region, roi_histogram
+from frreact_workbench.core.project import Project
 
 
 def timed(fn):
@@ -40,7 +40,7 @@ def main() -> int:
     volume = project.volume()
     z0, z1, y0, y1, x0, x1 = project.rois.bbox_volume()
     side = min(args.crop, z1 - z0, y1 - y0, x1 - x0)
-    from ctpro_workbench.core.roi import ROI, ROISet
+    from frreact_workbench.core.roi import ROI, ROISet
     rois = ROISet(volume.shape)
     rois.add(ROI(roi_id="bench", name="bench", shape_kind="rectangle",
                  params={"x0": x0, "y0": y0, "x1": x0 + side, "y1": y0 + side},

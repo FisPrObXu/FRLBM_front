@@ -4,14 +4,14 @@ import os
 import numpy as np
 import pytest
 
-from ctpro_workbench.ase.annotations import Annotation, AnnotationStore, spatial_split
-from ctpro_workbench.ase.features import FeatureConfig, extract_features, feature_names
-from ctpro_workbench.ase.gpu import cupy_status
-from ctpro_workbench.ase.pipeline import (ASEConfig, active_learning_query,
+from frreact_workbench.ase.annotations import Annotation, AnnotationStore, spatial_split
+from frreact_workbench.ase.features import FeatureConfig, extract_features, feature_names
+from frreact_workbench.ase.gpu import cupy_status
+from frreact_workbench.ase.pipeline import (ASEConfig, active_learning_query,
                                            collect_training_samples, plan_ase,
                                            predict_volume, train_from_annotations)
-from ctpro_workbench.core.dataset import DatasetManifest, Volume
-from ctpro_workbench.core.roi import ROI, ROISet
+from frreact_workbench.core.dataset import DatasetManifest, Volume
+from frreact_workbench.core.roi import ROI, ROISet
 
 
 def _volume(tmp_path):
@@ -112,7 +112,7 @@ def replace_cfg(cfg, **kwargs):
 
 
 def test_model_library_publish_load_and_checkpoint_cleanup(tmp_path):
-    from ctpro_workbench.ase.model_store import ModelLibrary
+    from frreact_workbench.ase.model_store import ModelLibrary
     arr, volume = _volume(tmp_path)
     store = _annotations(tmp_path, arr)
     cfg = ASEConfig(feature=FeatureConfig(sigma_voxels=(1,)), n_estimators=8,

@@ -4,10 +4,10 @@ import os
 import numpy as np
 import pytest
 
-from ctpro_workbench.core.dataset import DatasetManifest, Volume
-from ctpro_workbench.core.resources import (ChunkPlan, ResourceBudget, ResourceError,
+from frreact_workbench.core.dataset import DatasetManifest, Volume
+from frreact_workbench.core.resources import (ChunkPlan, ResourceBudget, ResourceError,
                                                choose_chunk_shape, plan_worker_count)
-from ctpro_workbench.core.streaming import (RawArrayWriter, TaskJournal,
+from frreact_workbench.core.streaming import (RawArrayWriter, TaskJournal,
                                              read_halo_chunk, read_raw_block,
                                              verify_raw_array)
 

@@ -5,14 +5,14 @@ import pytest
 from PySide6.QtCore import QEvent, QPointF, Qt
 from PySide6.QtGui import QMouseEvent
 
-from ctpro_workbench.core.project import Project
+from frreact_workbench.core.project import Project
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 
 @pytest.fixture()
 def window(app, demo_project, monkeypatch):
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.gui import main_window as mw
     monkeypatch.setattr(mw.QMessageBox, "warning", staticmethod(lambda *a, **k: None))
     monkeypatch.setattr(mw.QMessageBox, "information", staticmethod(lambda *a, **k: None))
     monkeypatch.setattr(mw.QMessageBox, "critical", staticmethod(lambda *a, **k: None))

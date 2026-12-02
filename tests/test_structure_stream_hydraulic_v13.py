@@ -3,9 +3,9 @@ import json
 
 import numpy as np
 
-from ctpro_workbench.core.project import create_project
-from ctpro_workbench.core.roi import ROI
-from ctpro_workbench.core.structure_stream import export_structure_stream
+from frreact_workbench.core.project import create_project
+from frreact_workbench.core.roi import ROI
+from frreact_workbench.core.structure_stream import export_structure_stream
 
 
 def test_stream_hydraulic_arrays_and_mapping(tmp_path, synthetic_volume):

@@ -4,9 +4,9 @@ Open an included CT project first, then apply the workflow to your own scan. The
 
 ## Install on Windows
 
-### 1. Download and extract FRLBM_front
+### 1. Download and extract FRReact_front
 
-Download **FRLBM_front-v1.0.1.zip** from the [v1.0.1 release](https://github.com/FisPrObXu/FRLBM_front/releases/tag/v1.0.1). Extract it to a writable folder and open PowerShell where `README.md` and `requirements.txt` are located.
+Download **FRReact_front-v1.0.2.zip** from the [v1.0.2 release](https://github.com/FisPrObXu/FRReact_front/releases/tag/v1.0.2). Extract it to a writable folder and open PowerShell where `README.md` and `requirements.txt` are located.
 
 ![Open the release asset](assets/steps/download.svg)
 
@@ -41,12 +41,12 @@ Open the `examples` directory inside the extracted package. Each project include
 ### 5. Launch the workbench
 
 ```powershell
-.\.venv\Scripts\python.exe -m ctpro_workbench --project examples/example1
+.\.venv\Scripts\python.exe -m frreact_workbench --project examples/example1
 ```
 
-Select **Volume ROI** and inspect the XY, XZ, and YZ views. To use the launcher, run `Start_CTPro.cmd` and select the project from the **File** menu.
+Select **Volume ROI** and inspect the XY, XZ, and YZ views. To use the launcher, run `Start_FRReact.cmd` and select the project from the **File** menu.
 
-![Open an included project and select the saved ROI](assets/steps/open-demo.svg)
+![Open an included project and select the saved ROI](assets/steps/open-example.svg)
 
 ![Grayscale slice from the CT crop shipped with the examples](../examples/example2/structure_export/preview/xy_gray_064.png)
 
@@ -55,7 +55,7 @@ Select **Volume ROI** and inspect the XY, XZ, and YZ views. To use the launcher,
 Review the volume dimensions, spacing, and ROI without editing the project.
 
 ```powershell
-.\.venv\Scripts\python.exe -m ctpro_workbench.cli inspect --project examples/example1
+.\.venv\Scripts\python.exe -m frreact_workbench.cli inspect --project examples/example1
 ```
 
 ![Inspect the example project on the command line](assets/steps/cli-inspect.svg)
@@ -67,7 +67,7 @@ Review the volume dimensions, spacing, and ROI without editing the project.
 Use **File → New Project** or generate a dataset manifest from the CLI. Enter the array dimensions in ZYX order, the actual data type and endianness, the header length, and the XYZ voxel spacing. Use the original acquisition information to record spacing, origin, and direction evidence. Substitute your file and measurements in the example.
 
 ```powershell
-.\.venv\Scripts\python.exe -m ctpro_workbench.cli init-dataset --raw 'D:\scans\volume.raw' --shape 64 128 128 --dtype uint16 --endian little --header 0 --spacing-mm 0.01 0.01 0.01 --spacing-evidence measured --out generated/dataset.json
+.\.venv\Scripts\python.exe -m frreact_workbench.cli init-dataset --raw 'D:\scans\volume.raw' --shape 64 128 128 --dtype uint16 --endian little --header 0 --spacing-mm 0.01 0.01 0.01 --spacing-evidence measured --out generated/dataset.json
 ```
 
 ![Describe a local RAW scan](assets/steps/raw-geometry.svg)
@@ -77,7 +77,7 @@ Use **File → New Project** or generate a dataset manifest from the CLI. Enter 
 For the CLI route, initialize the project from the manifest. The GUI creates the project folder as part of the new-project dialog.
 
 ```powershell
-.\.venv\Scripts\python.exe -m ctpro_workbench.cli init-project --manifest generated/dataset.json --out generated/my-project
+.\.venv\Scripts\python.exe -m frreact_workbench.cli init-project --manifest generated/dataset.json --out generated/my-project
 ```
 
 ![Link a manifest to a project](assets/steps/init-project.svg)
@@ -87,7 +87,7 @@ For the CLI route, initialize the project from the manifest. The GUI creates the
 Open the new folder with **File → Open Project** or the command below. Compare shape, spacing, and slice orientation with the acquisition record. Keep the source volume at the path recorded in the project.
 
 ```powershell
-.\.venv\Scripts\python.exe -m ctpro_workbench --project generated/my-project
+.\.venv\Scripts\python.exe -m frreact_workbench --project generated/my-project
 ```
 
 ![Review a scan or demo before analysis](assets/steps/source-identity.svg)

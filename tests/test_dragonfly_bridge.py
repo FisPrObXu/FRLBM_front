@@ -1,6 +1,6 @@
 """Bridge protocol tests with a stub host, plus real backend-probe honesty checks.
 
-The stub speaks the same JSON protocol as ``ctpro_dragonfly_bridge.py`` but is NOT
+The stub speaks the same JSON protocol as ``frreact_dragonfly_bridge.py`` but is NOT
 Dragonfly: it only proves the client state machine (handshake/request id/heartbeat/
 token/allowlist). A real Dragonfly connection requires the host script to be loaded
 inside Dragonfly and is reported separately as NOT_VERIFIED when unavailable.
@@ -13,9 +13,9 @@ import uuid
 
 import pytest
 
-from ctpro_workbench.core import backend as backend_probe
-from ctpro_workbench.core import dragonfly_bridge
-from ctpro_workbench.dragonfly import ctpro_dragonfly_bridge as host_module
+from frreact_workbench.core import backend as backend_probe
+from frreact_workbench.core import dragonfly_bridge
+from frreact_workbench.dragonfly import frreact_dragonfly_bridge as host_module
 
 
 def _atomic(path, payload):

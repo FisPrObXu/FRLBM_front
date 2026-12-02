@@ -1,4 +1,4 @@
-"""Print the CUDA device selected by CTPro and fail if it is not the preferred GPU."""
+"""Print the CUDA device selected by FRReact and fail if it is not the preferred GPU."""
 from __future__ import annotations
 
 import json
@@ -8,7 +8,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from ctpro_workbench.ase.gpu import PREFERRED_GPU_ENV, cupy_status  # noqa: E402
+from frreact_workbench.ase.gpu import PREFERRED_GPU_ENV, cupy_status  # noqa: E402
 
 
 def main() -> int:

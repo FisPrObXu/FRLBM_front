@@ -5,15 +5,15 @@ import os
 import numpy as np
 import pytest
 
-from ctpro_workbench.core.flow import default_regions
-from ctpro_workbench.core.hydraulic import (DOMAIN_IDS, HYDRAULIC_DOMAINS,
+from frreact_workbench.core.flow import default_regions
+from frreact_workbench.core.hydraulic import (DOMAIN_IDS, HYDRAULIC_DOMAINS,
                                             PROVENANCE_NAMES, HydraulicDomainMap,
                                             HydraulicError, flatten_bbox_zyx)
-from ctpro_workbench.core.labels import RockModel, RockPhase
-from ctpro_workbench.core.pipeline import compute_structure_region
-from ctpro_workbench.core.project import Project
-from ctpro_workbench.core.selection import component_at, select_attenuation_class
-from ctpro_workbench.core.structure_export import export_structure_package
+from frreact_workbench.core.labels import RockModel, RockPhase
+from frreact_workbench.core.pipeline import compute_structure_region
+from frreact_workbench.core.project import Project
+from frreact_workbench.core.selection import component_at, select_attenuation_class
+from frreact_workbench.core.structure_export import export_structure_package
 
 
 def _model():
@@ -36,7 +36,7 @@ def _prepare(project):
 
 
 def _region(project):
-    from ctpro_workbench.core.dataset import Volume
+    from frreact_workbench.core.dataset import Volume
     volume = Volume(project.dataset_manifest)
     return compute_structure_region(volume, project.rois, project.model)
 

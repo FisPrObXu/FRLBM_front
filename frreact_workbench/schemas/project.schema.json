@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ctpro-workbench-project-1.1",
+  "title": "FRReact v1.1 project.json",
+  "type": "object",
+  "required": ["schema_version", "project_id", "name", "dataset", "rois", "rock_model"],
+  "properties": {
+    "schema_version": {"const": "1.1"},
+    "project_id": {"type": "string"},
+    "name": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string"},
+    "updated_at": {"type": "string"},
+    "app": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {"name": {"type": "string"}, "version": {"type": "string"}}
+    },
+    "dataset": {
+      "type": "object",
+      "required": ["manifest"],
+      "properties": {"manifest": {"type": "string", "pattern": "^dataset/"}}
+    },
+    "rois": {
+      "type": "object",
+      "required": ["dir", "files", "z_convention"],
+      "properties": {
+        "dir": {"type": "string"},
+        "files": {"type": "array", "items": {"type": "string", "pattern": "^roi/"}},
+        "z_convention": {"const": "half_open[z_start,z_end)"}
+      }
+    },
+    "rock_model": {
+      "type": "object",
+      "required": ["segmentation", "flow_assignment", "uncertainty", "arrays"],
+      "properties": {
+        "segmentation": {"type": "string"},
+        "flow_assignment": {"type": "string"},
+        "uncertainty": {"type": "string"},
+        "arrays": {
+          "type": "object",
+          "required": ["rock_phase_labels", "flow_model_labels"],
+          "properties": {
+            "rock_phase_labels": {"type": "string"},
+            "flow_model_labels": {"type": "string"},
+            "porosity_map": {"type": "string"},
+            "permeability_map": {"type": "string"}
+          }
+        }
+      }
+    },
+    "export": {"type": "object", "properties": {"dir": {"type": "string"}}},
+    "export_records": {"type": "array", "items": {"type": "object"}},
+    "unsupported_features": {"type": "array", "items": {"type": "string"}},
+    "notes": {"type": "string"}
+  }
+}

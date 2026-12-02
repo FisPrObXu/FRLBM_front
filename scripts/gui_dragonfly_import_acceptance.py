@@ -17,9 +17,9 @@ if ROOT not in sys.path:
 
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
-from ctpro_workbench.core.project import Project  # noqa: E402
-from ctpro_workbench.gui import main_window as mw  # noqa: E402
-from ctpro_workbench.gui.dialogs import DragonflyImportDialog  # noqa: E402
+from frreact_workbench.core.project import Project  # noqa: E402
+from frreact_workbench.gui import main_window as mw  # noqa: E402
+from frreact_workbench.gui.dialogs import DragonflyImportDialog  # noqa: E402
 
 
 def main() -> int:

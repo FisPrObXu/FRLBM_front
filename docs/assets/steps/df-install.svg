@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="164" viewBox="0 0 1080 164" role="img" aria-labelledby="title description">
   <title id="title">Install the bridge files</title>
-  <desc id="description">Run the installer. Install_FRLBM_Plugin.cmd. Plugins / FRLBMBridge. Plugin files and install_info.json. Installation complete. Restart Dragonfly. If you move the checkout, rerun the installer from its new location.</desc>
+  <desc id="description">Run the installer. Install_FRReact_Plugin.cmd. Plugins / FRReactBridge. Plugin files and install_info.json. Installation complete. Restart Dragonfly. If you move the checkout, rerun the installer from its new location.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #162c3a }
     .heading { font-size: 19px; font-weight: 650 }
@@ -14,14 +14,14 @@
     <rect x="12" y="16" width="40" height="40" rx="9" fill="#e7f3f8"/>
     <g transform="translate(20,24)" fill="none" stroke="#245b73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></g>
     <text x="63" y="26" class="name">Run the installer</text>
-    <text x="63" y="46" class="detail">Install_FRLBM_Plugin.cmd</text>
+    <text x="63" y="46" class="detail">Install_FRReact_Plugin.cmd</text>
   </g>
   <path d="M353 87h17m-5-4 5 4-5 4" stroke="#48788d" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <g transform="translate(374,48)">
     <rect width="332" height="78" rx="12" fill="#ffffff" stroke="#cadbe3"/>
     <rect x="12" y="16" width="40" height="40" rx="9" fill="#e7f3f8"/>
     <g transform="translate(20,24)" fill="none" stroke="#245b73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 3h9v10H3z M3 10h18"/></g>
-    <text x="63" y="26" class="name">Plugins / FRLBMBridge</text>
+    <text x="63" y="26" class="name">Plugins / FRReactBridge</text>
     <text x="63" y="46" class="detail">Plugin files and install_info.json</text>
   </g>
   <path d="M709 87h17m-5-4 5 4-5 4" stroke="#48788d" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>

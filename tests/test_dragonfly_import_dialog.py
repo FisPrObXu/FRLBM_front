@@ -5,7 +5,7 @@ import os
 
 from PySide6.QtWidgets import QDialogButtonBox
 
-from ctpro_workbench.gui.dialogs import DragonflyImportDialog
+from frreact_workbench.gui.dialogs import DragonflyImportDialog
 
 
 class _FakeClient:

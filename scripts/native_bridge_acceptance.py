@@ -1,6 +1,6 @@
 """Native Dragonfly acceptance: read-only selection -> derived ROI -> show -> small export.
 
-Run only after the CTProBridge plugin is loaded in Dragonfly and a small
+Run only after the FRReactBridge plugin is loaded in Dragonfly and a small
 Channel/ROI is selected. Never edits or overwrites source data. Reports five
 statuses separately; anything not actually exercised stays NOT_VERIFIED.
 """
@@ -16,7 +16,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from ctpro_workbench.core import dragonfly_bridge  # noqa: E402
+from frreact_workbench.core import dragonfly_bridge  # noqa: E402
 
 
 def newest_session(root):
@@ -45,7 +45,7 @@ def main():
                            "export": "NOT_VERIFIED"},
               "steps": {}, "errors": []}
     if not exchange:
-        report["errors"].append("No bridge session; start first with Dragonfly plugin for CTProBridge")
+        report["errors"].append("No bridge session; start first with Dragonfly plugin for FRReactBridge")
         return finish(report, args.out, 2)
 
     client = dragonfly_bridge.BridgeClient(exchange_dir=exchange)
@@ -99,7 +99,7 @@ def main():
     try:
         created = client.request("create_bbox_roi",
                                  {"guid": guid, "bbox_zyx_half_open": bbox,
-                                  "name": "CTPro_native_acceptance"})["result"]
+                                  "name": "FRReact_native_acceptance"})["result"]
         report["steps"]["create_bbox_roi"] = created
         report["statuses"]["roi"] = "PASS"
     except Exception as exc:  # noqa: BLE001

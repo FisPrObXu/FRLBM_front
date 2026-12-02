@@ -11,8 +11,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from ctpro_workbench.core import backend
-from ctpro_workbench.core import dragonfly_bridge
+from frreact_workbench.core import backend
+from frreact_workbench.core import dragonfly_bridge
 
 
 def main() -> int:

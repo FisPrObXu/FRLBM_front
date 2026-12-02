@@ -1,7 +1,7 @@
 """v1.3 smart selection helpers: entire class, 3-D components and stats."""
 import numpy as np
 
-from ctpro_workbench.core.selection import (SelectionError, component_at,
+from frreact_workbench.core.selection import (SelectionError, component_at,
                                             label_components, mask_to_runs,
                                             runs_to_mask, select_attenuation_class,
                                             selection_stats)

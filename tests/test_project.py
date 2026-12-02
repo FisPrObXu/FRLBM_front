@@ -3,8 +3,8 @@ import os
 
 import numpy as np
 
-from ctpro_workbench.core.project import Project
-from ctpro_workbench.core.roi import ROI
+from frreact_workbench.core.project import Project
+from frreact_workbench.core.roi import ROI
 
 
 def test_project_layout_and_roundtrip(demo_project, synthetic_volume):
@@ -26,7 +26,7 @@ def test_project_json_matches_schema_structure(demo_project, tmp_path):
     schema = json.loads((tmp_path.parent / "nothing.json").read_text()
                         if False else
                         open(os.path.join(os.path.dirname(os.path.dirname(__file__)),
-                                          "ctpro_workbench", "schemas",
+                                          "frreact_workbench", "schemas",
                                           "project.schema.json"), encoding="utf-8").read())
     doc = json.loads(open(demo_project.project_file, encoding="utf-8").read())
     for key in schema["required"]:
@@ -49,10 +49,10 @@ def test_roi_files_are_individual_and_reloadable(demo_project):
 
 
 def test_saved_arrays_have_metadata(demo_project, synthetic_volume):
-    from ctpro_workbench.core.dataset import Volume
-    from ctpro_workbench.core.flow import default_regions
-    from ctpro_workbench.core.histogram import Histogram
-    from ctpro_workbench.core.pipeline import build_model_from_histogram, compute_region, roi_histogram
+    from frreact_workbench.core.dataset import Volume
+    from frreact_workbench.core.flow import default_regions
+    from frreact_workbench.core.histogram import Histogram
+    from frreact_workbench.core.pipeline import build_model_from_histogram, compute_region, roi_histogram
 
     volume = Volume(synthetic_volume["manifest"])
     hist = roi_histogram(volume, demo_project.rois, bins=128)
@@ -88,6 +88,17 @@ def test_export_records_persist(demo_project):
 
 def test_load_rejects_missing_project(tmp_path):
     import pytest
-    from ctpro_workbench.core.project import ProjectError
+    from frreact_workbench.core.project import ProjectError
     with pytest.raises(ProjectError):
         Project.load(str(tmp_path / "not_a_project"))
+
+def test_legacy_imports_share_the_current_modules():
+    from ctpro_workbench.core import frlbm_reader, project
+    from ctpro_workbench.dragonfly import ctpro_dragonfly_bridge
+    from frreact_workbench.core import frreact_reader, project as current_project
+    from frreact_workbench.dragonfly import frreact_dragonfly_bridge
+
+    assert project is current_project
+    assert frlbm_reader is frreact_reader
+    assert ctpro_dragonfly_bridge is frreact_dragonfly_bridge
+    assert current_project.__spec__.name == "frreact_workbench.core.project"

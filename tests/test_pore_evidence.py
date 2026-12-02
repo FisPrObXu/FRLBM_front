@@ -5,10 +5,10 @@ import os
 import numpy as np
 import pytest
 
-from ctpro_workbench.core.flow import (FlowAssignment, FlowAssignmentError, FlowRegion,
+from frreact_workbench.core.flow import (FlowAssignment, FlowAssignmentError, FlowRegion,
                                        default_regions)
-from ctpro_workbench.core.labels import RockModel, RockPhase
-from ctpro_workbench.core.pipeline import export_project
+from frreact_workbench.core.labels import RockModel, RockPhase
+from frreact_workbench.core.pipeline import export_project
 
 
 def model3():
@@ -50,8 +50,8 @@ def test_rejected_cannot_stay_void():
 
 def test_pore_evidence_codes_reflect_validation_status():
     ctx_shape = (1, 1, 3)
-    from ctpro_workbench.core.flow import AssignmentContext
-    from ctpro_workbench.core.labels import build_flow_labels, build_rock_labels
+    from frreact_workbench.core.flow import AssignmentContext
+    from frreact_workbench.core.labels import build_flow_labels, build_rock_labels
     model = model3()
     gray = np.array([[[500, 500, 500]]], dtype=np.uint16)
     roi = np.ones(ctx_shape, dtype=bool)
@@ -83,8 +83,8 @@ def test_pore_evidence_codes_reflect_validation_status():
 
 
 def test_export_declares_candidate_status(tmp_path, demo_project, synthetic_volume):
-    from ctpro_workbench.core.dataset import Volume
-    from ctpro_workbench.core.pipeline import build_model_from_histogram, roi_histogram
+    from frreact_workbench.core.dataset import Volume
+    from frreact_workbench.core.pipeline import build_model_from_histogram, roi_histogram
 
     volume = Volume(synthetic_volume["manifest"])
     hist = roi_histogram(volume, demo_project.rois, bins=256)
@@ -108,8 +108,8 @@ def test_export_declares_candidate_status(tmp_path, demo_project, synthetic_volu
 
 
 def test_export_of_uncertain_only_project_has_no_pore(tmp_path, demo_project, synthetic_volume):
-    from ctpro_workbench.core.dataset import Volume
-    from ctpro_workbench.core.pipeline import build_model_from_histogram, roi_histogram
+    from frreact_workbench.core.dataset import Volume
+    from frreact_workbench.core.pipeline import build_model_from_histogram, roi_histogram
 
     volume = Volume(synthetic_volume["manifest"])
     hist = roi_histogram(volume, demo_project.rois, bins=256)

@@ -1,7 +1,7 @@
 """GPU selection policy: never silently fall back to a non-preferred CUDA GPU."""
 import pytest
 
-from ctpro_workbench.ase.gpu import select_cuda_device
+from frreact_workbench.ase.gpu import select_cuda_device
 
 
 def test_preferred_name_selects_exact_cuda_device():

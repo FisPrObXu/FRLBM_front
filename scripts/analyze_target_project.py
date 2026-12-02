@@ -12,13 +12,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from ctpro_workbench.core.dataset import Volume
-from ctpro_workbench.core.flow import default_regions
-from ctpro_workbench.core.pipeline import (build_model_from_histogram,
+from frreact_workbench.core.dataset import Volume
+from frreact_workbench.core.flow import default_regions
+from frreact_workbench.core.pipeline import (build_model_from_histogram,
                                            compute_region, roi_histogram)
-from ctpro_workbench.core.project import Project
-from ctpro_workbench.core.roi import ROI
-from ctpro_workbench.core.structure_export import export_structure_package
+from frreact_workbench.core.project import Project
+from frreact_workbench.core.roi import ROI
+from frreact_workbench.core.structure_export import export_structure_package
 
 
 def main() -> int:

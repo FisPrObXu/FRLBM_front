@@ -23,10 +23,10 @@ os.environ.setdefault("QT_QPA_FONTDIR", os.path.join(os.environ.get("WINDIR", r"
 from PySide6.QtWidgets import QApplication  # noqa: E402
 import numpy as np  # noqa: E402
 
-from ctpro_workbench.core.dataset import DatasetManifest  # noqa: E402
-from ctpro_workbench.core.project import create_project  # noqa: E402
-from ctpro_workbench.core.roi import ROI  # noqa: E402
-from ctpro_workbench.gui import main_window as mw  # noqa: E402
+from frreact_workbench.core.dataset import DatasetManifest  # noqa: E402
+from frreact_workbench.core.project import create_project  # noqa: E402
+from frreact_workbench.core.roi import ROI  # noqa: E402
+from frreact_workbench.gui import main_window as mw  # noqa: E402
 
 OUT = os.path.join(ROOT, "artifacts", "v121_screenshots")
 ASSETS = os.path.join(ROOT, "docs", "assets")

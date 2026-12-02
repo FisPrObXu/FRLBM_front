@@ -1,4 +1,4 @@
-"""Tests for FRLBM native capability plumbing and spatial native classes.
+"""Tests for FRReact native capability plumbing and spatial native classes.
 
 These tests do not claim a live Dragonfly connection.  The live capability
 probe and native operations are tested separately.
@@ -8,16 +8,16 @@ import os
 
 import numpy as np
 
-from ctpro_workbench.core.frlbm_reader import read_structure_package
-from ctpro_workbench.core.labels import (RockModel, RockPhase, build_rock_labels)
-from ctpro_workbench.core.pipeline import compute_structure_region
-from ctpro_workbench.core.roi import ROI
-from ctpro_workbench.core.structure_export import export_structure_package
+from frreact_workbench.core.frreact_reader import read_structure_package
+from frreact_workbench.core.labels import (RockModel, RockPhase, build_rock_labels)
+from frreact_workbench.core.pipeline import compute_structure_region
+from frreact_workbench.core.roi import ROI
+from frreact_workbench.core.structure_export import export_structure_package
 
 
 def test_native_spatial_phase_overrides_only_inside_roi(demo_project):
     vol_manifest = demo_project.dataset_manifest
-    from ctpro_workbench.core.dataset import Volume
+    from frreact_workbench.core.dataset import Volume
     volume = Volume(vol_manifest)
     demo_project.model.phases = [
         RockPhase(1, "class_1", 0, 2000, algorithm="multi_otsu"),
@@ -43,7 +43,7 @@ def test_native_spatial_phase_overrides_only_inside_roi(demo_project):
 
 
 def test_spatial_phase_requires_existing_roi_reference(demo_project):
-    from ctpro_workbench.core.dataset import Volume
+    from frreact_workbench.core.dataset import Volume
     volume = Volume(demo_project.dataset_manifest)
     demo_project.model.phases = [
         RockPhase(1, "class_1", 0, 65536, spatial_only=True,

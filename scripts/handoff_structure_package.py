@@ -29,8 +29,8 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from ctpro_workbench.core.dataset import DatasetManifest, Volume  # noqa: E402
-from ctpro_workbench.core.export import read_vti_arrays, sha256_file  # noqa: E402
+from frreact_workbench.core.dataset import DatasetManifest, Volume  # noqa: E402
+from frreact_workbench.core.export import read_vti_arrays, sha256_file  # noqa: E402
 
 APPROVED_ROOT = os.path.abspath(os.path.join(ROOT, os.pardir, "exports", "handoff"))
 

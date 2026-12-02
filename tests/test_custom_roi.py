@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from ctpro_workbench.core.roi import ROI, ROISet, ROIError
+from frreact_workbench.core.roi import ROI, ROISet, ROIError
 
 
 def test_custom_roi_varies_by_z_and_roundtrips():

@@ -3,17 +3,17 @@ import json
 import os
 import zipfile
 
-from ctpro_workbench.core import delivery as delivery_core
+from frreact_workbench.core import delivery as delivery_core
 
 
 def _prepare(project, synthetic_volume):
-    from ctpro_workbench.core.pipeline import build_model_from_histogram, roi_histogram
-    from ctpro_workbench.core.flow import default_regions
+    from frreact_workbench.core.pipeline import build_model_from_histogram, roi_histogram
+    from frreact_workbench.core.flow import default_regions
 
     manifest = project.dataset_manifest
     volume = project.volume()
     if not project.rois.rois:
-        from ctpro_workbench.core.roi import ROI
+        from frreact_workbench.core.roi import ROI
         project.rois.add(ROI(
             roi_id="", name="ROI_test", shape_kind="rectangle",
             params={"x0": 0, "y0": 0, "x1": 12, "y1": 15},

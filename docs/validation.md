@@ -2,9 +2,9 @@
 
 ## 1. Open a project
 
-Open `examples/example1` in FRLBM. Inspect the three orthogonal slices and select **Volume ROI**. The volume and the ROI are both 128 × 128 × 128 voxels.
+Open `examples/example1` in FRReact. Inspect the three orthogonal slices and select **Volume ROI**. The volume and the ROI are both 128 × 128 × 128 voxels.
 
-![Open the included project and select the saved ROI](assets/steps/open-demo.svg)
+![Open the included project and select the saved ROI](assets/steps/open-example.svg)
 
 ## 2. Review the structure package
 

@@ -20,9 +20,9 @@ if os.environ.get("QT_QPA_PLATFORM", "") in ("offscreen", "minimal"):
 
 from PySide6.QtWidgets import QApplication, QFileDialog  # noqa: E402
 
-from ctpro_workbench import __version__  # noqa: E402
-from ctpro_workbench.core.project import Project  # noqa: E402
-from ctpro_workbench.gui import main_window as mw  # noqa: E402
+from frreact_workbench import __version__  # noqa: E402
+from frreact_workbench.core.project import Project  # noqa: E402
+from frreact_workbench.gui import main_window as mw  # noqa: E402
 
 SOURCE_PROJECT = os.path.join(DEMO1, "artifacts", "gui_run_v113", "dragonfly_roi",
                               "dragonfly_roi_roundtrip")

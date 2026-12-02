@@ -32,13 +32,13 @@ if os.environ.get("QT_QPA_PLATFORM", "") in ("offscreen", "minimal"):
 
 from PySide6.QtWidgets import QApplication, QMessageBox  # noqa: E402
 
-from ctpro_workbench import __version__  # noqa: E402
-from ctpro_workbench.core.dataset import Volume  # noqa: E402
-from ctpro_workbench.core.flow import default_regions  # noqa: E402
-from ctpro_workbench.core.pipeline import build_model_from_histogram, roi_histogram  # noqa: E402
-from ctpro_workbench.core.project import Project, create_project  # noqa: E402
-from ctpro_workbench.core.roi import ROI  # noqa: E402
-from ctpro_workbench.gui import main_window as mw  # noqa: E402
+from frreact_workbench import __version__  # noqa: E402
+from frreact_workbench.core.dataset import Volume  # noqa: E402
+from frreact_workbench.core.flow import default_regions  # noqa: E402
+from frreact_workbench.core.pipeline import build_model_from_histogram, roi_histogram  # noqa: E402
+from frreact_workbench.core.project import Project, create_project  # noqa: E402
+from frreact_workbench.core.roi import ROI  # noqa: E402
+from frreact_workbench.gui import main_window as mw  # noqa: E402
 
 EXAMPLE = os.path.join(ROOT, "examples", "example2")
 OUT = os.path.join(ROOT, "artifacts", "gui_run_v113")
@@ -163,7 +163,7 @@ def main() -> int:
     window.save_project()
     saved_doc = json.load(open(os.path.join(target, "project.json"), encoding="utf-8"))
     log("saved project.json with view3d=%s" % bool(saved_doc.get("view3d")))
-    from ctpro_workbench.gui.viewer3d import ThreeDViewModel
+    from frreact_workbench.gui.viewer3d import ThreeDViewModel
     restored_model = ThreeDViewModel(window.view3d_model.shape,
                                      window.view3d_model.spacing)
     restored_model.apply_state(saved_doc.get("view3d") or {})

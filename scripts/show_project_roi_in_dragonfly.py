@@ -1,4 +1,4 @@
-"""Create/show one FRLBM project ROI as a Dragonfly Volume ROI.
+"""Create/show one FRReact project ROI as a Dragonfly Volume ROI.
 
 This is the non-GUI companion of the native 'show in Dragonfly' button.  It
 preserves the project bbox and 3-D RLE; no resampling or source modification.
@@ -14,8 +14,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from ctpro_workbench.core import backend as backend_probe
-from ctpro_workbench.core.project import Project
+from frreact_workbench.core import backend as backend_probe
+from frreact_workbench.core.project import Project
 
 
 def main() -> int:
@@ -44,7 +44,7 @@ def main() -> int:
         "guid": manifest.source_guid,
         "bbox_zyx_half_open": source_bbox,
         "mask_rle_3d": roi.params["runs"],
-        "name": args.name or ("FRLBM_view_" + roi.name),
+        "name": args.name or ("FRReact_view_" + roi.name),
     }, timeout=300)["result"]
     guid = str((result.get("roi") or {}).get("guid") or "")
     shown = client.request("show_roi", {"guid": guid}, timeout=30)["result"] if guid else None

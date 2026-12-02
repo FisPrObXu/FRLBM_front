@@ -12,7 +12,7 @@ if ROOT not in sys.path:
 
 from PySide6.QtWidgets import QApplication, QDialogButtonBox
 
-from ctpro_workbench.gui.dialogs import DragonflyImportDialog
+from frreact_workbench.gui.dialogs import DragonflyImportDialog
 
 
 def main() -> int:

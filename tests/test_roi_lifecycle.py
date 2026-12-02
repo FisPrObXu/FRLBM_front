@@ -5,18 +5,18 @@ import os
 import numpy as np
 import pytest
 
-from ctpro_workbench.ase.annotations import AnnotationRegion, AnnotationStore
-from ctpro_workbench.core.dataset import Volume
-from ctpro_workbench.core.flow import default_regions
-from ctpro_workbench.core.hydraulic import flatten_bbox_zyx
-from ctpro_workbench.core.labels import RockModel, RockPhase
-from ctpro_workbench.core.pipeline import compute_structure_region
-from ctpro_workbench.core.project import Project
-from ctpro_workbench.core.roi import ROI
-from ctpro_workbench.core.roi_lifecycle import (audit_hydraulic_residuals,
+from frreact_workbench.ase.annotations import AnnotationRegion, AnnotationStore
+from frreact_workbench.core.dataset import Volume
+from frreact_workbench.core.flow import default_regions
+from frreact_workbench.core.hydraulic import flatten_bbox_zyx
+from frreact_workbench.core.labels import RockModel, RockPhase
+from frreact_workbench.core.pipeline import compute_structure_region
+from frreact_workbench.core.project import Project
+from frreact_workbench.core.roi import ROI
+from frreact_workbench.core.roi_lifecycle import (audit_hydraulic_residuals,
                                                 cleanup_outside_roi_codes,
                                                 delete_rois)
-from ctpro_workbench.core.structure_export import export_structure_package
+from frreact_workbench.core.structure_export import export_structure_package
 
 
 def _model():
