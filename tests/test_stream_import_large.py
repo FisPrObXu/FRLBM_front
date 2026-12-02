@@ -7,10 +7,10 @@ import threading
 import numpy as np
 import pytest
 
-from ctpro_workbench.core.dataset import DatasetManifest
-from ctpro_workbench.core.import_stream import StreamImportError, import_streamed_channel
-from ctpro_workbench.core.resources import ChunkPlan, ResourceError, output_capacity_check
-from ctpro_workbench.core.streaming import RawArrayWriter, TaskJournal
+from frreact_workbench.core.dataset import DatasetManifest
+from frreact_workbench.core.import_stream import StreamImportError, import_streamed_channel
+from frreact_workbench.core.resources import ChunkPlan, ResourceError, output_capacity_check
+from frreact_workbench.core.streaming import RawArrayWriter, TaskJournal
 
 
 class T2Bridge:
@@ -143,7 +143,7 @@ def test_cancel_marks_partial_journal(tmp_path):
 
 
 def test_output_capacity_failure_is_explicit(tmp_path, monkeypatch):
-    import ctpro_workbench.core.import_stream as module
+    import frreact_workbench.core.import_stream as module
 
     def fail(*args, **kwargs):
         raise ResourceError("Disk capacity is insufficient for the 4,140,000,000-byte output.")

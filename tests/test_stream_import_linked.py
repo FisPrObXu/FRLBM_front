@@ -5,10 +5,10 @@ import uuid
 
 import numpy as np
 
-from ctpro_workbench.core.dataset import DatasetManifest
-from ctpro_workbench.core.import_stream import import_streamed_channel
-from ctpro_workbench.core.linked import LinkedChannelVolume, create_linked_descriptor
-from ctpro_workbench.core.project import create_project, Project
+from frreact_workbench.core.dataset import DatasetManifest
+from frreact_workbench.core.import_stream import import_streamed_channel
+from frreact_workbench.core.linked import LinkedChannelVolume, create_linked_descriptor
+from frreact_workbench.core.project import create_project, Project
 
 
 class FakeBridge:

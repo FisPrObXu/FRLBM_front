@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from ctpro_workbench.core.roi import ROI, ROIError
+from frreact_workbench.core.roi import ROI, ROIError
 
 SHAPE = (12, 20, 16)  # Z, Y, X
 NZ, NY, NX = SHAPE

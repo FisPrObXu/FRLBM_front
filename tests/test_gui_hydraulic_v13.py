@@ -9,12 +9,12 @@ import pytest
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QApplication
 
-from ctpro_workbench.core.dataset import Volume
-from ctpro_workbench.core.flow import default_regions
-from ctpro_workbench.core.hydraulic import flatten_bbox_zyx
-from ctpro_workbench.core.labels import RockModel, RockPhase
-from ctpro_workbench.core.pipeline import build_model_from_histogram, roi_histogram
-from ctpro_workbench.core.project import Project
+from frreact_workbench.core.dataset import Volume
+from frreact_workbench.core.flow import default_regions
+from frreact_workbench.core.hydraulic import flatten_bbox_zyx
+from frreact_workbench.core.labels import RockModel, RockPhase
+from frreact_workbench.core.pipeline import build_model_from_histogram, roi_histogram
+from frreact_workbench.core.project import Project
 
 
 @pytest.fixture(scope="module")
@@ -36,7 +36,7 @@ def _prepare(project, synthetic_volume):
 
 def test_hydraulic_tab_and_entire_class_flow(app, demo_project, synthetic_volume,
                                               tmp_path, monkeypatch):
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.gui import main_window as mw
     for name in ("information", "warning", "critical"):
         monkeypatch.setattr(mw.QMessageBox, name, staticmethod(lambda *a, **k: None))
     _prepare(demo_project, synthetic_volume)
@@ -111,7 +111,7 @@ def test_hydraulic_tab_and_entire_class_flow(app, demo_project, synthetic_volume
 
 def test_gui_clear_hydraulic_domain_and_undo(app, demo_project, synthetic_volume,
                                              monkeypatch):
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.gui import main_window as mw
 
     class FakeClearDialog:
         Accepted = 1
@@ -166,7 +166,7 @@ def test_gui_clear_hydraulic_domain_and_undo(app, demo_project, synthetic_volume
 
 def test_click_component_local_correction_and_rf_sample(app, demo_project,
                                                          synthetic_volume, monkeypatch):
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.gui import main_window as mw
     warnings = []
     for name in ("information", "critical"):
         monkeypatch.setattr(mw.QMessageBox, name, staticmethod(lambda *a, **k: None))
@@ -223,7 +223,7 @@ def test_click_component_local_correction_and_rf_sample(app, demo_project,
 
 
 def test_file_management_actions_are_present(app, demo_project, synthetic_volume):
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.gui import main_window as mw
     _prepare(demo_project, synthetic_volume)
     window = mw.WorkbenchWindow(demo_project)
     try:

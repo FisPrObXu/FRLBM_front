@@ -25,9 +25,9 @@ from PySide6.QtGui import QMouseEvent  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 import numpy as np  # noqa: E402
 
-from ctpro_workbench.core.dataset import DatasetManifest  # noqa: E402
-from ctpro_workbench.core.project import Project, create_project  # noqa: E402
-from ctpro_workbench.gui import main_window as mw  # noqa: E402
+from frreact_workbench.core.dataset import DatasetManifest  # noqa: E402
+from frreact_workbench.core.project import Project, create_project  # noqa: E402
+from frreact_workbench.gui import main_window as mw  # noqa: E402
 
 OUT = os.path.join(ROOT, "artifacts", "gui_v121_acceptance")
 SHOTS = os.path.join(OUT, "shots")

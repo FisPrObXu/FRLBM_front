@@ -1,6 +1,6 @@
 # Dragonfly integration
 
-FRLBM Native Bridge connects the workbench to a running copy of Dragonfly. Dragonfly 2025.1 is the reference version. Available features depend on the installed version and license.
+FRReact Native Bridge connects the workbench to a running copy of Dragonfly. Dragonfly 2025.1 is the reference version. Available features depend on the installed version and license.
 
 ## Install and connect
 
@@ -10,21 +10,21 @@ Start Dragonfly once under the Windows user that will run the plugin. Close it b
 
 ![Prepare the Dragonfly profile](assets/steps/df-profile.svg)
 
-### 2. Install FRLBM Native Bridge
+### 2. Install FRReact Native Bridge
 
-Run `Install_FRLBM_Plugin.cmd` from the extracted package or repository. It copies the plugin into matching `%LOCALAPPDATA%\Comet\Dragonfly*\pythonUserExtensions\Plugins\FRLBMBridge` folders and records the source location. Rerun the installer if you move the checkout.
+Run `Install_FRReact_Plugin.cmd` from the extracted package or repository. It copies the plugin into matching `%LOCALAPPDATA%\Comet\Dragonfly*\pythonUserExtensions\Plugins\FRReactBridge` folders and records the source location. Rerun the installer if you move the checkout.
 
 ![Install the bridge files](assets/steps/df-install.svg)
 
 ### 3. Start the bridge
 
-Restart Dragonfly. Open **Utilities → FRLBM Native Bridge** and check the **FRLBM** tab for **Bridge started**.
+Restart Dragonfly. Open **Utilities → FRReact Native Bridge** and check the **FRReact** tab for **Bridge started**.
 
 ![Start the native bridge](assets/steps/df-open.svg)
 
 ### 4. Confirm the live connection
 
-Select the source Channel or ROI in Dragonfly. Switch to **Dragonfly Native** in the workbench, choose **Check Native Capabilities**, and confirm the session and selected object. Requests and responses use the [local exchange directory](../exports/dragonfly_bridge/README.txt). For command-line diagnostics, run `python -m ctpro_workbench.cli dragonfly-bridge-info`.
+Select the source Channel or ROI in Dragonfly. Switch to **Dragonfly Native** in the workbench, choose **Check Native Capabilities**, and confirm the session and selected object. Requests and responses use the [local exchange directory](../exports/dragonfly_bridge/README.txt). For command-line diagnostics, run `python -m frreact_workbench.cli dragonfly-bridge-info`.
 
 ![Confirm the selected Channel or ROI](assets/steps/df-connect.svg)
 

@@ -26,7 +26,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from ctpro_workbench.core.roi import ROI  # noqa: E402
+from frreact_workbench.core.roi import ROI  # noqa: E402
 
 DEFAULT_OUT = os.path.abspath(os.path.join(ROOT, os.pardir, "exports", "fixtures",
                                            "roi_import_v1"))

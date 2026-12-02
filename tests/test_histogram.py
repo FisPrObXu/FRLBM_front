@@ -1,6 +1,6 @@
 import numpy as np
 
-from ctpro_workbench.core.histogram import (Histogram, detect_peaks, gmm_1d,
+from frreact_workbench.core.histogram import (Histogram, detect_peaks, gmm_1d,
                                             multi_otsu, ranges_from_thresholds,
                                             recommend, uncertain_band)
 

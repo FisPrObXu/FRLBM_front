@@ -20,12 +20,12 @@ os.environ.setdefault("QT_QPA_FONTDIR",
 import numpy as np  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
-from ctpro_workbench.core import delivery as delivery_core  # noqa: E402
-from ctpro_workbench.core.dataset import DatasetManifest  # noqa: E402
-from ctpro_workbench.core.labels import RockModel, RockPhase  # noqa: E402
-from ctpro_workbench.core.project import create_project  # noqa: E402
-from ctpro_workbench.core.roi import ROI  # noqa: E402
-from ctpro_workbench.gui import main_window as mw  # noqa: E402
+from frreact_workbench.core import delivery as delivery_core  # noqa: E402
+from frreact_workbench.core.dataset import DatasetManifest  # noqa: E402
+from frreact_workbench.core.labels import RockModel, RockPhase  # noqa: E402
+from frreact_workbench.core.project import create_project  # noqa: E402
+from frreact_workbench.core.roi import ROI  # noqa: E402
+from frreact_workbench.gui import main_window as mw  # noqa: E402
 
 
 def main() -> int:

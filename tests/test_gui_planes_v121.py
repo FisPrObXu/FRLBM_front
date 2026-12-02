@@ -8,7 +8,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 @pytest.fixture()
 def window(app, demo_project, monkeypatch):
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.gui import main_window as mw
     monkeypatch.setattr(mw.QMessageBox, "warning", staticmethod(lambda *a, **k: None))
     monkeypatch.setattr(mw.QMessageBox, "information", staticmethod(lambda *a, **k: None))
     win = mw.WorkbenchWindow(demo_project)
@@ -36,7 +36,7 @@ def _draw(window, app, plane, view_axis, normal, params, kind="rectangle",
 
 
 def test_recommended_plane_uses_thinnest_axis():
-    from ctpro_workbench.gui.main_window import WorkbenchWindow
+    from frreact_workbench.gui.main_window import WorkbenchWindow
     assert WorkbenchWindow._recommended_plane_for_shape(None, (2300, 2200, 500)) == "YZ"
     assert WorkbenchWindow._recommended_plane_for_shape(None, (12, 20, 16)) == "XY"
 
@@ -96,7 +96,7 @@ def test_half_open_normal_end_is_exclusive(window, app):
 
 
 def test_large_synthetic_shape_counts_without_materializing_volume():
-    from ctpro_workbench.core.roi import ROI
+    from frreact_workbench.core.roi import ROI
     shape = (2300, 2200, 500)
     roi = ROI(roi_id="large", name="large", shape_kind="polygon",
               params={"points": [[50, 100], [450, 100], [450, 2100], [50, 2100]]},

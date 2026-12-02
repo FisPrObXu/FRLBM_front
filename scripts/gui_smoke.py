@@ -22,8 +22,8 @@ from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from ctpro_workbench.core.project import Project  # noqa: E402
-from ctpro_workbench.gui import main_window as mw  # noqa: E402
+from frreact_workbench.core.project import Project  # noqa: E402
+from frreact_workbench.gui import main_window as mw  # noqa: E402
 
 
 def _mouse(view, event_type, pos, button=Qt.LeftButton, buttons=Qt.LeftButton):
@@ -118,7 +118,7 @@ def main() -> int:
     first = project.model.sorted_phases()[0]
     first.candidate_name = "attenuation_class_1_void_candidate"
     project.model.set_flow(first.phase_id, 10)
-    from ctpro_workbench.core.flow import default_regions
+    from frreact_workbench.core.flow import default_regions
     project.flow = default_regions(project.model, source="manual")
     window.refresh_phase_table()
     window.refresh_views()

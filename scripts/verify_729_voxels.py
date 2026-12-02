@@ -19,7 +19,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from ctpro_workbench.core import backend  # noqa: E402
+from frreact_workbench.core import backend  # noqa: E402
 
 
 def sha256_bytes(payload: bytes) -> str:

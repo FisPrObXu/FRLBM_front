@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="164" viewBox="0 0 1080 164" role="img" aria-labelledby="title description">
   <title id="title">Open the release asset</title>
-  <desc id="description">GitHub Release. FRLBM_front · v1.0.1. Download the ZIP. FRLBM_front-v1.0.1.zip. Extract all. Use a writable folder. Run commands from the folder that contains README.md.</desc>
+  <desc id="description">GitHub Release. FRReact_front · v1.0.2. Download the ZIP. FRReact_front-v1.0.2.zip. Extract all. Use a writable folder. Run commands from the folder that contains README.md.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #162c3a }
     .heading { font-size: 19px; font-weight: 650 }
@@ -14,7 +14,7 @@
     <rect x="12" y="16" width="40" height="40" rx="9" fill="#e7f3f8"/>
     <g transform="translate(20,24)" fill="none" stroke="#245b73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g>
     <text x="63" y="26" class="name">GitHub Release</text>
-    <text x="63" y="46" class="detail">FRLBM_front · v1.0.1</text>
+    <text x="63" y="46" class="detail">FRReact_front · v1.0.2</text>
   </g>
   <path d="M353 87h17m-5-4 5 4-5 4" stroke="#48788d" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <g transform="translate(374,48)">
@@ -22,7 +22,7 @@
     <rect x="12" y="16" width="40" height="40" rx="9" fill="#e7f3f8"/>
     <g transform="translate(20,24)" fill="none" stroke="#245b73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></g>
     <text x="63" y="26" class="name">Download the ZIP</text>
-    <text x="63" y="46" class="detail">FRLBM_front-v1.0.1.zip</text>
+    <text x="63" y="46" class="detail">FRReact_front-v1.0.2.zip</text>
   </g>
   <path d="M709 87h17m-5-4 5 4-5 4" stroke="#48788d" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <g transform="translate(730,48)">

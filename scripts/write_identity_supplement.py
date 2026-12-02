@@ -22,8 +22,8 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from ctpro_workbench.core.dataset import DatasetManifest  # noqa: E402
-from ctpro_workbench.core.structure_export import infer_sample_id  # noqa: E402
+from frreact_workbench.core.dataset import DatasetManifest  # noqa: E402
+from frreact_workbench.core.structure_export import infer_sample_id  # noqa: E402
 
 
 def _read(path):

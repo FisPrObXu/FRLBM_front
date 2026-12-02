@@ -3,7 +3,7 @@ import math
 import numpy as np
 import pytest
 
-from ctpro_workbench.core.roi import ROI, ROIError, ROISet
+from frreact_workbench.core.roi import ROI, ROIError, ROISet
 
 SHAPE = (5, 7, 11)  # non-cubic: Z, Y, X
 

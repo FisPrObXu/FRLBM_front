@@ -4,7 +4,7 @@ import os
 
 import pytest
 
-from ctpro_workbench.ase.annotations import (AnnotationRegion, AnnotationStore,
+from frreact_workbench.ase.annotations import (AnnotationRegion, AnnotationStore,
                                              AnnotationStroke)
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -148,7 +148,7 @@ def test_weak_label_weight_and_manual_precedence(tmp_path):
 
 @pytest.fixture()
 def window(app, demo_project, monkeypatch):
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.gui import main_window as mw
     monkeypatch.setattr(mw.QMessageBox, "warning", staticmethod(lambda *a, **k: None))
     monkeypatch.setattr(mw.QMessageBox, "information", staticmethod(lambda *a, **k: None))
     monkeypatch.setattr(mw.QMessageBox, "critical", staticmethod(lambda *a, **k: None))

@@ -1,10 +1,10 @@
 #!/usr/bin/env python
-"""Render CTPro Markdown handbooks to HTML and PDF without external Python packages.
+"""Render FRReact Markdown handbooks to HTML and PDF without external Python packages.
 
-The HTML renderer intentionally supports the Markdown subset used by the CTPro
+The HTML renderer intentionally supports the Markdown subset used by the FRReact
 manual: headings, paragraphs, lists, fenced code, tables, blockquotes, images,
 bold, inline code and links. PDF printing uses the installed Microsoft Edge in
-headless mode. This is a documentation build tool, not part of the CTPro GUI.
+headless mode. This is a documentation build tool, not part of the FRReact GUI.
 """
 
 from __future__ import annotations
@@ -248,16 +248,16 @@ def build_html(markdown_path: Path, title: str, subtitle: str) -> str:
     body = re.sub(r"<h1>.*?</h1>", "", body, count=1, flags=re.S)
     cover = f"""
 <div class="cover">
-  < div class = ”kicker ” > CTProA peer </ div >
+  < div class = ”kicker ” > FRReact </ div >
   <div class="rule"></div>
   <h1>{html.escape(title)}</h1>
   <div class="subtitle">{html.escape(subtitle)}</div>
   <div class="meta">
-    Software version: CTProWorkbenchZXZv1.1.4 < br >
+    Fluid–Rock Reactive Transport Simulator < br >
     Applicable environment: Windows 10/11 Dragonfly 2025.1< br >
     Document dates: 2026-11-09
   </div>
-  < div class =” notice ”’This handbook is not dependent on VS Code 、 Agent or the user of the programming environment. The evidence boundary for the greyscale category, the pore candidate and the mineral name must be kept in the text.</ div >
+  < div class =” notice ”’The manual describes CT attenuation classes and pore candidates. Mineral identity requires independent evidence.</ div >
 </div>
 """
     return f"""<!doctype html>
@@ -279,7 +279,7 @@ def find_edge() -> Path:
 
 def render_pdf(html_path: Path, pdf_path: Path) -> None:
     edge = find_edge()
-    with tempfile.TemporaryDirectory(prefix="ctpro_edge_") as profile:
+    with tempfile.TemporaryDirectory(prefix="frreact_edge_") as profile:
         command = [
             str(edge),
             "--headless=new",

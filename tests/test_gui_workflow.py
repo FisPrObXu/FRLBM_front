@@ -12,8 +12,8 @@ from PySide6.QtGui import QMouseEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QFileDialog, QPushButton
 
-from ctpro_workbench.core.project import Project
-from ctpro_workbench.gui import main_window as mw
+from frreact_workbench.core.project import Project
+from frreact_workbench.gui import main_window as mw
 
 ARTIFACTS = Path(__file__).resolve().parents[1] / "artifacts"
 
@@ -131,8 +131,8 @@ def test_gui_recommendation_and_phase_editing(window, app, demo_project):
 
     window.phase_table.selectRow(0)
     window.show_3d_preview = window.show_3d_preview  # keep reference for clarity
-    from ctpro_workbench.core.pipeline import compute_region
-    from ctpro_workbench.gui.preview3d import Preview3DWidget
+    from frreact_workbench.core.pipeline import compute_region
+    from frreact_workbench.gui.preview3d import Preview3DWidget
     region = compute_region(window.volume, demo_project.rois, demo_project.model,
                             demo_project.flow)
     colors = {p.phase_id: mw._phase_color(p) for p in demo_project.model.phases}

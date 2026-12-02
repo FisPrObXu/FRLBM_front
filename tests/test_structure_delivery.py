@@ -11,12 +11,12 @@ import numpy as np
 import pytest
 from PySide6.QtWidgets import QApplication, QFileDialog
 
-from ctpro_workbench.core import backend as backend_probe
-from ctpro_workbench.core.flow import default_regions
-from ctpro_workbench.core.labels import RockModel, RockPhase
-from ctpro_workbench.core.pipeline import build_model_from_histogram, roi_histogram
-from ctpro_workbench.core.project import Project, create_project
-from ctpro_workbench.core.structure_export import (SCHEMA_VERSION,
+from frreact_workbench.core import backend as backend_probe
+from frreact_workbench.core.flow import default_regions
+from frreact_workbench.core.labels import RockModel, RockPhase
+from frreact_workbench.core.pipeline import build_model_from_histogram, roi_histogram
+from frreact_workbench.core.project import Project, create_project
+from frreact_workbench.core.structure_export import (SCHEMA_VERSION,
                                                    export_structure_package)
 
 
@@ -27,7 +27,7 @@ def app():
 
 
 def prepare(demo_project, synthetic_volume, source="manual"):
-    from ctpro_workbench.core.dataset import Volume
+    from frreact_workbench.core.dataset import Volume
     volume = Volume(synthetic_volume["manifest"])
     hist = roi_histogram(volume, demo_project.rois, bins=256)
     model, _ = build_model_from_histogram(hist, classes=3)
@@ -40,7 +40,7 @@ def prepare(demo_project, synthetic_volume, source="manual"):
 
 # --------------------------------------------------------------- project creation
 def test_new_project_dialog_creates_subfolder(app, tmp_path, synthetic_volume):
-    from ctpro_workbench.gui.dialogs import NewProjectDialog
+    from frreact_workbench.gui.dialogs import NewProjectDialog
     dialog = NewProjectDialog()
     dialog.name_edit.setText("my_pilot")
     dialog.parent_edit.setText(str(tmp_path))
@@ -64,7 +64,7 @@ def test_new_project_dialog_creates_subfolder(app, tmp_path, synthetic_volume):
 
 
 def test_new_project_name_is_sanitised(app):
-    from ctpro_workbench.gui.dialogs import NewProjectDialog
+    from frreact_workbench.gui.dialogs import NewProjectDialog
     assert NewProjectDialog.sanitize_name('a/b:c*?"') == "abc"
     assert NewProjectDialog.sanitize_name("  ..  ") == ""
 
@@ -166,7 +166,7 @@ def test_structure_package_hashes_and_counts(tmp_path, demo_project, synthetic_v
     manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["flow_assignment_status"] == "migration_draft_only"
     assert manifest["pore_status"] == "candidate_unvalidated"
-    from ctpro_workbench.core.export import sha256_file
+    from frreact_workbench.core.export import sha256_file
     for rec in manifest["files"]:
         assert sha256_file(str(out / rec["path"])) == rec["sha256"]
     assert summary["counts"]["pore_candidate_voxels"] > 0
@@ -174,7 +174,7 @@ def test_structure_package_hashes_and_counts(tmp_path, demo_project, synthetic_v
 
 
 def test_structure_export_rejects_missing_phases(tmp_path, demo_project):
-    from ctpro_workbench.core.pipeline import PipelineError
+    from frreact_workbench.core.pipeline import PipelineError
     demo_project.model = RockModel(phases=[])
     demo_project.save()
     with pytest.raises(PipelineError):
@@ -183,7 +183,7 @@ def test_structure_export_rejects_missing_phases(tmp_path, demo_project):
 
 # --------------------------------------------------------------- backend honesty
 def test_backend_status_is_honest(tmp_path, monkeypatch):
-    from ctpro_workbench.core import dragonfly_bridge
+    from frreact_workbench.core import dragonfly_bridge
     monkeypatch.setattr(dragonfly_bridge, "default_root",
                         lambda: str(tmp_path / "empty_bridge"))
     status = backend_probe.probe(timeout=60)
@@ -201,7 +201,7 @@ def test_backend_status_is_honest(tmp_path, monkeypatch):
 
 # --------------------------------------------------------------- persistent 3-D view
 def test_three_d_tab_is_always_present(app, demo_project, synthetic_volume, monkeypatch):
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.gui import main_window as mw
     monkeypatch.setattr(mw.QMessageBox, "information", staticmethod(lambda *a, **k: None))
     prepare(demo_project, synthetic_volume)
     window = mw.WorkbenchWindow(demo_project)
@@ -225,7 +225,7 @@ def test_three_d_tab_is_always_present(app, demo_project, synthetic_volume, monk
 
 
 def test_three_d_tab_without_project(app):
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.gui import main_window as mw
     window = mw.WorkbenchWindow()
     window.show()
     app.processEvents()
@@ -239,7 +239,7 @@ def test_three_d_tab_without_project(app):
 
 def test_export_roi_subset_ignores_display_visibility(tmp_path, demo_project,
                                                       synthetic_volume):
-    from ctpro_workbench.core import delivery as delivery_core
+    from frreact_workbench.core import delivery as delivery_core
 
     prepare(demo_project, synthetic_volume)
     assert demo_project.rois.rois
@@ -267,7 +267,7 @@ def test_export_roi_subset_ignores_display_visibility(tmp_path, demo_project,
 def test_main_window_has_one_primary_export_and_advanced_legacy(app,
                                                                demo_project,
                                                                synthetic_volume):
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.gui import main_window as mw
 
     prepare(demo_project, synthetic_volume)
     window = mw.WorkbenchWindow(demo_project)
@@ -295,7 +295,7 @@ def test_main_window_has_one_primary_export_and_advanced_legacy(app,
 
 # --------------------------------------------------------------- GUI structure export
 def test_gui_structure_export(app, demo_project, synthetic_volume, tmp_path, monkeypatch):
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.gui import main_window as mw
     for name in ("information", "warning", "critical"):
         monkeypatch.setattr(mw.QMessageBox, name, staticmethod(lambda *a, **k: None))
     prepare(demo_project, synthetic_volume)

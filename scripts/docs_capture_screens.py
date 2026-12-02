@@ -1,4 +1,4 @@
-"""Capture real CTPro GUI screenshots for the independent user manual.
+"""Capture real FRReact GUI screenshots for the independent user manual.
 
 Run from a desktop session with the current project and Dragonfly bridge available.
 No project state is saved; only window grabs are written under docs/assets.
@@ -29,9 +29,9 @@ def wait(app, ms=900):
 def main():
     os.makedirs(OUT, exist_ok=True)
     from PySide6.QtWidgets import QApplication
-    from ctpro_workbench.core.project import Project
-    from ctpro_workbench.gui import main_window as mw
-    from ctpro_workbench.gui.dialogs import DragonflyImportDialog, NewProjectDialog
+    from frreact_workbench.core.project import Project
+    from frreact_workbench.gui import main_window as mw
+    from frreact_workbench.gui.dialogs import DragonflyImportDialog, NewProjectDialog
 
     app = QApplication.instance() or QApplication([])
     for name in ("information", "warning", "critical"):

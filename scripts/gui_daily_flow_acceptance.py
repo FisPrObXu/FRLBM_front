@@ -21,10 +21,10 @@ if os.environ.get("QT_QPA_PLATFORM", "") in ("offscreen", "minimal"):
 
 from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox  # noqa: E402
 
-from ctpro_workbench import __version__  # noqa: E402
-from ctpro_workbench.core.project import Project, create_project  # noqa: E402
-from ctpro_workbench.gui import main_window as mw  # noqa: E402
-from ctpro_workbench.gui.dialogs import NewProjectDialog  # noqa: E402
+from frreact_workbench import __version__  # noqa: E402
+from frreact_workbench.core.project import Project, create_project  # noqa: E402
+from frreact_workbench.gui import main_window as mw  # noqa: E402
+from frreact_workbench.gui.dialogs import NewProjectDialog  # noqa: E402
 
 EXAMPLE = os.path.join(ROOT, "examples", "example2")
 OUT = os.path.join(ROOT, "artifacts", "gui_run_v113", "daily")

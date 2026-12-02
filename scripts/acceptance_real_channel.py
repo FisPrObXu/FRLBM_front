@@ -1,6 +1,6 @@
 """Real Dragonfly Channel acceptance for v1.2.
 
-Run only while Dragonfly and the CTProBridge plugin are active.  The script does
+Run only while Dragonfly and the FRReactBridge plugin are active.  The script does
 not fabricate a session or a Channel; if the bridge is unavailable it reports
 NOT_VERIFIED and exits 3.
 
@@ -21,11 +21,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from ctpro_workbench.core import backend
-from ctpro_workbench.core.import_stream import import_streamed_channel
-from ctpro_workbench.core.pipeline import build_model_from_histogram, roi_histogram
-from ctpro_workbench.core.project import create_project, Project
-from ctpro_workbench.core.roi import ROI
+from frreact_workbench.core import backend
+from frreact_workbench.core.import_stream import import_streamed_channel
+from frreact_workbench.core.pipeline import build_model_from_histogram, roi_histogram
+from frreact_workbench.core.project import create_project, Project
+from frreact_workbench.core.roi import ROI
 
 
 def _not_verified(message: str, code: int = 3) -> int:
@@ -101,7 +101,7 @@ def main(argv=None) -> int:
               "raw_sha256": result["raw_sha256"], "chunk_plan": result["plan"],
               "note": "Proves only that the segments are read/written and verified; this does not mean partition or physical authentication."}
     if args.export_stream:
-        from ctpro_workbench.core.structure_stream import export_structure_stream
+        from frreact_workbench.core.structure_stream import export_structure_stream
         hist = roi_histogram(project.volume(), project.rois, bins=512)
         model, _ = build_model_from_histogram(hist, classes=3, method="multi_otsu")
         project.model = model

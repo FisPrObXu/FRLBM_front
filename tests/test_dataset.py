@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from ctpro_workbench.core.dataset import DatasetError, DatasetManifest, Volume
+from frreact_workbench.core.dataset import DatasetError, DatasetManifest, Volume
 
 
 def test_manifest_rejects_bad_values():

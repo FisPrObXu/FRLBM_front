@@ -23,12 +23,12 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from ctpro_workbench.core import export as exporter
-from ctpro_workbench.core.flow import default_regions
-from ctpro_workbench.core.histogram import Histogram
-from ctpro_workbench.core.pipeline import build_model_from_histogram
-from ctpro_workbench.core.labels import build_flow_labels, build_rock_labels
-from ctpro_workbench.core.flow import AssignmentContext
+from frreact_workbench.core import export as exporter
+from frreact_workbench.core.flow import default_regions
+from frreact_workbench.core.histogram import Histogram
+from frreact_workbench.core.pipeline import build_model_from_histogram
+from frreact_workbench.core.labels import build_flow_labels, build_rock_labels
+from frreact_workbench.core.flow import AssignmentContext
 
 ROI_DIR = os.path.join("intermediate", "roi")
 TARGET = "roi2_pore_4mm_20261107_125722"

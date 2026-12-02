@@ -4,12 +4,12 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from ctpro_workbench.core.dataset import DatasetManifest
-from ctpro_workbench.core.dragonfly_import import (bbox_voxels, build_manifest,
+from frreact_workbench.core.dataset import DatasetManifest
+from frreact_workbench.core.dragonfly_import import (bbox_voxels, build_manifest,
                                                    center_bbox, full_bbox,
                                                    roi_runs_relative,
                                                    validate_bbox)
-from ctpro_workbench.core.roi import ROI, ROIError
+from frreact_workbench.core.roi import ROI, ROIError
 
 
 def test_center_bbox_is_bounded_and_half_open():

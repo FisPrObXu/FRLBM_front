@@ -7,8 +7,8 @@ import numpy as np
 import pytest
 from PySide6.QtWidgets import QApplication
 
-from ctpro_workbench.core.project import Project
-from ctpro_workbench.gui.viewer3d import MODES, ThreeDViewModel, Vtk3DView
+from frreact_workbench.core.project import Project
+from frreact_workbench.gui.viewer3d import MODES, ThreeDViewModel, Vtk3DView
 
 
 @pytest.fixture(scope="module")
@@ -141,10 +141,10 @@ def test_viewer_reports_headless_instead_of_fake_render(app):
 
 
 def test_gui_3d_tab_modes_without_gl(app, demo_project, synthetic_volume, monkeypatch):
-    from ctpro_workbench.core.flow import default_regions
-    from ctpro_workbench.core.pipeline import build_model_from_histogram, roi_histogram
-    from ctpro_workbench.gui import main_window as mw
-    from ctpro_workbench.core.dataset import Volume
+    from frreact_workbench.core.flow import default_regions
+    from frreact_workbench.core.pipeline import build_model_from_histogram, roi_histogram
+    from frreact_workbench.gui import main_window as mw
+    from frreact_workbench.core.dataset import Volume
 
     monkeypatch.setattr(mw.QMessageBox, "information", staticmethod(lambda *a, **k: None))
     volume = Volume(synthetic_volume["manifest"])
@@ -183,7 +183,7 @@ def test_gui_3d_tab_modes_without_gl(app, demo_project, synthetic_volume, monkey
 
 
 def test_roi_mask_crop_matches_roi_xy_and_z(app, demo_project, synthetic_volume):
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.gui import main_window as mw
 
     window = mw.WorkbenchWindow(demo_project)
     masks = window._roi_masks_for_view((12, 20, 16), (0, 12, 0, 20, 0, 16))
@@ -201,8 +201,8 @@ def test_modes_cover_required_views():
 
 
 def test_without_roi_uses_bounded_centre_window(app, synthetic_volume, tmp_path):
-    from ctpro_workbench.core.project import create_project
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.core.project import create_project
+    from frreact_workbench.gui import main_window as mw
 
     project = create_project(str(tmp_path / "no_roi"), "no_roi",
                              synthetic_volume["manifest"])
@@ -220,7 +220,7 @@ def test_without_roi_uses_bounded_centre_window(app, synthetic_volume, tmp_path)
 
 
 def test_roi_change_rebuilds_bounds_and_refits(app, demo_project, synthetic_volume, monkeypatch):
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.gui import main_window as mw
 
     monkeypatch.setattr(mw.QMessageBox, "warning", staticmethod(lambda *a, **k: None))
     # start from a project without the demo ROI to exercise the transition

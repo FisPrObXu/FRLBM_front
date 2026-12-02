@@ -2,10 +2,10 @@
 import numpy as np
 import pytest
 
-from ctpro_workbench.core.histogram import (Histogram, integer_phase_ranges,
+from frreact_workbench.core.histogram import (Histogram, integer_phase_ranges,
                                             normalize_integer_thresholds, recommend)
-from ctpro_workbench.core.pipeline import build_model_from_histogram
-from ctpro_workbench.core.labels import LabelError, RockModel, RockPhase, build_rock_labels
+from frreact_workbench.core.pipeline import build_model_from_histogram
+from frreact_workbench.core.labels import LabelError, RockModel, RockPhase, build_rock_labels
 
 
 def _peaks_hist(n_peaks: int, counts_per_peak: int = 1000) -> Histogram:
@@ -68,7 +68,7 @@ def test_build_model_keeps_n_contiguous_phases():
 
 
 def test_phase_gap_is_rejected():
-    from ctpro_workbench.core.labels import RockPhase
+    from frreact_workbench.core.labels import RockPhase
     model = RockModel(phases=[
         RockPhase(phase_id=1, candidate_name="a", gray_min=0, gray_max=100),
         RockPhase(phase_id=2, candidate_name="b", gray_min=120, gray_max=200),
@@ -79,8 +79,8 @@ def test_phase_gap_is_rejected():
 
 def test_threshold_half_open_membership_T_minus_1_T_T_plus_1():
     import numpy as np
-    from ctpro_workbench.core.labels import build_rock_labels
-    from ctpro_workbench.core.pipeline import phases_from_thresholds
+    from frreact_workbench.core.labels import build_rock_labels
+    from frreact_workbench.core.pipeline import phases_from_thresholds
     phases = phases_from_thresholds([1000], 0, 2000, "manual")
     model = RockModel(phases=phases)
     gray = np.asarray([999, 1000, 1001], dtype=np.uint16).reshape(1, 1, 3)
@@ -91,7 +91,7 @@ def test_threshold_half_open_membership_T_minus_1_T_T_plus_1():
 
 
 def test_exact_class_counts_use_roi_denominator(demo_project):
-    from ctpro_workbench.core.pipeline import roi_class_counts
+    from frreact_workbench.core.pipeline import roi_class_counts
     volume = demo_project.volume()
     lo, hi = volume.value_range()
     cuts = [int(lo + (hi - lo) * 0.33), int(lo + (hi - lo) * 0.66)]

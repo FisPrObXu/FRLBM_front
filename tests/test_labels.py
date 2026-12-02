@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from ctpro_workbench.core.labels import (LabelError, RockModel, RockPhase,
+from frreact_workbench.core.labels import (LabelError, RockModel, RockPhase,
                                          build_flow_labels, build_rock_labels,
                                          label_counts)
 

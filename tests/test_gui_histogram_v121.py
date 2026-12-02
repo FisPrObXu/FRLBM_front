@@ -4,9 +4,9 @@ import os
 import numpy as np
 import pytest
 
-from ctpro_workbench.core.dataset import DatasetManifest
-from ctpro_workbench.core.project import Project, create_project
-from ctpro_workbench.core.roi import ROI
+from frreact_workbench.core.dataset import DatasetManifest
+from frreact_workbench.core.project import Project, create_project
+from frreact_workbench.core.roi import ROI
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
@@ -34,7 +34,7 @@ def eight_class_project(tmp_path):
 
 @pytest.fixture()
 def window(app, eight_class_project, monkeypatch):
-    from ctpro_workbench.gui import main_window as mw
+    from frreact_workbench.gui import main_window as mw
     for name in ("information", "warning", "critical"):
         monkeypatch.setattr(mw.QMessageBox, name, staticmethod(lambda *a, **k: None))
     win = mw.WorkbenchWindow(eight_class_project)

@@ -14,11 +14,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from ctpro_workbench.core.project import Project
-from ctpro_workbench.core.roi import ROI
-from ctpro_workbench.core.roi_lifecycle import (audit_hydraulic_residuals,
+from frreact_workbench.core.project import Project
+from frreact_workbench.core.roi import ROI
+from frreact_workbench.core.roi_lifecycle import (audit_hydraulic_residuals,
                                                 delete_rois)
-from ctpro_workbench.core.structure_export import export_structure_package
+from frreact_workbench.core.structure_export import export_structure_package
 
 
 def main() -> int:
@@ -37,7 +37,7 @@ def main() -> int:
     screenshot_before = os.path.join(out_dir, "gui_before_delete.png")
     try:
         from PySide6.QtWidgets import QApplication
-        import ctpro_workbench.gui.main_window as mw
+        import frreact_workbench.gui.main_window as mw
         app = QApplication.instance() or QApplication([])
         window = mw.WorkbenchWindow(project)
         window.show()
@@ -54,7 +54,7 @@ def main() -> int:
     screenshot_empty = os.path.join(out_dir, "gui_after_delete_empty.png")
     try:
         from PySide6.QtWidgets import QApplication
-        import ctpro_workbench.gui.main_window as mw
+        import frreact_workbench.gui.main_window as mw
         app = QApplication.instance() or QApplication([])
         window = mw.WorkbenchWindow(reopened)
         window.show()
@@ -75,7 +75,7 @@ def main() -> int:
     screenshot_after = os.path.join(out_dir, "gui_after_same_name_roi.png")
     try:
         from PySide6.QtWidgets import QApplication
-        import ctpro_workbench.gui.main_window as mw
+        import frreact_workbench.gui.main_window as mw
         app = QApplication.instance() or QApplication([])
         window = mw.WorkbenchWindow(reopened)
         window.show()

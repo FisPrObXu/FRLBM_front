@@ -4,9 +4,9 @@ import itertools
 import numpy as np
 import pytest
 
-from ctpro_workbench.core.flow import (AssignmentContext, FlowAssignment, FlowRegion,
+from frreact_workbench.core.flow import (AssignmentContext, FlowAssignment, FlowRegion,
                                        Permeability, build_metric_snapshot)
-from ctpro_workbench.core.labels import RockModel, RockPhase, build_flow_labels, build_rock_labels
+from frreact_workbench.core.labels import RockModel, RockPhase, build_flow_labels, build_rock_labels
 
 
 def make_context():

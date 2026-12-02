@@ -6,10 +6,10 @@ from pathlib import Path
 
 import numpy as np
 
-from ctpro_workbench.core.dataset import DatasetManifest
-from ctpro_workbench.core.pipeline import build_model_from_histogram, roi_histogram
-from ctpro_workbench.core.project import create_project
-from ctpro_workbench.core.roi import ROI
+from frreact_workbench.core.dataset import DatasetManifest
+from frreact_workbench.core.pipeline import build_model_from_histogram, roi_histogram
+from frreact_workbench.core.project import create_project
+from frreact_workbench.core.roi import ROI
 
 
 def main() -> None:

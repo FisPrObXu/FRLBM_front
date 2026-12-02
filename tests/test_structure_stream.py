@@ -3,10 +3,10 @@ import os
 
 import numpy as np
 
-from ctpro_workbench.core.labels import RockModel
-from ctpro_workbench.core.project import create_project
-from ctpro_workbench.core.roi import ROI
-from ctpro_workbench.core.structure_stream import export_structure_stream
+from frreact_workbench.core.labels import RockModel
+from frreact_workbench.core.project import create_project
+from frreact_workbench.core.roi import ROI
+from frreact_workbench.core.structure_stream import export_structure_stream
 
 
 def test_stream_export_preserves_roi_coordinates(tmp_path, synthetic_volume):

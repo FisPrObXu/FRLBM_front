@@ -1,12 +1,12 @@
 """GUI ROI deletion entry points use the same cascade service."""
 import numpy as np
 
-from ctpro_workbench.core.dataset import Volume
-from ctpro_workbench.core.flow import default_regions
-from ctpro_workbench.core.hydraulic import flatten_bbox_zyx
-from ctpro_workbench.core.labels import RockModel, RockPhase
-from ctpro_workbench.core.pipeline import compute_structure_region
-from ctpro_workbench.core.roi import ROI
+from frreact_workbench.core.dataset import Volume
+from frreact_workbench.core.flow import default_regions
+from frreact_workbench.core.hydraulic import flatten_bbox_zyx
+from frreact_workbench.core.labels import RockModel, RockPhase
+from frreact_workbench.core.pipeline import compute_structure_region
+from frreact_workbench.core.roi import ROI
 
 
 def _prepare(project):
@@ -35,7 +35,7 @@ def _prepare(project):
 
 
 def test_gui_delete_selected_batch_clears_hydraulic_and_cache(app, demo_project):
-    import ctpro_workbench.gui.main_window as mw
+    import frreact_workbench.gui.main_window as mw
     bbox = _prepare(demo_project)
     window = mw.WorkbenchWindow(demo_project)
     window.refresh_roi_list()
@@ -62,7 +62,7 @@ def test_gui_delete_selected_batch_clears_hydraulic_and_cache(app, demo_project)
 
 def test_gui_confirmed_selected_entry_deletes_selected_roi(app, demo_project,
                                                            monkeypatch):
-    import ctpro_workbench.gui.main_window as mw
+    import frreact_workbench.gui.main_window as mw
     _prepare(demo_project)
     window = mw.WorkbenchWindow(demo_project)
     window.refresh_roi_list()

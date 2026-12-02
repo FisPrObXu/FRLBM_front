@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="164" viewBox="0 0 1080 164" role="img" aria-labelledby="title description">
   <title id="title">Start the native bridge</title>
-  <desc id="description">Dragonfly. Utilities menu. FRLBM Native Bridge. Open the FRLBM tab. Bridge started. Local session is available. Keep Dragonfly open while the workbench is connected.</desc>
+  <desc id="description">Dragonfly. Utilities menu. FRReact Native Bridge. Open the FRReact tab. Bridge started. Local session is available. Keep Dragonfly open while the workbench is connected.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #162c3a }
     .heading { font-size: 19px; font-weight: 650 }
@@ -21,8 +21,8 @@
     <rect width="332" height="78" rx="12" fill="#ffffff" stroke="#cadbe3"/>
     <rect x="12" y="16" width="40" height="40" rx="9" fill="#e7f3f8"/>
     <g transform="translate(20,24)" fill="none" stroke="#245b73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18m-11 0v12m-4-14h1"/></g>
-    <text x="63" y="26" class="name">FRLBM Native Bridge</text>
-    <text x="63" y="46" class="detail">Open the FRLBM tab</text>
+    <text x="63" y="26" class="name">FRReact Native Bridge</text>
+    <text x="63" y="46" class="detail">Open the FRReact tab</text>
   </g>
   <path d="M709 87h17m-5-4 5 4-5 4" stroke="#48788d" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <g transform="translate(730,48)">

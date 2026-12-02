@@ -1,20 +1,25 @@
 # Changelog
 
-## FRLBM_front 1.0.1
+## FRReact_front 1.0.2
+
+- Adopted **FRReact** as the product name in the desktop interface, launcher, Dragonfly plugin, and documentation.
+- Renamed the repository and distribution to **FRReact_front**.
+- Added the current Python command names and kept support for existing project, export, and bridge formats.
+
+## Distribution 1.0.1
 
 - Added two standalone example projects using the included CT crop.
 - Simplified downloads and structure export to a single ZIP.
 - Updated the illustrated guides to use the included examples.
 
-## FRLBM_front 1.0.0
+## Distribution 1.0.0
 
-- First tagged distribution of the FRLBM_front repository.
+- First tagged distribution of the desktop interface.
 - Added step-by-step illustrations for installation, project setup, Dragonfly, segmentation, export, and verification.
 - Packaged the workbench, bridge, synthetic demo generator, and archived pilot exports in a named source ZIP.
 
 ## Workbench 1.5.0
 
-- Renamed the workbench and Dragonfly plugin to FRLBM and FRLBM Native Bridge. The Python module name remains `ctpro_workbench`.
 - Added native capability detection, ROI and MultiROI read-back, and spatial phase overlays. Native interactive workflows retain their own operator steps.
 - Deferred 3D preview, hydraulic analysis, and native capability queries until their tabs are opened. Optimized orthogonal slice queries on run-length encoded ROIs.
 

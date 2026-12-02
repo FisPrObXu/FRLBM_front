@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from ctpro_workbench.core.dataset import DatasetManifest  # noqa: E402
+from frreact_workbench.core.dataset import DatasetManifest  # noqa: E402
 
 
 @pytest.fixture(scope="session")
@@ -51,8 +51,8 @@ def synthetic_volume(tmp_path):
 
 @pytest.fixture()
 def demo_project(tmp_path, synthetic_volume):
-    from ctpro_workbench.core.project import create_project
-    from ctpro_workbench.core.roi import ROI
+    from frreact_workbench.core.project import create_project
+    from frreact_workbench.core.roi import ROI
 
     project = create_project(str(tmp_path / "proj"), "synthetic_demo",
                              synthetic_volume["manifest"])
